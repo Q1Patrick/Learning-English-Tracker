@@ -46,7 +46,7 @@ export default function ProtectedRoute() {
 
   if (auth.status === 'anonymous') {
     // Logout chủ động về Login chuẩn; mở trang học khi chưa có phiên thì giữ URL đích.
-    if (signOutStatus === 'pending' || signOutStatus === 'confirmed') return <Navigate to="/login" replace />
+    if (signOutStatus !== 'idle') return <Navigate to="/login" replace />
     return <Navigate to="/login" replace state={{ returnTo: { pathname, search, hash } }} />
   }
 
@@ -57,11 +57,13 @@ export default function ProtectedRoute() {
         <p role="status">{signOutStatus === 'pending' ? 'Đang đăng xuất…' : 'Đang kiểm tra phiên đăng nhập…'}</p>
       ) : (
         <>
-          <p role="alert">Chưa thể kiểm tra phiên. Vui lòng kiểm tra kết nối.</p>
+          <p role="alert">{signOutStatus === 'idle'
+            ? 'Chưa thể kiểm tra phiên. Vui lòng kiểm tra kết nối.'
+            : 'Chưa xác nhận được đăng xuất. Hãy kiểm tra lại trạng thái phiên.'}</p>
           <button type="button" onClick={() => {
             feedbackRef.current?.focus()
             void auth.retrySession()
-          }}>Thử lại</button>
+          }}>{signOutStatus === 'idle' ? 'Thử lại' : 'Kiểm tra phiên'}</button>
         </>
       )}
     </main>

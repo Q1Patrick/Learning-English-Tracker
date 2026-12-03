@@ -1,0 +1,943 @@
+{
+  "task": "FE-03.5",
+  "date": "2026-11-20",
+  "instance": "fe035-final",
+  "method": "Actual React AuthProvider + Django5.2 database sessions; native Chrome; isolated QA database; no fake API",
+  "checks": [
+    {
+      "name": "Dedicated QA starts with zero accounts",
+      "status": "PASS"
+    },
+    {
+      "name": "StrictMode bootstrap is one GET and starts anonymous",
+      "status": "PASS"
+    },
+    {
+      "name": "App Context contains no credentials",
+      "status": "PASS"
+    },
+    {
+      "name": "Login responsive 1366x768",
+      "status": "PASS",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Login responsive 1280x720",
+      "status": "PASS",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1265,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Login responsive 1024x768",
+      "status": "PASS",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Login responsive 901x700",
+      "status": "PASS",
+      "width": 901,
+      "height": 700,
+      "scrollWidth": 886,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Login responsive 900x850",
+      "status": "PASS",
+      "width": 900,
+      "height": 850,
+      "scrollWidth": 900,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Login responsive 768x850",
+      "status": "PASS",
+      "width": 768,
+      "height": 850,
+      "scrollWidth": 768,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Login responsive 375x850",
+      "status": "PASS",
+      "width": 375,
+      "height": 850,
+      "scrollWidth": 375,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Login responsive 320x850",
+      "status": "PASS",
+      "width": 320,
+      "height": 850,
+      "scrollWidth": 320,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Remember me now enabled; reset remains explicitly unavailable",
+      "status": "PASS"
+    },
+    {
+      "name": "Required errors focus Email and do notPOST",
+      "status": "PASS"
+    },
+    {
+      "name": "Approved Register420px preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual Register201 reaches session Login with notice",
+      "status": "PASS"
+    },
+    {
+      "name": "Incorrect password produces generic real401 and stays anonymous",
+      "status": "PASS"
+    },
+    {
+      "name": "Double-submit uses one session POST and authenticates spaced password",
+      "status": "PASS"
+    },
+    {
+      "name": "Session cookie HttpOnly host-only SameSiteLax and browser-session lifetime",
+      "status": "PASS",
+      "httpOnly": true,
+      "sameSite": "Lax",
+      "session": true
+    },
+    {
+      "name": "JavaScript cannot read auth/CSRF cookies; noWebStorage credentials",
+      "status": "PASS"
+    },
+    {
+      "name": "State has correct server user but no credential inhistory/URL",
+      "status": "PASS"
+    },
+    {
+      "name": "Cookie session authorizes private GET me withoutBearer",
+      "status": "PASS"
+    },
+    {
+      "name": "F5 restores authenticated sameuser from server cookie",
+      "status": "PASS"
+    },
+    {
+      "name": "Second tab restores same browser session",
+      "status": "PASS"
+    },
+    {
+      "name": "Logout updates another tab through credential-free notification",
+      "status": "PASS"
+    },
+    {
+      "name": "Captured oldcookie is rejected server-side after Logout",
+      "status": "PASS"
+    },
+    {
+      "name": "Remember me gives persistent cookie with7day maximum",
+      "status": "PASS",
+      "persistent": true
+    },
+    {
+      "name": "Offline verification is unavailable, not anonymous or fakeLogout",
+      "status": "PASS"
+    },
+    {
+      "name": "Retry after network recovery restores server-confirmed user",
+      "status": "PASS"
+    },
+    {
+      "name": "Abort race exercised after actual Login POST started",
+      "status": "PASS"
+    },
+    {
+      "name": "Late Login cannot navigate or resurrect session after queued Logout",
+      "status": "PASS"
+    },
+    {
+      "name": "Cookie Logout withoutCSRF returns403, session remains valid",
+      "status": "PASS"
+    },
+    {
+      "name": "IncorrectCSRF rejected withoutloggingout",
+      "status": "PASS"
+    },
+    {
+      "name": "UntrustedOrigin rejected even with validcookie andCSRF",
+      "status": "PASS"
+    },
+    {
+      "name": "AccountA cannot read/edit/delete private record ofB",
+      "status": "PASS",
+      "statuses": [
+        404,
+        404,
+        404
+      ]
+    },
+    {
+      "name": "Forgedowner ignored and lists contain onlyown records",
+      "status": "PASS"
+    },
+    {
+      "name": "Transport blocks mixedauth, CSRF leakage and cross-origin cookie mode",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual agedserveridle session becomes anonymous onrecheck",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual agedabsolute session cannot restore after F5",
+      "status": "PASS"
+    },
+    {
+      "name": "New web flow never calls JWT Login orRefresh",
+      "status": "PASS"
+    },
+    {
+      "name": "SessionPOST payloads exact; CSRF headerpresent; noBearer",
+      "status": "PASS"
+    },
+    {
+      "name": "NoJavaScript runtimeexception",
+      "status": "PASS",
+      "exceptions": 0
+    },
+    {
+      "name": "OnlytwoQAusers andtwoprofiles, userdatabase unaffected",
+      "status": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/register/",
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "password_confirm"
+      ],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/login/",
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "remember_me"
+      ],
+      "bearer": false,
+      "csrf": true
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/login/",
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "remember_me"
+      ],
+      "bearer": false,
+      "csrf": true
+    },
+    {
+      "path": "/api/v1/auth/me/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/logout/",
+      "method": "POST",
+      "fields": [],
+      "bearer": false,
+      "csrf": true
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/login/",
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "remember_me"
+      ],
+      "bearer": false,
+      "csrf": true
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/logout/",
+      "method": "POST",
+      "fields": [],
+      "bearer": false,
+      "csrf": true
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/login/",
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "remember_me"
+      ],
+      "bearer": false,
+      "csrf": true
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/logout/",
+      "method": "POST",
+      "fields": [],
+      "bearer": false,
+      "csrf": true
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/login/",
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "remember_me"
+      ],
+      "bearer": false,
+      "csrf": true
+    },
+    {
+      "path": "/api/v1/auth/session/logout/",
+      "method": "POST",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/logout/",
+      "method": "POST",
+      "fields": [],
+      "bearer": false,
+      "csrf": true
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/study-sessions/ea92d4c0-ad08-4990-a1ef-20f133fefd17/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/study-sessions/ea92d4c0-ad08-4990-a1ef-20f133fefd17/",
+      "method": "PATCH",
+      "fields": [
+        "duration_minutes"
+      ],
+      "bearer": false,
+      "csrf": true
+    },
+    {
+      "path": "/api/v1/study-sessions/ea92d4c0-ad08-4990-a1ef-20f133fefd17/",
+      "method": "DELETE",
+      "fields": [],
+      "bearer": false,
+      "csrf": true
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/study-sessions/",
+      "method": "POST",
+      "fields": [
+        "activity_type",
+        "duration_minutes",
+        "user"
+      ],
+      "bearer": false,
+      "csrf": true
+    },
+    {
+      "path": "/api/v1/study-sessions/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/login/",
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "remember_me"
+      ],
+      "bearer": false,
+      "csrf": true
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "method": "GET",
+      "fields": [],
+      "bearer": false,
+      "csrf": false
+    }
+  ],
+  "responses": [
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/register/",
+      "status": 201
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/login/",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/login/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/logout/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/login/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/logout/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/login/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/logout/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/login/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/logout/",
+      "status": 403
+    },
+    {
+      "path": "/api/v1/auth/session/logout/",
+      "status": 403
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/study-sessions/ea92d4c0-ad08-4990-a1ef-20f133fefd17/",
+      "status": 404
+    },
+    {
+      "path": "/api/v1/study-sessions/ea92d4c0-ad08-4990-a1ef-20f133fefd17/",
+      "status": 404
+    },
+    {
+      "path": "/api/v1/study-sessions/ea92d4c0-ad08-4990-a1ef-20f133fefd17/",
+      "status": 404
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/study-sessions/",
+      "status": 201
+    },
+    {
+      "path": "/api/v1/study-sessions/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/login/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/session/",
+      "status": 200
+    }
+  ],
+  "status": "PASS",
+  "databaseBefore": {
+    "counts": {
+      "users": 0,
+      "profiles": 0,
+      "usersWithoutProfile": 0,
+      "profilesWithoutUser": 0
+    },
+    "checks": {
+      "integrityOk": true,
+      "foreignKeysOk": true,
+      "allUsersHaveProfiles": true,
+      "allProfilesHaveUsers": true
+    },
+    "ok": true
+  },
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1265,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "width": 901,
+      "height": 700,
+      "scrollWidth": 886,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "width": 900,
+      "height": 850,
+      "scrollWidth": 900,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "width": 768,
+      "height": 850,
+      "scrollWidth": 768,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "width": 375,
+      "height": 850,
+      "scrollWidth": 375,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "width": 320,
+      "height": 850,
+      "scrollWidth": 320,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    }
+  ],
+  "databaseAfter": {
+    "counts": {
+      "users": 2,
+      "profiles": 2,
+      "usersWithoutProfile": 0,
+      "profilesWithoutUser": 0
+    },
+    "checks": {
+      "integrityOk": true,
+      "foreignKeysOk": true,
+      "allUsersHaveProfiles": true,
+      "allProfilesHaveUsers": true
+    },
+    "ok": true
+  },
+  "checkCount": 42,
+  "localHttpSecureFlag": false,
+  "productionSecureFlag": "Verified by HTTPS backend test, not claimed from localHTTP browser",
+  "screenshotEmailRedaction": "Authenticated screenshot blurs QA email only; state/API checked without changing values",
+  "notCovered": [
+    "Real screen reader/Firefox/Safari/touch",
+    "Public deployment/realTLS",
+    "Protected route gating (FE03.6)",
+    "FullProfile UI/reset password"
+  ]
+}

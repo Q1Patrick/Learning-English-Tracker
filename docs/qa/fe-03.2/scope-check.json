@@ -1,0 +1,86 @@
+{
+  "task": "FE-03.2",
+  "baselineFiles": 261,
+  "method": "SHA256 for tracked and untracked nonignored files before/after implementation; ignored environment/build folders excluded",
+  "protectedUnchanged": 256,
+  "modified": [
+    {
+      "path": "PROGRESS.md",
+      "authorized": true,
+      "before": "86eed3bca4c7a4919a9004e6f2751aed2e3b8e28d4d6d28723cfd1dd7d3674fe",
+      "after": "4ee7eb551559b6d21d713dcb10ff66f97b563eab49873100695fa6408d717925"
+    },
+    {
+      "path": "TASKS.md",
+      "authorized": true,
+      "before": "bfa954377626c233a847bb67178a8c424b932713879b8073fcb4ef33bdf76285",
+      "after": "e1ac6cdb42efca2ccada13c79b9f18036c62968106fab74308ffe28915d06398"
+    },
+    {
+      "path": "frontend/README.md",
+      "authorized": true,
+      "before": "6f8bad4dd30f299c7ee8e57d26df8cdf181302e2f24981285a808ee0f169e510",
+      "after": "92cbbe9ab89ac390de1dda609f15da983dccc14cfd6ced9d3ea8e8cbda7ed158"
+    },
+    {
+      "path": "frontend/package.json",
+      "authorized": true,
+      "before": "98c14d2f1a4a90c3cf8104fc050a2ea4979d6887b52fe162fd86627fe5b8d9b7",
+      "after": "9a1b79d32754133e01f5170344934e2f7388bc9c4a48ed8844308019f89b0014"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "authorized": true,
+      "before": "e1eefd0ed1639c88d1213884ef760516884db9e168190e223fee6b063ad3e088",
+      "after": "32861758fdf15ff08c0a0bc56a23cc967b34aaba08922d69aabc4696d9553a77"
+    }
+  ],
+  "added": [
+    {
+      "path": "docs/qa/fe-03.2/browser-results.json",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-03.2/dashboard.png",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-03.2/health.png",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-03.2/http-results.json",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-03.2/protocol-results.json",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-03.2/verification-summary.json",
+      "authorized": true
+    },
+    {
+      "path": "frontend/.env.example",
+      "authorized": true
+    },
+    {
+      "path": "frontend/scripts/check-api.mjs",
+      "authorized": true
+    },
+    {
+      "path": "frontend/src/shared/api/client.ts",
+      "authorized": true
+    },
+    {
+      "path": "frontend/src/shared/api/errors.ts",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-03.2/scope-check.json",
+      "authorized": true
+    }
+  ],
+  "missing": [],
+  "status": "PASS"
+}

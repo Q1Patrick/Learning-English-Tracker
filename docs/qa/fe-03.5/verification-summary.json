@@ -1,0 +1,197 @@
+{
+  "task": "FE-03.5 Authentication State Management",
+  "verifiedOn": "2026-11-20",
+  "timezone": "Asia/Bangkok",
+  "branch": "feat/UI/UX",
+  "headAtStart": "33a0774",
+  "technicalStatus": "PASS",
+  "acceptanceStatus": "REVIEW — user double-check pending",
+  "authorization": "User approved the proposed server-side Django session approach and implementation of FE-03.5 with verification commands.",
+  "architecture": {
+    "frontend": "One AuthProvider/useSyncExternalStore + useAuth, persistent across routes",
+    "states": [
+      "checking",
+      "authenticated",
+      "anonymous",
+      "unavailable"
+    ],
+    "webAuthentication": "Django database-backed session, no JWT returned or stored by webflow",
+    "cookie": "let_sessionid; HttpOnly; host-only; SameSite=Lax; Secure in production",
+    "csrf": "Masked token returned in session DTO, private RAM, explicit protection for Login/Logout and cookie-authenticated writes",
+    "legacyJwt": "Existing Login/Refresh/Verify and Bearer clients remain compatible; web does not use them as fallback",
+    "pendingLoginRemoved": true
+  },
+  "policies": {
+    "normal": {
+      "browserSessionCookie": true,
+      "absoluteSeconds": 28800,
+      "idleSeconds": 1800
+    },
+    "remember": {
+      "persistentCookie": true,
+      "absoluteSeconds": 604800,
+      "idleSeconds": 86400
+    },
+    "bootstrapExtendsIdle": false,
+    "absoluteDeadlineSlides": false,
+    "logout": "Revokes current app session row server-side; oldcookie rejected; not a global JWT/all-device logout",
+    "tabSync": "Credential-free BroadcastChannel + focus/visibility; exclusive same-origin Web Lock for mutations when available, per-tab queue fallback"
+  },
+  "runtime": {
+    "djangoBefore": "4.2.30",
+    "djangoAfter": "5.2.19",
+    "minimumPython": "3.10",
+    "verifiedPython": "3.12.10",
+    "ciConfiguredPython": [
+      "3.10",
+      "3.11",
+      "3.12"
+    ],
+    "ciRemoteRun": false,
+    "noFrontendDependencyOrLockChanges": true
+  },
+  "checks": {
+    "frontendLint": "PASS",
+    "typeScriptProductionBuild": "PASS",
+    "apiClientRegression": {
+      "status": "PASS",
+      "checks": 12,
+      "httpChecks": 9,
+      "localChecks": 3,
+      "artifact": "frontend-quality.txt"
+    },
+    "pythonFullVerification": {
+      "status": "PASS",
+      "tests": 248,
+      "coveragePercent": 96,
+      "coverageScope": "Python apps/common, not frontend",
+      "artifact": "full-verification.txt"
+    },
+    "focusedAuthentication": {
+      "status": "PASS",
+      "tests": 37,
+      "subsetOfFullSuite": true,
+      "artifact": "backend-tests.txt"
+    },
+    "browser": {
+      "status": "PASS",
+      "coreChecks": 42,
+      "concurrencyAccessibilityChecks": 15,
+      "total": 57,
+      "coreArtifact": "browser-results.json",
+      "refinementArtifact": "concurrency-results.json",
+      "instance": "fe035-final",
+      "latestRuntimeSourceVerified": true,
+      "nativeZoomPercent": 200,
+      "viewports": [
+        320,
+        375,
+        768,
+        900,
+        901,
+        1024,
+        1280,
+        1366
+      ]
+    },
+    "quality": "pip/Ruff lint+format/Django check/migration drift/fresh disposable migrations/production checks/WSGI-ASGI imports PASS",
+    "independentReviews": "No blocking issue found; transport/coordinator/backend reviewed"
+  },
+  "securityEvidence": {
+    "jsCannotReadSessionCookie": true,
+    "noCredentialInWebStorageContextHistoryOrBroadcast": true,
+    "csrfMissingWrongAndUntrustedOriginRejected": true,
+    "oldSessionCookieRejectedAfterLogout": true,
+    "f5RestoresSameUser": true,
+    "offlineIsUnavailableNotAnonymous": true,
+    "abortedLoginCannotOvertakeQueuedLogout": true,
+    "crossTabLoginLogoutSerializedWithWebLocks": true,
+    "accountOwnershipReadWriteDelete404": true,
+    "forgedOwnerIgnored": true,
+    "serverIdleAndAbsoluteExpiryVerified": true,
+    "productionCookieSecureTestedUnderHttpsRequest": true,
+    "realProductionTlsTested": false
+  },
+  "qaData": {
+    "location": "OS Temp only, separate from learner DB",
+    "finalInstance": "fe035-final",
+    "users": 3,
+    "profiles": 3,
+    "studySessions": 2,
+    "createdViaActualApis": true,
+    "noMockApi": true,
+    "expiryTestMethod": "Age only app-session policy metadata in dedicated fe035-* QA DB; no account password changes",
+    "diagnosticInstanceRetained": "fe035-review",
+    "manualInstanceCounts": {
+      "users": 1,
+      "profiles": 1
+    },
+    "manualUserDataNotModified": true,
+    "newAppModels": 0,
+    "newAppMigrations": 0,
+    "learnerDatabaseUsed": false
+  },
+  "maintenanceFixes": {
+    "windowsSqlite": "Explicitly close SQLite connections in scripts/verify.py and tests/test_verification.py; transaction semantics preserved; five focused cleanup tests PASS",
+    "pythonUtilities": "Ruff formatting only on two extractors; launcher additionally gains validated --frontend-origin",
+    "history": "Initial formatter and Windows-cleanup failures retained in full-verification-attempt-1/2; final gate PASS"
+  },
+  "scope": {
+    "modifiedExistingFiles": [
+      ".github/workflows/django.yml",
+      "PROGRESS.md",
+      "README.md",
+      "TASKS.md",
+      "apps/accounts/urls.py",
+      "config/settings/base.py",
+      "config/settings/development.py",
+      "config/settings/production.py",
+      "docs/API.md",
+      "docs/MAINTENANCE.md",
+      "frontend/.env.example",
+      "frontend/README.md",
+      "frontend/scripts/extract-login-assets.py",
+      "frontend/scripts/extract-register-assets.py",
+      "frontend/scripts/run-auth-qa.py",
+      "frontend/src/README.md",
+      "frontend/src/app/layouts/MainLayout.tsx",
+      "frontend/src/features/auth/LoginPage.tsx",
+      "frontend/src/features/auth/login.css",
+      "frontend/src/features/auth/types.ts",
+      "frontend/src/main.tsx",
+      "frontend/src/shared/api/client.ts",
+      "pyproject.toml",
+      "requirements/base.txt",
+      "scripts/verify.py",
+      "tests/test_verification.py"
+    ],
+    "removedObsoleteFile": [
+      "frontend/src/features/auth/pendingLogin.ts"
+    ],
+    "noUnrelatedAppChanges": true,
+    "register420pxAndAssetsHeaderSidebarPreserved": true,
+    "apiContract": "../../../docs/API.md",
+    "inventory": "scope-check.json"
+  },
+  "notImplemented": [
+    "Protected Routes FE-03.6 (pages remain public placeholders, private APIs enforce authorization)",
+    "FullProfile UI/password-reset",
+    "Global legacy-JWT revocation/all-device logout/newrate-limiting",
+    "Database or backup encryption, CSP/MFA infrastructure",
+    "Publicdeployment/realTLS",
+    "Real screen reader/Firefox/Safari/touch tests"
+  ],
+  "cleanup": {
+    "ownedServersStopped": true,
+    "ownedChromeStopped": true,
+    "verifiedPortsStopped": [8105, 5179],
+    "qaDatabasesRetainedInTemp": true
+  },
+  "git": {
+    "staged": false,
+    "committed": false,
+    "pushed": false,
+    "merged": false,
+    "deployed": false
+  }
+}

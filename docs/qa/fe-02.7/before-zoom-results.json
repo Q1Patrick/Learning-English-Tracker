@@ -1,0 +1,84 @@
+{
+  "method": "Chrome default zoom 200% in isolated QA profile; cleared device metrics override",
+  "before": {
+    "width": 1471,
+    "height": 963,
+    "dpr": 1
+  },
+  "pref": 2,
+  "results": [
+    {
+      "path": "/",
+      "status": "PASS",
+      "width": 735,
+      "height": 481,
+      "dpr": 2,
+      "overflow": false
+    },
+    {
+      "path": "/login",
+      "status": "PASS",
+      "width": 735,
+      "height": 481,
+      "dpr": 2,
+      "overflow": false
+    },
+    {
+      "path": "/register",
+      "status": "PASS",
+      "width": 735,
+      "height": 481,
+      "dpr": 2,
+      "overflow": false
+    },
+    {
+      "path": "/dashboard",
+      "status": "PASS",
+      "width": 735,
+      "height": 481,
+      "dpr": 2,
+      "overflow": false
+    },
+    {
+      "path": "/vocabulary",
+      "status": "PASS",
+      "width": 735,
+      "height": 481,
+      "dpr": 2,
+      "overflow": false
+    },
+    {
+      "path": "/study-sessions",
+      "status": "PASS",
+      "width": 735,
+      "height": 481,
+      "dpr": 2,
+      "overflow": false
+    },
+    {
+      "path": "/goals",
+      "status": "PASS",
+      "width": 735,
+      "height": 481,
+      "dpr": 2,
+      "overflow": false
+    },
+    {
+      "path": "/profile",
+      "status": "PASS",
+      "width": 735,
+      "height": 481,
+      "dpr": 2,
+      "overflow": false
+    },
+    {
+      "path": "/khong-ton-tai",
+      "status": "PASS",
+      "width": 735,
+      "height": 481,
+      "dpr": 2,
+      "overflow": false
+    }
+  ],
+  "screenshot": "C:\\Users\\Admin\\AppData\\Local\\Temp\\fe027-stage4-c625a4088da843438cdbcb79ca7c42e2/native-zoom-200.png"
+}

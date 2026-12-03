@@ -1,0 +1,145 @@
+FE-03.5 full verification
+Date: 2026-11-20 (Asia/Bangkok)
+Command: python scripts/verify.py
+No --database-copy or learner database operation was requested.
+Output below is sanitized for credentials and local user paths.
+Exit code: 1
+
+Checking Git hygiene, dependencies, lint and formatting...
+No broken requirements found.
+All checks passed!
+131 files already formatted
+System check identified no issues (0 silenced).
+No changes detected
+Creating test database for alias 'default'...
+System.Management.Automation.RemoteException
+........................................................................................................................................................................................................................................EEEEE...........
+======================================================================
+ERROR: test_database_copy_migrations_never_modify_original (tests.test_verification.DatabaseVerificationTests.test_database_copy_migrations_never_modify_original)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '[user-home]\\AppData\\Local\\Temp\\tracker-db-test-kqqosbmc\\copy.sqlite3'
+System.Management.Automation.RemoteException
+During handling of the above exception, another exception occurred:
+System.Management.Automation.RemoteException
+Traceback (most recent call last):
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '[user-home]\\AppData\\Local\\Temp\\tracker-db-test-kqqosbmc\\copy.sqlite3'
+System.Management.Automation.RemoteException
+======================================================================
+ERROR: test_foreign_key_violations_are_detected (tests.test_verification.DatabaseVerificationTests.test_foreign_key_violations_are_detected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '[user-home]\\AppData\\Local\\Temp\\tracker-db-test-joar39kk\\learner.sqlite3'
+System.Management.Automation.RemoteException
+During handling of the above exception, another exception occurred:
+System.Management.Automation.RemoteException
+Traceback (most recent call last):
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '[user-home]\\AppData\\Local\\Temp\\tracker-db-test-joar39kk\\learner.sqlite3'
+System.Management.Automation.RemoteException
+======================================================================
+ERROR: test_inspection_is_read_only_and_counts_learner_tables (tests.test_verification.DatabaseVerificationTests.test_inspection_is_read_only_and_counts_learner_tables)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '[user-home]\\AppData\\Local\\Temp\\tracker-db-test-i3v4rfc2\\learner.sqlite3'
+System.Management.Automation.RemoteException
+During handling of the above exception, another exception occurred:
+System.Management.Automation.RemoteException
+Traceback (most recent call last):
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '[user-home]\\AppData\\Local\\Temp\\tracker-db-test-i3v4rfc2\\learner.sqlite3'
+System.Management.Automation.RemoteException
+======================================================================
+ERROR: test_missing_source_is_not_created (tests.test_verification.DatabaseVerificationTests.test_missing_source_is_not_created)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '[user-home]\\AppData\\Local\\Temp\\tracker-db-test-984zyyfm\\learner.sqlite3'
+System.Management.Automation.RemoteException
+During handling of the above exception, another exception occurred:
+System.Management.Automation.RemoteException
+Traceback (most recent call last):
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '[user-home]\\AppData\\Local\\Temp\\tracker-db-test-984zyyfm\\learner.sqlite3'
+System.Management.Automation.RemoteException
+======================================================================
+ERROR: test_row_loss_in_copy_is_rejected_and_original_survives (tests.test_verification.DatabaseVerificationTests.test_row_loss_in_copy_is_rejected_and_original_survives)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '[user-home]\\AppData\\Local\\Temp\\tracker-db-test-63uad94p\\learner.sqlite3'
+System.Management.Automation.RemoteException
+During handling of the above exception, another exception occurred:
+System.Management.Automation.RemoteException
+Traceback (most recent call last):
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "[user-home]\AppData\Local\Python\pythoncore-3.12-64\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '[user-home]\\AppData\\Local\\Temp\\tracker-db-test-63uad94p\\learner.sqlite3'
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 248 tests in 6.426s
+System.Management.Automation.RemoteException
+FAILED (errors=5)
+Destroying test database for alias 'default'...
+System.Management.Automation.RemoteException
+Found 248 test(s).
+System check identified no issues (0 silenced).
+FAIL: Command '('[workspace]\\.venv\\Scripts\\python.exe', '-m', 'coverage', 'run', 'manage.py', 'test', '--noinput')' returned non-zero exit status 1.

@@ -1,8 +1,10 @@
 import { apiClient } from '../../shared/api/client.ts'
 import { ApiError } from '../../shared/api/errors.ts'
+import { withRequestTimeout } from '../../shared/api/request-timeout.ts'
 import type { LoginInput, SessionResponse, SessionUser } from './types.ts'
 
 const sessionCheckTimeoutMs = 8_000
+const logoutTimeoutMs = 8_000
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -54,21 +56,11 @@ function parseSessionResponse(value: unknown): SessionResponse {
 }
 
 export async function fetchSession({ signal }: { signal?: AbortSignal } = {}): Promise<SessionResponse> {
-  // Chỉ giới hạn GET. POST Login/Logout có thể đã được Django xử lý khi mất phản hồi.
-  const timeout = AbortSignal.timeout(sessionCheckTimeoutMs)
-  const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout
-  try {
-    return parseSessionResponse(await apiClient.request<unknown>('auth/session/', {
-      session: true,
-      signal: requestSignal,
-    }))
-  } catch (error: unknown) {
-    // Timeout là lỗi có thể Thử lại. Abort từ coordinator vẫn được bỏ qua như trước.
-    if (timeout.aborted && requestSignal.reason === timeout.reason) {
-      throw new ApiError({ kind: 'network', code: 'session_check_timeout' })
-    }
-    throw error
-  }
+  const response = await withRequestTimeout(
+    (requestSignal) => apiClient.request<unknown>('auth/session/', { session: true, signal: requestSignal }),
+    { milliseconds: sessionCheckTimeoutMs, code: 'session_check_timeout', signal },
+  )
+  return parseSessionResponse(response)
 }
 
 export async function createSession(
@@ -92,12 +84,18 @@ export async function createSession(
 }
 
 export async function deleteSession(csrfToken: string): Promise<SessionResponse> {
-  const response = parseSessionResponse(await apiClient.request<unknown>('auth/session/logout/', {
-    method: 'POST',
-    session: true,
-    csrfToken,
-    body: {},
-  }))
+  // Hết thời gian chờ chỉ hủy việc chờ ở browser. Coordinator kiểm tra lại phiên ở Django.
+  const payload = await withRequestTimeout(
+    (signal) => apiClient.request<unknown>('auth/session/logout/', {
+      method: 'POST',
+      session: true,
+      csrfToken,
+      body: {},
+      signal,
+    }),
+    { milliseconds: logoutTimeoutMs, code: 'session_logout_timeout' },
+  )
+  const response = parseSessionResponse(payload)
   if (response.data.authenticated) {
     throw new ApiError({ kind: 'invalid-response', code: 'invalid_session_logout_response' })
   }

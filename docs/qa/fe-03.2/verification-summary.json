@@ -1,0 +1,111 @@
+{
+  "task": "FE-03.2",
+  "date": "2026-11-19",
+  "timezone": "Asia/Bangkok",
+  "status": "TECHNICAL_COMPLETE_AWAITING_USER_DOUBLE_CHECK",
+  "branch": "feat/UI/UX",
+  "head": "33a0774",
+  "implemented": [
+    "Reusable TypeScript Fetch client; explicit Bearer only",
+    "Structured safe errors; raw JSON preserved; cancellation",
+    "API root confinement and blocked redirects",
+    "Vite dev/preview proxy preserving /api/v1/",
+    "Public frontend env example; no secrets",
+    "Reproducible check:api command and README"
+  ],
+  "environment": {
+    "node": "26.13.1",
+    "python": "3.12.10",
+    "django": "4.2.30",
+    "vite": "8.3.8",
+    "browser": "Chrome/157.0.8103.79",
+    "djangoSettings": "config.settings.test",
+    "database": ":memory:",
+    "migrationsApplied": false,
+    "usersCreated": false,
+    "tokensCreated": false,
+    "mockServer": false
+  },
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe manage.py check --settings=config.settings.test",
+      "exitCode": 0,
+      "result": "System check identified no issues"
+    },
+    {
+      "command": "npm.cmd run check:api -- --save",
+      "cwd": "frontend",
+      "exitCode": 0,
+      "checks": 12,
+      "realHttpRequests": 9,
+      "localValidationChecks": 3,
+      "evidence": "http-results.json"
+    },
+    {
+      "command": "npm.cmd run lint",
+      "cwd": "frontend",
+      "exitCode": 0
+    },
+    {
+      "command": "npm.cmd run build",
+      "cwd": "frontend",
+      "exitCode": 0,
+      "modules": 2196,
+      "jsKB": 288.33,
+      "jsGzipKB": 90.14,
+      "cssKB": 10.76,
+      "cssGzipKB": 2.67
+    }
+  ],
+  "browser": {
+    "status": "PASS",
+    "clientChecks": 9,
+    "layoutSmokeChecks": 6,
+    "actualApiFetches": 6,
+    "implicitAuthorization": false,
+    "implicitCookies": false,
+    "runtimeExceptions": 0,
+    "evidence": "browser-results.json"
+  },
+  "protocol": {
+    "status": "PASS",
+    "checks": 2,
+    "evidence": "protocol-results.json"
+  },
+  "review": {
+    "blockingFindingsRemaining": 0,
+    "fixed": [
+      "Ambiguous // base path could change origin",
+      "Credential-redaction collision changed valid machine error code"
+    ],
+    "regressionsAdded": true
+  },
+  "limitations": [
+    "No valid Bearer/login/refresh/profile success check in this task",
+    "Real HTTP204/205 and malformed JSON success not exercised",
+    "Development proxy is not production hosting",
+    "Session, Remember me and password reset require FE-03 follow-up/TV1 contract"
+  ],
+  "artifacts": [
+    "http-results.json",
+    "browser-results.json",
+    "protocol-results.json",
+    "health.png",
+    "dashboard.png",
+    "scope-check.json"
+  ],
+  "cleanup": {
+    "ownedDjangoStopped": true,
+    "ownedViteStopped": true,
+    "ownedChromeClosed": true
+  },
+  "git": {
+    "staged": false,
+    "committed": false,
+    "pushed": false,
+    "prCreated": false,
+    "backendModified": false,
+    "frontendDependenciesChanged": false,
+    "lockfileChanged": false
+  }
+}

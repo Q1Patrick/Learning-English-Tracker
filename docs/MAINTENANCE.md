@@ -49,7 +49,7 @@ Lệnh từ chối khoảng thời gian quá ngắn so với timeout/retry; cậ
 
 ## Nâng dependency
 
-Nhánh này giữ tương thích Python 3.9 hiện có, cập nhật Django lên 4.2.30 và cấu hình CI trên Python 3.9–3.12. Django 4.2 hết hỗ trợ bảo mật ngày 07/04/2026 theo [Django](https://www.djangoproject.com/weblog/2026/apr/07/security-releases/). Cần chuyển sang Python/Django còn hỗ trợ trước khi triển khai công khai; test xanh không chứng minh dependency không có CVE.
+Nhánh này dùng Django 5.2.19 LTS và yêu cầu Python 3.10 trở lên; CI kiểm tra Python 3.10–3.12. Django 4.2 đã hết hỗ trợ bảo mật ngày 07/04/2026 theo [Django](https://www.djangoproject.com/weblog/2026/apr/07/security-releases/). Bản nâng cấp chuyển sang dòng Django còn được hỗ trợ; test xanh không chứng minh dependency không có CVE.
 
 Nâng major bằng thay đổi riêng:
 

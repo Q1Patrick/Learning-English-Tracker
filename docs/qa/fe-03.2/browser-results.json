@@ -1,0 +1,159 @@
+{
+  "task": "FE-03.2",
+  "browser": "Chrome/157.0.8103.79",
+  "checks": [
+    {
+      "name": "Browser imports and executes the actual TypeScript client",
+      "status": "PASS"
+    },
+    {
+      "name": "auth/me/",
+      "status": "PASS",
+      "httpStatus": 401,
+      "code": "not_authenticated",
+      "requestId": "8668797a-a638-4331-8296-20d3886de57a"
+    },
+    {
+      "name": "auth/register/",
+      "status": "PASS",
+      "httpStatus": 400,
+      "code": "validation_error",
+      "requestId": "fc83e186-fecb-4b98-963c-2512371d1cbd"
+    },
+    {
+      "name": "auth/login/",
+      "status": "PASS",
+      "httpStatus": 400,
+      "code": "validation_error",
+      "requestId": "87a89fa0-7c01-46cb-a0c8-a90bf593aa51"
+    },
+    {
+      "name": "auth/token/refresh/",
+      "status": "PASS",
+      "httpStatus": 400,
+      "code": "validation_error",
+      "requestId": "4a5b8785-a86d-4ae3-932b-f593798e5e48"
+    },
+    {
+      "name": "fe032-not-found/",
+      "status": "PASS",
+      "httpStatus": 404,
+      "code": "http_error",
+      "requestId": "11cadcfa-c43c-463b-8593-c231d5bc34bd"
+    },
+    {
+      "name": "Browser cancellation preserves AbortError",
+      "status": "PASS"
+    },
+    {
+      "name": "Browser rejects escaped endpoints before fetch",
+      "status": "PASS"
+    },
+    {
+      "name": "Browser rejects ambiguous base origins",
+      "status": "PASS"
+    },
+    {
+      "name": "Layout smoke /dashboard width 375",
+      "status": "PASS"
+    },
+    {
+      "name": "Layout smoke /dashboard width 1487",
+      "status": "PASS"
+    },
+    {
+      "name": "Layout smoke /login width 375",
+      "status": "PASS"
+    },
+    {
+      "name": "Layout smoke /login width 1487",
+      "status": "PASS"
+    },
+    {
+      "name": "Layout smoke /profile width 375",
+      "status": "PASS"
+    },
+    {
+      "name": "Layout smoke /profile width 1487",
+      "status": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/api/v1/health/",
+      "method": "GET",
+      "authorizationPresent": false,
+      "cookiePresent": false
+    },
+    {
+      "path": "/api/v1/auth/me/",
+      "method": "GET",
+      "authorizationPresent": false,
+      "cookiePresent": false
+    },
+    {
+      "path": "/api/v1/auth/register/",
+      "method": "POST",
+      "authorizationPresent": false,
+      "cookiePresent": false
+    },
+    {
+      "path": "/api/v1/auth/login/",
+      "method": "POST",
+      "authorizationPresent": false,
+      "cookiePresent": false
+    },
+    {
+      "path": "/api/v1/auth/token/refresh/",
+      "method": "POST",
+      "authorizationPresent": false,
+      "cookiePresent": false
+    },
+    {
+      "path": "/api/v1/fe032-not-found/",
+      "method": "GET",
+      "authorizationPresent": false,
+      "cookiePresent": false
+    }
+  ],
+  "responses": [
+    {
+      "path": "/api/v1/health/",
+      "status": 200,
+      "mimeType": "application/json",
+      "requestId": "6017cb6d-3924-4c37-bb5b-153ff4801ebd"
+    },
+    {
+      "path": "/api/v1/auth/me/",
+      "status": 401,
+      "mimeType": "application/json",
+      "requestId": "8668797a-a638-4331-8296-20d3886de57a"
+    },
+    {
+      "path": "/api/v1/auth/register/",
+      "status": 400,
+      "mimeType": "application/json",
+      "requestId": "fc83e186-fecb-4b98-963c-2512371d1cbd"
+    },
+    {
+      "path": "/api/v1/auth/login/",
+      "status": 400,
+      "mimeType": "application/json",
+      "requestId": "87a89fa0-7c01-46cb-a0c8-a90bf593aa51"
+    },
+    {
+      "path": "/api/v1/auth/token/refresh/",
+      "status": 400,
+      "mimeType": "application/json",
+      "requestId": "4a5b8785-a86d-4ae3-932b-f593798e5e48"
+    },
+    {
+      "path": "/api/v1/fe032-not-found/",
+      "status": 404,
+      "mimeType": "text/html",
+      "requestId": "11cadcfa-c43c-463b-8593-c231d5bc34bd"
+    }
+  ],
+  "runtimeErrors": [],
+  "status": "PASS"
+}

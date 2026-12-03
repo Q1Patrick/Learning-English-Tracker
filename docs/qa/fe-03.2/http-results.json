@@ -1,0 +1,89 @@
+{
+  "task": "FE-03.2",
+  "timestamp": "2026-11-19T05:47:33.987Z",
+  "method": "Real HTTP requests through Vite to the existing Django endpoints; no mocks/accounts/tokens",
+  "checks": [
+    {
+      "name": "Django health JSON is returned without unwrapping",
+      "status": "PASS",
+      "httpStatus": 200,
+      "healthy": true
+    },
+    {
+      "name": "Query parameters reach the real health endpoint",
+      "status": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "name": "Anonymous current user is HTTP 401",
+      "status": "PASS",
+      "httpStatus": 401,
+      "code": "not_authenticated",
+      "requestId": "b482bf10-e684-4e8a-a352-d7679c5a0cc8"
+    },
+    {
+      "name": "Empty register preserves field validation errors",
+      "status": "PASS",
+      "httpStatus": 400,
+      "code": "validation_error",
+      "requestId": "7393be7f-b937-48fe-b628-cff2780d6294"
+    },
+    {
+      "name": "Empty login preserves field validation errors",
+      "status": "PASS",
+      "httpStatus": 400,
+      "code": "validation_error",
+      "requestId": "523c71f9-9a91-45e7-ae8d-294cff40de67"
+    },
+    {
+      "name": "Empty refresh preserves field validation errors",
+      "status": "PASS",
+      "httpStatus": 400,
+      "code": "validation_error",
+      "requestId": "ccf24338-3313-446d-906f-1785c46d843f"
+    },
+    {
+      "name": "Submitted input cannot overwrite the server error code",
+      "status": "PASS",
+      "httpStatus": 400,
+      "code": "validation_error"
+    },
+    {
+      "name": "Django HTML 404 remains a safe HTTP error",
+      "status": "PASS",
+      "httpStatus": 404,
+      "code": "http_error",
+      "requestId": "f2802ba0-d516-4bd3-9644-f7e341bdbce3"
+    },
+    {
+      "name": "Unsupported response format remains HTTP 406",
+      "status": "PASS",
+      "httpStatus": 406,
+      "code": "not_acceptable",
+      "requestId": "4ae6955a-1d1b-4e1d-8230-fc3d9aaca754"
+    },
+    {
+      "name": "Abort stays cancellation instead of a network error",
+      "status": "PASS",
+      "errorName": "AbortError"
+    },
+    {
+      "name": "Endpoint cannot escape the configured API root",
+      "status": "PASS",
+      "rejectedPaths": 6
+    },
+    {
+      "name": "Invalid base configuration cannot change the target origin",
+      "status": "PASS",
+      "rejectedConfigurations": 8
+    }
+  ],
+  "notRun": [
+    "Valid Bearer/login/refresh success (FE-03.4+)",
+    "Real HTTP 204/205",
+    "Non-JSON or malformed JSON success"
+  ],
+  "apiOrigin": "http://127.0.0.1:5173",
+  "apiPath": "/api/v1/",
+  "status": "PASS"
+}

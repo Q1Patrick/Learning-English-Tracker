@@ -15,7 +15,7 @@ export default function SessionStatus() {
       </button>
       {signOutStatus === 'failed' && (
         <p className="session-status__error" role="alert">
-          Chưa xác nhận được đăng xuất. Vui lòng kiểm tra kết nối và thử lại.
+          Phiên vẫn còn hiệu lực. Bạn có thể bấm Đăng xuất để thử lại.
         </p>
       )}
     </div>

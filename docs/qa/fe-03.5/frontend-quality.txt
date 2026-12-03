@@ -1,0 +1,47 @@
+FE-03.5 final frontend/regression outputs — 2026-11-20
+Actual commands: check:api via Vite5179/Django8105, lint, TypeScript/Vite build.
+
+> frontend@0.0.0 check:api
+> node scripts/check-api.mjs
+
+PASS Django health JSON is returned without unwrapping
+PASS Query parameters reach the real health endpoint
+PASS Anonymous current user is HTTP 401
+PASS Empty register preserves field validation errors
+PASS Empty login preserves field validation errors
+PASS Empty refresh preserves field validation errors
+PASS Submitted input cannot overwrite the server error code
+PASS Django HTML 404 remains a safe HTTP error
+PASS Unsupported response format remains HTTP 406
+PASS Abort stays cancellation instead of a network error
+PASS Endpoint cannot escape the configured API root
+PASS Invalid base configuration cannot change the target origin
+PASS: 12/12 API checks passed
+
+> frontend@0.0.0 lint
+> oxlint
+
+
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 2219 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                    0.47 kB │ gzip:   0.31 kB
+dist/assets/register-cap-CcGAKhAx.png              8.00 kB
+dist/assets/login-illustration-JimUxXP3.webp     437.85 kB
+dist/assets/register-illustration-DdWXWn3S.webp  618.69 kB
+dist/assets/index-BLI38T_G.css                    20.94 kB │ gzip:   4.65 kB
+dist/assets/index-CZsGQ_4h.js                    318.51 kB │ gzip: 101.15 kB
+
+✓ built in 450ms
+
+
+Manual and dedicated QA counts; runtime version; git diff --check (normalization notices omitted)
+manual: users1 profiles1, noorphans, integrity/FK PASS
+fe035-final: users3 profiles3, noorphans, integrity/FK PASS
+Django5.2.19; git diff --check exit0.
+Full Python verification and upgrade/Windows cleanup logs are separate artifacts.

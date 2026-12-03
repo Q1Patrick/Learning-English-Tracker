@@ -1,6 +1,12 @@
 # Learning English Tracker — Frontend
 
-React + TypeScript + Vite. FE-03.5 dùng Django server-side session để khôi phục phiên khi F5, hỗ trợ Remember me và Logout phía server. FE-03.6 dùng phiên này để bảo vệ Dashboard và các trang học. Xem mục FE-03.6 để chạy và double-check luồng hiện tại.
+React + TypeScript + Vite. Đăng ký và đăng nhập nối Django thật. Phiên Django hỗ trợ Remember me, khôi phục sau F5, bảo vệ trang và đăng xuất phía server. Profile đọc dữ liệu thật. Dashboard, Vocabulary, Daily Goals và Study Sessions đang là trang khung chờ FE-04.
+
+## Phạm vi trình duyệt
+
+Bundle production nhắm tới **Chrome 111+, Edge 111+, Firefox 114+, Safari 16.4+ và Safari trên iOS 16.4+**, theo [mốc của Vite 8](https://vite.dev/config/build-options.html#build-target). Đây là mốc tương thích của bản build. Xem [nghiệm thu FE-03](../docs/qa/fe-03.9/ACCEPTANCE.md) để biết trình duyệt và tình huống đã chạy thực tế. Dùng bản trình duyệt hiện hành khi chạy Vite dev.
+
+Phiên và Profile dùng `AbortController` và bộ đếm thời gian để giới hạn chờ. Cơ chế đồng bộ ưu tiên Web Locks và BroadcastChannel khi có. Khi thiếu Web Locks, các thao tác phiên vẫn chạy tuần tự trong từng tab. Khi thiếu BroadcastChannel, phiên được kiểm tra lại khi quay về tab.
 
 ## Chạy và kiểm tra
 
@@ -21,7 +27,7 @@ npm.cmd run build
 npm.cmd run preview -- --host 127.0.0.1
 ```
 
-Lint kiểm tra source; build kiểm tra TypeScript và xuất `dist/`; preview xem thử bản build local. Project chưa có script `test`; `check:api` bên dưới kiểm tra HTTP thật, không dùng test framework. Máy mới cần Node/npm và `npm.cmd ci` theo lockfile; không cần cài lại dependency sau mỗi sửa nhỏ.
+Lint kiểm tra mã nguồn, build kiểm tra TypeScript và xuất `dist/`, preview phục vụ bản build local. `check:api` kiểm tra HTTP thật. [Script hồi quy xác thực](../docs/qa/fe-03.9/ACCEPTANCE.md) chạy bản build trên Chrome hoặc Edge cùng Django QA. Máy mới cần Node/npm và `npm.cmd ci` theo lockfile.
 
 ## FE-03.2 — API client và development proxy
 
@@ -166,6 +172,8 @@ Minh chứng: [tổng hợp](../docs/qa/fe-03.3/verification-summary.json), [28 
 
 ## FE-03.4 — Login UI và API thật
 
+Phần này lưu mốc Login ban đầu. Các mục từ FE-03.5 mô tả phiên Django hiện tại.
+
 Login dùng ảnh `Login.png` đã bàn giao, card480px với vùng field420px theo kích thước Register người dùng vừa nghiệm thu. Có label thật, password toggle, focus lỗi, loading/disable, chống gửi lặp và hủy request khi rời trang. Thông báo Register thành công được giữ nguyên. Mỗi phần xử lý chính có chú thích trong source để review/debug.
 
 ### Chạy lại để double-check
@@ -302,7 +310,7 @@ Test session dùng enforce_csrf_checks=True và test database riêng. verify.py 
 
 Login/logout POST không tự lặp lại sau lỗi mạng. Khi chưa rõ server đã commit hay chưa, coordinator GET để đối chiếu. Response cũ không ghi đè mutation mới; Web Locks đồng bộ mutation giữa tab khi có API này, fallback là queue trong tab và recheck khi focus/visibility/notification. BroadcastChannel chỉ gửi session-changed, không gửi user hoặc secret.
 
-Cookie HttpOnly giảm khả năng đọc trực tiếp bằng JavaScript, không chữa XSS hoặc thay thế authorization. Django kiểm tra ownership mỗi API. Route guard được bổ sung trong FE-03.6; tích hợp API Profile và Reset password chưa triển khai. Logout này hủy phiên web hiện tại, không thu hồi JWT legacy hoặc phiên độc lập ở thiết bị khác. TLS thật, mã hóa backup, CSP/MFA/rate-limit production chưa được triển khai trong task này.
+Cookie phiên HttpOnly và Django kiểm tra quyền sở hữu ở mỗi API. FE-03.6 bảo vệ các route, FE-03.8 kết nối trang xem hồ sơ với API. Đặt lại mật khẩu thuộc phạm vi riêng. Logout hủy phiên web hiện tại. JWT legacy và các phiên độc lập có vòng đời riêng.
 
 ### Kết quả QA ngày20/11/2026
 
@@ -354,10 +362,10 @@ npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 5187 --strictPort
 ```
 
 1. Mở `http://127.0.0.1:5187/register` trong cửa sổ ẩn danh và tạo tài khoản QA nếu đây là lần đầu dùng instance này. Mở `/profile`, đăng nhập với **Remember me bỏ chọn**, rồi giữ nguyên tab khoảng 30 giây, không F5. Đạt khi Profile tự chuyển về Login. Đăng nhập lại mở đúng Profile.
-2. Để kiểm tra lỗi mạng, đăng nhập với **Remember me được chọn**, mở Profile và bật **Network → Offline** trong DevTools. Bấm **Đăng xuất**. Đạt khi trang giữ `/profile`, ẩn nội dung học và hiện **Thử lại**. Tắt Offline rồi bấm **Thử lại**. Đạt khi Profile hiện lại vì Django vẫn giữ phiên. Lần bấm Logout tiếp theo khi online phải đưa về Login.
+2. Để kiểm tra lỗi mạng, đăng nhập với **Remember me được chọn**, mở Profile và bật **Network → Offline** trong DevTools. Bấm **Đăng xuất**. Đạt khi trang giữ `/profile`, ẩn nội dung học và hiện **Kiểm tra phiên**. Tắt Offline rồi bấm **Kiểm tra phiên**. Đạt khi Profile hiện lại vì Django vẫn giữ phiên. Lần bấm Logout tiếp theo khi online phải đưa về Login.
 3. Mở Profile ở hai tab khi đang đăng nhập. Logout ở một tab rồi xem tab còn lại. Đạt khi cả hai yêu cầu đăng nhập mà không cần F5.
 
-`GET /api/v1/auth/session/` có giới hạn chờ 8 giây nếu phản hồi bị treo. Chế độ Offline thường báo lỗi ngay, nên bước 2 kiểm tra cách giao diện phục hồi khi mất kết nối. Mất phản hồi sau khi POST Logout đã tới Django được kiểm riêng: giao diện đọc lại trạng thái phiên để quyết định có chuyển Login hay không, và giữ một POST cho mỗi lần người dùng bấm Logout.
+`GET /api/v1/auth/session/`, `GET /api/v1/auth/me/` và `POST /api/v1/auth/session/logout/` có giới hạn chờ 8 giây cho từng request. Khi Logout quá hạn, ứng dụng đối chiếu bằng GET. Phiên đã hủy thì về Login, phiên còn hiệu lực thì hiện lại nội dung cùng hướng dẫn thử đăng xuất lại, và lỗi GET thì hiện nút **Kiểm tra phiên**. Mỗi lần bấm Logout gửi tối đa một POST.
 
 ## FE-03.8 — Xem hồ sơ từ Django
 

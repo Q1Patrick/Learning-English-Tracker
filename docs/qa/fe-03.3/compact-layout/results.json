@@ -1,0 +1,362 @@
+{
+  "task": "FE-03.3 desktop sizing refinement",
+  "date": "2026-11-19",
+  "scope": {"modified":["frontend/src/features/auth/auth.css"],"added":["docs/qa/fe-03.3/compact-layout/desktop-after.png","docs/qa/fe-03.3/compact-layout/desktop-before.png","docs/qa/fe-03.3/compact-layout/mobile-unchanged.png","docs/qa/fe-03.3/compact-layout/results.json"],"unchangedBaselineFiles":297,"status":"PASS"},
+  "supersedes": "Parent directory browser-results.json records the earlier full integration run and earlier desktop sizes. This report verifies the current desktop size refinement.",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Layout 1366x768",
+      "status": "PASS",
+      "width": 1366,
+      "height": 768,
+      "pageHeight": 768,
+      "scrollWidth": 1366,
+      "contentWidth": 480,
+      "contentHeight": 553.625,
+      "contentTop": 107.1875,
+      "buttonHeight": 56,
+      "inputFont": "18px",
+      "headingFont": "32px",
+      "iconWidth": 32
+    },
+    {
+      "name": "Layout 1366x600",
+      "status": "PASS",
+      "width": 1366,
+      "height": 600,
+      "pageHeight": 600,
+      "scrollWidth": 1366,
+      "contentWidth": 480,
+      "contentHeight": 553.625,
+      "contentTop": 23.1875,
+      "buttonHeight": 56,
+      "inputFont": "18px",
+      "headingFont": "32px",
+      "iconWidth": 32
+    },
+    {
+      "name": "Layout 1280x720",
+      "status": "PASS",
+      "width": 1280,
+      "height": 720,
+      "pageHeight": 720,
+      "scrollWidth": 1280,
+      "contentWidth": 480,
+      "contentHeight": 553.625,
+      "contentTop": 83.1875,
+      "buttonHeight": 56,
+      "inputFont": "18px",
+      "headingFont": "32px",
+      "iconWidth": 32
+    },
+    {
+      "name": "Layout 1024x600",
+      "status": "PASS",
+      "width": 1024,
+      "height": 600,
+      "pageHeight": 600,
+      "scrollWidth": 1024,
+      "contentWidth": 464.734375,
+      "contentHeight": 553.625,
+      "contentTop": 23.1875,
+      "buttonHeight": 56,
+      "inputFont": "18px",
+      "headingFont": "32px",
+      "iconWidth": 32
+    },
+    {
+      "name": "Layout 901x600",
+      "status": "PASS",
+      "width": 901,
+      "height": 600,
+      "pageHeight": 600,
+      "scrollWidth": 901,
+      "contentWidth": 408.9375,
+      "contentHeight": 553.625,
+      "contentTop": 23.1875,
+      "buttonHeight": 56,
+      "inputFont": "18px",
+      "headingFont": "32px",
+      "iconWidth": 32
+    },
+    {
+      "name": "Layout 1920x1080",
+      "status": "PASS",
+      "width": 1920,
+      "height": 1080,
+      "pageHeight": 1080,
+      "scrollWidth": 1920,
+      "contentWidth": 480,
+      "contentHeight": 553.625,
+      "contentTop": 263.1875,
+      "buttonHeight": 56,
+      "inputFont": "18px",
+      "headingFont": "32px",
+      "iconWidth": 32
+    },
+    {
+      "name": "Layout 900x850",
+      "status": "PASS",
+      "width": 900,
+      "height": 850,
+      "pageHeight": 850,
+      "scrollWidth": 900,
+      "contentWidth": 548,
+      "contentHeight": 699,
+      "contentTop": 75.5,
+      "buttonHeight": 74,
+      "inputFont": "20px",
+      "headingFont": "40px",
+      "iconWidth": 40
+    },
+    {
+      "name": "Layout 768x850",
+      "status": "PASS",
+      "width": 768,
+      "height": 850,
+      "pageHeight": 850,
+      "scrollWidth": 768,
+      "contentWidth": 548,
+      "contentHeight": 699,
+      "contentTop": 75.5,
+      "buttonHeight": 74,
+      "inputFont": "20px",
+      "headingFont": "40px",
+      "iconWidth": 40
+    },
+    {
+      "name": "Layout 375x850",
+      "status": "PASS",
+      "width": 375,
+      "height": 850,
+      "pageHeight": 850,
+      "scrollWidth": 375,
+      "contentWidth": 343,
+      "contentHeight": 636.53125,
+      "contentTop": 106.734375,
+      "buttonHeight": 60,
+      "inputFont": "16px",
+      "headingFont": "34px",
+      "iconWidth": 32
+    },
+    {
+      "name": "Layout 320x850",
+      "status": "PASS",
+      "width": 320,
+      "height": 850,
+      "pageHeight": 850,
+      "scrollWidth": 320,
+      "contentWidth": 288,
+      "contentHeight": 636.53125,
+      "contentTop": 106.734375,
+      "buttonHeight": 60,
+      "inputFont": "16px",
+      "headingFont": "34px",
+      "iconWidth": 32
+    },
+    {
+      "name": "Mobile sizing unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop form reduced and fits viewport",
+      "status": "PASS",
+      "before": {
+        "width": 1366,
+        "height": 768,
+        "pageHeight": 808,
+        "scrollWidth": 1351,
+        "contentWidth": 548,
+        "contentHeight": 699,
+        "contentTop": 54.625,
+        "buttonHeight": 74,
+        "inputFont": "20px",
+        "headingFont": "40px",
+        "iconWidth": 40
+      },
+      "after": {
+        "width": 1366,
+        "height": 768,
+        "pageHeight": 768,
+        "scrollWidth": 1366,
+        "contentWidth": 480,
+        "contentHeight": 553.625,
+        "contentTop": 107.1875,
+        "buttonHeight": 56,
+        "inputFont": "18px",
+        "headingFont": "32px",
+        "iconWidth": 32
+      }
+    },
+    {
+      "name": "Password toggle hit areas at least44px",
+      "status": "PASS",
+      "targets": [
+        {
+          "width": 44,
+          "height": 44
+        },
+        {
+          "width": 44,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "Password visibility still works",
+      "status": "PASS"
+    },
+    {
+      "name": "Required errors focus Email without HTTP",
+      "status": "PASS"
+    },
+    {
+      "name": "Validation stays scrollable without horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "No JavaScript runtime exception",
+      "status": "PASS"
+    }
+  ],
+  "measurements": [
+    {
+      "width": 1366,
+      "height": 768,
+      "pageHeight": 768,
+      "scrollWidth": 1366,
+      "contentWidth": 480,
+      "contentHeight": 553.625,
+      "contentTop": 107.1875,
+      "buttonHeight": 56,
+      "inputFont": "18px",
+      "headingFont": "32px",
+      "iconWidth": 32
+    },
+    {
+      "width": 1366,
+      "height": 600,
+      "pageHeight": 600,
+      "scrollWidth": 1366,
+      "contentWidth": 480,
+      "contentHeight": 553.625,
+      "contentTop": 23.1875,
+      "buttonHeight": 56,
+      "inputFont": "18px",
+      "headingFont": "32px",
+      "iconWidth": 32
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "pageHeight": 720,
+      "scrollWidth": 1280,
+      "contentWidth": 480,
+      "contentHeight": 553.625,
+      "contentTop": 83.1875,
+      "buttonHeight": 56,
+      "inputFont": "18px",
+      "headingFont": "32px",
+      "iconWidth": 32
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "pageHeight": 600,
+      "scrollWidth": 1024,
+      "contentWidth": 464.734375,
+      "contentHeight": 553.625,
+      "contentTop": 23.1875,
+      "buttonHeight": 56,
+      "inputFont": "18px",
+      "headingFont": "32px",
+      "iconWidth": 32
+    },
+    {
+      "width": 901,
+      "height": 600,
+      "pageHeight": 600,
+      "scrollWidth": 901,
+      "contentWidth": 408.9375,
+      "contentHeight": 553.625,
+      "contentTop": 23.1875,
+      "buttonHeight": 56,
+      "inputFont": "18px",
+      "headingFont": "32px",
+      "iconWidth": 32
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "pageHeight": 1080,
+      "scrollWidth": 1920,
+      "contentWidth": 480,
+      "contentHeight": 553.625,
+      "contentTop": 263.1875,
+      "buttonHeight": 56,
+      "inputFont": "18px",
+      "headingFont": "32px",
+      "iconWidth": 32
+    },
+    {
+      "width": 900,
+      "height": 850,
+      "pageHeight": 850,
+      "scrollWidth": 900,
+      "contentWidth": 548,
+      "contentHeight": 699,
+      "contentTop": 75.5,
+      "buttonHeight": 74,
+      "inputFont": "20px",
+      "headingFont": "40px",
+      "iconWidth": 40
+    },
+    {
+      "width": 768,
+      "height": 850,
+      "pageHeight": 850,
+      "scrollWidth": 768,
+      "contentWidth": 548,
+      "contentHeight": 699,
+      "contentTop": 75.5,
+      "buttonHeight": 74,
+      "inputFont": "20px",
+      "headingFont": "40px",
+      "iconWidth": 40
+    },
+    {
+      "width": 375,
+      "height": 850,
+      "pageHeight": 850,
+      "scrollWidth": 375,
+      "contentWidth": 343,
+      "contentHeight": 636.53125,
+      "contentTop": 106.734375,
+      "buttonHeight": 60,
+      "inputFont": "16px",
+      "headingFont": "34px",
+      "iconWidth": 32
+    },
+    {
+      "width": 320,
+      "height": 850,
+      "pageHeight": 850,
+      "scrollWidth": 320,
+      "contentWidth": 288,
+      "contentHeight": 636.53125,
+      "contentTop": 106.734375,
+      "buttonHeight": 60,
+      "inputFont": "16px",
+      "headingFont": "34px",
+      "iconWidth": 32
+    }
+  ],
+  "apiRequests": 0,
+  "apiIntegrationRetested": false,
+  "note": "CSS-only change: current run tests layout, existing client validation and visibility. Earlier real API evidence remains in parent directory.",
+  "quality": {
+    "lint": "PASS",
+    "build": "PASS"
+  }
+}

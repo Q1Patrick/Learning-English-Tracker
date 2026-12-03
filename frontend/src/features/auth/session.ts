@@ -185,7 +185,7 @@ function mutateSession(
       postStarted = true
 
       // Không abort POST theo vòng đời trang: server có thể đã commit và trả Set-Cookie.
-      // Giữ request đến khi kết thúc để Login cũ không chạy sau Logout mới trong cùng tab.
+      // Login giữ request đến khi kết thúc để không chạy sau Logout mới. Logout có timeout riêng.
       const response = await mutate(csrfToken)
       notifyOtherTabs()
       if (signal?.aborted || expectedGeneration !== generation) {

@@ -1,0 +1,95 @@
+[
+  {
+    "id": "ROUTE-01",
+    "status": "FAIL_NEW_CHECKLIST",
+    "expected": "DailyGoals page for /daily-goals",
+    "actual": {
+      "pathname": "/daily-goals",
+      "heading": "Không tìm thấy trang",
+      "headingId": "not-found-title",
+      "sidebar": false
+    },
+    "screenshot": "C:\\Users\\Admin\\AppData\\Local\\Temp\\fe027-stage4-c625a4088da843438cdbcb79ca7c42e2/daily-goals-not-found.png"
+  },
+  {
+    "id": "TITLE-01",
+    "status": "REQUIREMENT_GAP",
+    "expected": "Clarify page-specific Header versus document title before changing accepted design",
+    "actual": {
+      "dashboard": {
+        "title": "Learning English Tracker",
+        "heading": "Bảng điều khiển",
+        "header": "Tìm trang\nSắp có\nHồ sơ"
+      },
+      "profile": {
+        "title": "Learning English Tracker",
+        "heading": "Hồ sơ và cài đặt",
+        "header": "Tìm trang\nSắp có\nHồ sơ"
+      },
+      "tabTitleUnchanged": true
+    }
+  },
+  {
+    "id": "MENU-01",
+    "status": "FAIL_CONFIRMED",
+    "expected": "Close narrow navigation after route changes",
+    "actual": {
+      "back": {
+        "path": "/dashboard",
+        "menuExpanded": "true",
+        "sidebarOpen": true,
+        "focus": "main-content",
+        "mainTop": 563,
+        "viewportHeight": 800
+      },
+      "forward": {
+        "path": "/vocabulary",
+        "menuExpanded": "true",
+        "focus": "main-content"
+      }
+    },
+    "screenshot": "C:\\Users\\Admin\\AppData\\Local\\Temp\\fe027-stage4-c625a4088da843438cdbcb79ca7c42e2/history-menu-stays-open.png"
+  },
+  {
+    "id": "RESIZE-01",
+    "status": "FOCUS_LOSS_NOT_REPRODUCED_IN_CHROME",
+    "actual": {
+      "beforeEscape": {
+        "menuExpanded": "true",
+        "toggleDisplay": "none",
+        "focus": "/dashboard"
+      },
+      "afterEscape": {
+        "menuExpanded": "false",
+        "focus": "/dashboard",
+        "focusVisible": true
+      }
+    },
+    "note": "Open state survives resize; hidden focus() is ignored and current visible Sidebar link keeps focus."
+  },
+  {
+    "id": "CLICK-01",
+    "status": "FAIL_CONFIRMED",
+    "expected": "Ctrl-click opens background page while preserving current tab search state",
+    "actual": {
+      "before": {
+        "path": "/dashboard",
+        "query": "profile",
+        "focus": "search"
+      },
+      "after": {
+        "path": "/dashboard",
+        "query": "",
+        "focus": "main-content",
+        "resultsVisible": false
+      },
+      "newPageUrls": [
+        "http://127.0.0.1:4177/profile"
+      ]
+    },
+    "screenshots": [
+      "C:\\Users\\Admin\\AppData\\Local\\Temp\\fe027-stage4-c625a4088da843438cdbcb79ca7c42e2/ctrl-click-before.png",
+      "C:\\Users\\Admin\\AppData\\Local\\Temp\\fe027-stage4-c625a4088da843438cdbcb79ca7c42e2/ctrl-click-after.png"
+    ]
+  }
+]

@@ -1,5 +1,6 @@
 import { apiClient } from '../../shared/api/client.ts'
 import { ApiError } from '../../shared/api/errors.ts'
+import { withRequestTimeout } from '../../shared/api/request-timeout.ts'
 import type { CurrentUserProfile, LearningProfile } from './types.ts'
 
 const profileTimeoutMs = 8_000
@@ -32,18 +33,11 @@ function parseLearningProfile(value: unknown): LearningProfile | null {
 }
 
 export async function fetchCurrentUser(userId: string, signal: AbortSignal): Promise<CurrentUserProfile> {
-  const timeout = AbortSignal.timeout(profileTimeoutMs)
-  const requestSignal = AbortSignal.any([signal, timeout])
-  let response: unknown
-  try {
-    // Session cookie do trình duyệt gửi cùng origin; GET không cần CSRF hoặc Bearer.
-    response = await apiClient.request<unknown>('auth/me/', { session: true, signal: requestSignal })
-  } catch (error: unknown) {
-    if (timeout.aborted && requestSignal.reason === timeout.reason) {
-      throw new ApiError({ kind: 'network', code: 'profile_load_timeout' })
-    }
-    throw error
-  }
+  // Session cookie do trình duyệt gửi cùng origin; GET không cần CSRF hoặc Bearer.
+  const response = await withRequestTimeout(
+    (requestSignal) => apiClient.request<unknown>('auth/me/', { session: true, signal: requestSignal }),
+    { milliseconds: profileTimeoutMs, code: 'profile_load_timeout', signal },
+  )
 
   if (!isRecord(response) || response.success !== true || !isRecord(response.data)) {
     throw invalidProfileResponse()

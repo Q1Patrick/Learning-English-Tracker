@@ -1,0 +1,149 @@
+{
+  "task": "FE-03.3 Register Integration",
+  "verifiedOn": "2026-11-19",
+  "timezone": "Asia/Bangkok",
+  "branch": "feat/UI/UX",
+  "head": "33a0774",
+  "technicalStatus": "PASS — implementation and independent source review complete",
+  "acceptanceStatus": "REVIEW — user double-check pending",
+  "behavior": {
+    "registerFields": [
+      "email",
+      "password",
+      "password_confirm"
+    ],
+    "endpoint": "POST /api/v1/auth/register/",
+    "successStatus": 201,
+    "successRoute": "/login",
+    "successHistoryPayload": "boolean registrationComplete only",
+    "loginApiImplemented": false,
+    "tokenIssuedOrStored": false,
+    "autoLogin": false
+  },
+  "checks": {
+    "lint": {
+      "status": "PASS",
+      "command": "npm.cmd --prefix frontend run lint",
+      "exitCode": 0
+    },
+    "productionBuild": {
+      "status": "PASS",
+      "command": "npm.cmd --prefix frontend run build",
+      "exitCode": 0
+    },
+    "djangoAuthentication": {
+      "status": "PASS",
+      "checks": 8,
+      "command": ".\\.venv\\Scripts\\python.exe manage.py test tests.test_authentication --settings=config.settings.test --noinput",
+      "database": "Django-created in-memory test database",
+      "covers": "Existing tests include validation, PBKDF2/profile creation, duplicate/race and transaction rollback"
+    },
+    "browser": {
+      "status": "PASS",
+      "checks": 28,
+      "report": "browser-results.json",
+      "method": "Actual React + Django + isolated migrated SQLite, native Chrome; no mock API",
+      "viewports": [
+        320,
+        375,
+        768,
+        900,
+        901,
+        1024,
+        1366,
+        1556
+      ],
+      "nativeZoomPercent": 200
+    },
+    "transportRegression": {
+      "status": "PASS",
+      "checks": 12,
+      "httpChecks": 9,
+      "localChecks": 3,
+      "command": "$env:API_VERIFY_BASE_URL='http://127.0.0.1:5177/api/v1/'; npm.cmd --prefix frontend run check:api",
+      "note": "Environment variable set in PowerShell before command. No --save; FE-03.2 evidence preserved."
+    },
+    "qaHelpers": {
+      "status": "PASS",
+      "ruff": true,
+      "schema": true,
+      "djangoSystemCheck": true,
+      "readOnlyInspector": true
+    },
+    "independentSourceReview": {
+      "status": "PASS",
+      "blockers": 0
+    }
+  },
+  "database": {
+    "isolated": true,
+    "settings": "config.settings.development",
+    "instance": "fe033-review",
+    "location": "OS Temp / learning-english-tracker-fe033-qa / instance",
+    "migrationCount": 36,
+    "seededAccounts": 0,
+    "uiCreatedUsers": 1,
+    "linkedProfiles": 1,
+    "duplicateCreatesNoExtraRows": true,
+    "integrityOk": true,
+    "foreignKeysOk": true,
+    "pbkdf2Checked": true,
+    "passwordWhitespacePreserved": true,
+    "learnerDatabaseAbsentAtFinalCheck": true,
+    "identityPasswordKeyAndHashExcludedFromEvidence": true
+  },
+  "assets": {
+    "source": "User-provided Register.png, 1556x1091",
+    "figmaRegisterContextAvailable": false,
+    "figmaLimitation": "MCP quota exhausted before retrieving Register context",
+    "userDecision": "Delegated closest available source selection",
+    "selectedMethod": "Original pixel crops; lossless WebP illustration and PNG icons, React controls",
+    "sourceUnchanged": true,
+    "allDecodedCropsMatch": true,
+    "manifest": "../../../frontend/src/assets/auth/source.json",
+    "mobileDesignApproved": false,
+    "fontInterBundled": false
+  },
+  "evidence": [
+    "browser-results.json",
+    "quality-checks.txt",
+    "scope-check.json",
+    "register-desktop.png",
+    "register-mobile.png",
+    "register-required-errors.png",
+    "register-success-login.png",
+    "register-zoom-200.png"
+  ],
+  "notRun": [
+    "Real assistive-technology screen reader",
+    "Firefox/Safari/touch devices",
+    "UI flow for real HTTP5xx or malformed success JSON (no fake backend introduced)",
+    "Mobile Figma acceptance (design absent)",
+    "Login/refresh/session/guards/profile integration",
+    "Production deployment"
+  ],
+  "scope": {
+    "modifiedExistingFiles": [
+      "PROGRESS.md",
+      "TASKS.md",
+      "frontend/README.md",
+      "frontend/src/README.md",
+      "frontend/src/features/auth/LoginPage.tsx",
+      "frontend/src/features/auth/RegisterPage.tsx"
+    ],
+    "preservedBeforeTaskFiles": 266,
+    "noBackendSourceChanges": true,
+    "noFrontendDependencyOrLockChanges": true,
+    "fe032ClientProxyPackagePreserved": true,
+    "noMockResponses": true,
+    "noGitWrites": true,
+    "noDeploy": true
+  },
+  "cleanup": {
+    "ownedServersStopped": true,
+    "ownedChromeStopped": true,
+    "verifiedPorts": [8103, 5177],
+    "qaDatabaseRetainedInTemp": true,
+    "note": "Owned Chrome process stopped and both owned ports returned ECONNREFUSED. User starts their own servers with README commands."
+  }
+}

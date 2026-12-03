@@ -1,0 +1,38 @@
+FE-03.4 final actual quality outputs — 2026-11-19
+
+
+> frontend@0.0.0 lint
+> oxlint
+
+
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 2213 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                    0.47 kB │ gzip:  0.30 kB
+dist/assets/register-cap-CcGAKhAx.png              8.00 kB
+dist/assets/login-illustration-JimUxXP3.webp     437.85 kB
+dist/assets/register-illustration-DdWXWn3S.webp  618.69 kB
+dist/assets/index-b0GYD0Ea.css                    20.31 kB │ gzip:  4.55 kB
+dist/assets/index-CgJisL-F.js                    311.16 kB │ gzip: 98.56 kB
+
+✓ built in 610ms
+
+All checks passed!
+System check identified no issues (0 silenced).
+QA schema ready; no learner database changed.
+warning: in the working copy of 'frontend/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/app/layouts/AuthLayout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/features/auth/LoginPage.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/features/auth/RegisterPage.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/vite.config.ts', LF will be replaced by CRLF the next time Git touches it
+
+Backend tests: see backend-tests.txt (17 PASS after approved patch).
+Browser results: see browser-results.json (32 PASS) and password-whitespace-results.json (7 PASS).
+

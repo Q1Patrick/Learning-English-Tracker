@@ -1,0 +1,374 @@
+{
+  "task": "FE-03.3",
+  "method": "Actual React form + actual Django API + migrated isolated SQLite; no mock API or seeded UI data",
+  "checks": [
+    {
+      "name": "Register A renders three real controls and original assets",
+      "status": "PASS",
+      "inputs": 3,
+      "main": 1,
+      "h1": 1,
+      "overflow": false,
+      "assets": [
+        {
+          "naturalWidth": 755,
+          "naturalHeight": 1089,
+          "width": 756.484375,
+          "height": 1091
+        },
+        {
+          "naturalWidth": 136,
+          "naturalHeight": 111,
+          "width": 136,
+          "height": 111
+        },
+        {
+          "naturalWidth": 40,
+          "naturalHeight": 39,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "naturalWidth": 39,
+          "naturalHeight": 40,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "naturalWidth": 51,
+          "naturalHeight": 51,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "naturalWidth": 39,
+          "naturalHeight": 40,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "naturalWidth": 51,
+          "naturalHeight": 51,
+          "width": 40,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "name": "Responsive width 320",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive width 375",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive width 768",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive width 900",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive width 901",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive width 1024",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive width 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive width 1556",
+      "status": "PASS"
+    },
+    {
+      "name": "Required errors are linked, focused and make no HTTP request",
+      "status": "PASS"
+    },
+    {
+      "name": "Malformed email is rejected locally",
+      "status": "PASS"
+    },
+    {
+      "name": "Confirm mismatch and dependent error clearing",
+      "status": "PASS"
+    },
+    {
+      "name": "Password toggles are independent and never submit",
+      "status": "PASS"
+    },
+    {
+      "name": "Backend email validation is shown next to Email",
+      "status": "PASS"
+    },
+    {
+      "name": "Real Django password policy appears as a form-level error",
+      "status": "PASS"
+    },
+    {
+      "name": "Offline error keeps form usable and does not report success",
+      "status": "PASS"
+    },
+    {
+      "name": "Leaving a pending form ignores late validation without stale notices",
+      "status": "PASS"
+    },
+    {
+      "name": "Real Register201 creates exactly one user/profile and confirms on Login",
+      "status": "PASS"
+    },
+    {
+      "name": "Double submit sends exactly one request",
+      "status": "PASS"
+    },
+    {
+      "name": "Password whitespace, PBKDF2 hash, normalized email and defaults verified privately",
+      "status": "PASS"
+    },
+    {
+      "name": "No credentials/tokens in route state or web storage",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate email400 focuses Email without creating extra rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Visible labels, error descriptions and invalid states are connected",
+      "status": "PASS"
+    },
+    {
+      "name": "Browser accessibility tree exposes the email label",
+      "status": "PASS"
+    },
+    {
+      "name": "All registration requests use only the three public fields without credentials headers",
+      "status": "PASS"
+    },
+    {
+      "name": "Final Register heading matches source40px/titleblue; status outside busy region",
+      "status": "PASS",
+      "fontSize": "40px",
+      "color": "rgb(34, 89, 171)",
+      "statusOutsideBusy": true
+    },
+    {
+      "name": "Native Chrome zoom200% preserves three-field form without horizontal overflow",
+      "status": "PASS",
+      "width": 770,
+      "dpr": 2,
+      "overflow": false,
+      "fields": 3
+    },
+    {
+      "name": "Final seven visible asset callsites are local, loaded and preserve original dimensions/slots",
+      "status": "PASS",
+      "assets": [
+        {
+          "width": 755,
+          "height": 1089,
+          "renderWidth": 756.484375,
+          "renderHeight": 1091,
+          "local": true
+        },
+        {
+          "width": 136,
+          "height": 111,
+          "renderWidth": 136,
+          "renderHeight": 111,
+          "local": true
+        },
+        {
+          "width": 40,
+          "height": 39,
+          "renderWidth": 40,
+          "renderHeight": 40,
+          "local": true
+        },
+        {
+          "width": 39,
+          "height": 40,
+          "renderWidth": 40,
+          "renderHeight": 40,
+          "local": true
+        },
+        {
+          "width": 51,
+          "height": 51,
+          "renderWidth": 51,
+          "renderHeight": 51,
+          "local": true
+        },
+        {
+          "width": 39,
+          "height": 40,
+          "renderWidth": 40,
+          "renderHeight": 40,
+          "local": true
+        },
+        {
+          "width": 51,
+          "height": 51,
+          "renderWidth": 51,
+          "renderHeight": 51,
+          "local": true
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "password_confirm"
+      ],
+      "hasAuthorization": false,
+      "hasCookie": false
+    },
+    {
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "password_confirm"
+      ],
+      "hasAuthorization": false,
+      "hasCookie": false
+    },
+    {
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "password_confirm"
+      ],
+      "hasAuthorization": false,
+      "hasCookie": false
+    },
+    {
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "password_confirm"
+      ],
+      "hasAuthorization": false,
+      "hasCookie": false
+    },
+    {
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "password_confirm"
+      ],
+      "hasAuthorization": false,
+      "hasCookie": false
+    },
+    {
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "password_confirm"
+      ],
+      "hasAuthorization": false,
+      "hasCookie": false
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "requestId": null
+    },
+    {
+      "status": 400,
+      "requestId": null
+    },
+    {
+      "status": 201,
+      "requestId": null
+    },
+    {
+      "status": 400,
+      "requestId": null
+    }
+  ],
+  "runtimeExceptions": [],
+  "browser": "Chrome/157.0.8103.79",
+  "databaseBefore": {
+    "counts": {
+      "users": 0,
+      "profiles": 0,
+      "usersWithoutProfile": 0,
+      "profilesWithoutUser": 0
+    },
+    "checks": {
+      "integrityOk": true,
+      "foreignKeysOk": true,
+      "allUsersHaveProfiles": true,
+      "allProfilesHaveUsers": true
+    },
+    "ok": true
+  },
+  "databaseAfterSuccess": {
+    "counts": {
+      "users": 1,
+      "profiles": 1,
+      "usersWithoutProfile": 0,
+      "profilesWithoutUser": 0
+    },
+    "checks": {
+      "integrityOk": true,
+      "foreignKeysOk": true,
+      "allUsersHaveProfiles": true,
+      "allProfilesHaveUsers": true,
+      "userExists": true,
+      "oneLinkedProfile": true,
+      "emailNormalized": true,
+      "firstNameEmpty": true,
+      "lastNameEmpty": true,
+      "isActive": true,
+      "isNotStaff": true,
+      "isNotSuperuser": true,
+      "emailUnverified": true,
+      "passwordUsable": true,
+      "passwordPbkdf2": true,
+      "emailMatchesExpected": true,
+      "storedPasswordDiffers": true,
+      "passwordMatches": true,
+      "trimmedPasswordRejected": true,
+      "displayNameEmpty": true,
+      "englishLevelA1": true,
+      "dailyTargetThirty": true,
+      "learningGoalEmpty": true,
+      "timezoneDefault": true
+    },
+    "passwordWhitespaceCheckApplied": true,
+    "ok": true
+  },
+  "databaseAfterDuplicate": {
+    "counts": {
+      "users": 1,
+      "profiles": 1,
+      "usersWithoutProfile": 0,
+      "profilesWithoutUser": 0
+    },
+    "checks": {
+      "integrityOk": true,
+      "foreignKeysOk": true,
+      "allUsersHaveProfiles": true,
+      "allProfilesHaveUsers": true
+    },
+    "ok": true
+  },
+  "status": "PASS",
+  "finalRefinementChecks": 2
+}

@@ -1,0 +1,45 @@
+{
+  "task": "FE-03.9",
+  "browser": "Chrome headless via CDP",
+  "api": "Django 5.2 via real Vite proxy",
+  "passed": 9,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "A stalled real session GET ends in a recoverable guard error while retaining the requested URL",
+      "result": "PASS"
+    },
+    {
+      "name": "Real QA registration and login succeed through the existing UI",
+      "result": "PASS"
+    },
+    {
+      "name": "A foreground Profile tab automatically rechecks and redirects at Django idle deadline, then restores the exact URL",
+      "result": "PASS"
+    },
+    {
+      "name": "Returning focus to an authenticated tab triggers a fresh session GET",
+      "result": "PASS"
+    },
+    {
+      "name": "Loss before Logout reaches Django restores the authenticated page and shows failure after checking once",
+      "result": "PASS"
+    },
+    {
+      "name": "Connectivity lost at Logout preflight leaves the route unavailable, and Retry restores a live server session",
+      "result": "PASS"
+    },
+    {
+      "name": "Loss of Django Logout response after server processed it signs out after the confirming GET, with one POST",
+      "result": "PASS"
+    },
+    {
+      "name": "Explicit Logout works across tabs without refreshing the second tab",
+      "result": "PASS"
+    },
+    {
+      "name": "The web requested no JWT refresh, with no uncaught JavaScript exceptions",
+      "result": "PASS"
+    }
+  ]
+}
