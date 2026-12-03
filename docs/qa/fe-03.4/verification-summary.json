@@ -1,0 +1,162 @@
+{
+  "task": "FE-03.4 Login Integration",
+  "verifiedOn": "2026-11-19",
+  "timezone": "Asia/Bangkok",
+  "branch": "feat/UI/UX",
+  "head": "33a0774",
+  "technicalStatus": "PASS",
+  "acceptanceStatus": "REVIEW — user double-check pending",
+  "behavior": {
+    "endpoint": "POST /api/v1/auth/login/",
+    "fields": [
+      "email",
+      "password"
+    ],
+    "successStatus": 200,
+    "response": "raw access, refresh, user",
+    "destination": "/dashboard",
+    "requestLock": true,
+    "abortOnUnmount": true,
+    "errorFocus": true,
+    "generic401": true,
+    "transientRamHandoff": true,
+    "noCredentialsInStorageHistoryUrlLogs": true
+  },
+  "limits": {
+    "authContext": false,
+    "persistentSession": false,
+    "protectedRoutes": false,
+    "refreshLogoutIntegration": false,
+    "profileUi": false,
+    "rememberMe": false,
+    "passwordReset": false,
+    "dashboard": "Public placeholder until FE-03.6; navigation does not establish a complete authenticated application"
+  },
+  "backendFix": {
+    "explicitUserApproval": "Có, sửa lỗi backend và kiểm thử lại",
+    "files": [
+      "apps/accounts/serializers.py",
+      "tests/test_jwt_authentication.py"
+    ],
+    "change": "Preserve password whitespace consistently with Register; add one regression test",
+    "newApis": 0,
+    "newMigrations": 0,
+    "existingUserDataChanged": false,
+    "proposalPatch": "backend-password-fix-proposal.patch",
+    "proposalPatchStatus": "Applied after approval; reverse --check PASS, do not reapply",
+    "runtimeBefore": {
+      "loginTrim": true,
+      "registerTrim": false
+    },
+    "runtimeAfter": {
+      "loginPasswordTrimWhitespace": false,
+      "registerPasswordTrimWhitespace": false
+    },
+    "browserRegression": "password-whitespace-results.json"
+  },
+  "checks": {
+    "lint": "PASS",
+    "build": "PASS",
+    "ruff": "PASS",
+    "djangoSchemaAndSystemCheck": "PASS",
+    "gitDiffCheck": "PASS",
+    "approvedBackendPatchMatchesFinalSource": "PASS",
+    "djangoTests": {
+      "status": "PASS",
+      "count": 17,
+      "report": "backend-tests.txt",
+      "database": "Isolated in-memory Django test database"
+    },
+    "chrome": {
+      "status": "PASS",
+      "primaryChecks": 32,
+      "passwordFixChecks": 7,
+      "totalChecks": 39,
+      "primaryReport": "browser-results.json",
+      "passwordReport": "password-whitespace-results.json",
+      "sequence": "Primary standard-password UI checks before backend fix; seven real API/browser whitespace regression checks after approved fix and backend restart",
+      "nativeZoomPercent": 200,
+      "keyboard": true,
+      "accessibilityTree": true,
+      "viewports": [
+        320,
+        375,
+        768,
+        900,
+        901,
+        1024,
+        1280,
+        1366,
+        1556
+      ]
+    },
+    "independentReviews": {
+      "frontendBlockers": 0,
+      "backendPatchBlockers": 0
+    }
+  },
+  "database": {
+    "qaInstance": "fe034-final",
+    "users": 2,
+    "profiles": 2,
+    "createdThroughActualRegisterUi": true,
+    "seededAccounts": 0,
+    "noOrphans": true,
+    "integrityAndForeignKeys": true,
+    "actualPbkdf2AndWhitespaceVerified": true,
+    "manualUserDatabaseCounts": {
+      "users": 1,
+      "profiles": 1
+    },
+    "manualUserDataUntouched": true,
+    "learnerDatabaseAbsent": true,
+    "diagnosticInstanceRetained": "fe034-review"
+  },
+  "assets": {
+    "source": "User-provided Login.png",
+    "figmaContext": "Unavailable: Starter MCP quota",
+    "method": "Original decorative region cropped and encoded lossless; no full screenshot UI",
+    "originalSourceUnchanged": true,
+    "decodedPixelsIdentical": true,
+    "illustrationBytes": 437850,
+    "logoAndIcons": "Reuse original project assets",
+    "personalContactFooterExcluded": true,
+    "header": "Existing real Home/Login/Sign up links",
+    "background": "CSS approximation; not a full Figma pixel-perfect claim",
+    "mobileDesignAvailable": false,
+    "fontInterBundled": false
+  },
+  "notRun": [
+    "Real screen reader",
+    "Firefox/Safari/touch devices",
+    "UI with real5xx or malformed successJSON",
+    "Persistent session/guards/refresh/logout/Profile",
+    "Production deployment"
+  ],
+  "scope": {
+    "existingFilesChanged": [
+      "PROGRESS.md",
+      "TASKS.md",
+      "apps/accounts/serializers.py",
+      "frontend/README.md",
+      "frontend/src/README.md",
+      "frontend/src/app/layouts/AuthLayout.tsx",
+      "frontend/src/assets/auth/README.md",
+      "frontend/src/features/auth/LoginPage.tsx",
+      "frontend/src/features/auth/api.ts",
+      "frontend/src/features/auth/types.ts",
+      "tests/test_jwt_authentication.py"
+    ],
+    "registerPageAnd420pxCssPreserved": true,
+    "frontendDependenciesLockAndTransportPreserved": true,
+    "noApiEndpointOrSchemaChange": true,
+    "noMocks": true,
+    "noGitIndexCommitPushMergeOrDeploy": true
+  },
+  "cleanup": {
+    "ownedServersStopped": true,
+    "ownedChromeStopped": true,
+    "verifiedPortsStopped": [8104, 5178],
+    "qaDatabasesRetainedInTemp": true
+  }
+}

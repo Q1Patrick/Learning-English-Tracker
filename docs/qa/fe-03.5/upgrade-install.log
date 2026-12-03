@@ -1,0 +1,21 @@
+FE-03.5 Django upgrade: observed installation summary, 2026-11-20
+This log is a sanitized summary, not an unedited terminal transcript.
+
+Python runtime: 3.12.10
+Before: Django 4.2.30
+Requested package: Django==5.2.19
+
+Initial sandbox installation did not finish and was interrupted.
+Authorized escalated installation downloaded the pinned Django wheel from PyPI.
+Existing asgiref 3.11.1, sqlparse 0.5.5, and tzdata 2026.6 satisfied Django requirements.
+Only Django was replaced. No additional package was downloaded or installed.
+Successfully installed Django 5.2.19.
+
+Runtime version check: PASS, django.get_version() returned 5.2.19.
+pip check: PASS, exit 0, No broken requirements found.
+DRF 3.16.1 declares django>=4.2; SimpleJWT 5.5.1 declares django>=4.2.
+Django 5.2.19 declares Requires-Python >=3.10.
+
+Source pin updated. CI matrix now targets Python 3.10, 3.11, and 3.12.
+Integration verification waits for the coordinated backend implementation.
+No learner database operation, Git write, deployment, or live AI call was performed by this upgrade.

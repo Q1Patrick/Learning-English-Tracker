@@ -1,0 +1,17 @@
+{
+  "task": "FE-03.9 defect reproductions (PASS means reproduced)",
+  "browser": "Chrome headless via CDP",
+  "api": "Django 5.2 via real Vite proxy",
+  "passed": 2,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Compatibility smoke reproduces guard failure when AbortSignal.any is unavailable despite a valid Django session",
+      "result": "PASS"
+    },
+    {
+      "name": "Known limitation reproduced: a held real Logout response stays pending beyond the session GET timeout",
+      "result": "PASS"
+    }
+  ]
+}

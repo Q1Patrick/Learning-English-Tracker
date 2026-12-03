@@ -1,0 +1,533 @@
+{
+  "method": "Native Chrome layout bounding boxes: visible header children, no overlap or viewport clipping",
+  "results": [
+    {
+      "width": 320,
+      "path": "/",
+      "status": "PASS",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 137
+      },
+      "children": [
+        {
+          "name": "public-header__brand",
+          "x": 20,
+          "y": 20,
+          "w": 204.25,
+          "h": 48
+        },
+        {
+          "name": "public-header__nav",
+          "x": 20,
+          "y": 92,
+          "w": 176.96875,
+          "h": 24
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "path": "/dashboard",
+      "status": "PASS",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 147
+      },
+      "children": [
+        {
+          "name": "app-header__icon-button app-header__menu-button",
+          "x": 16,
+          "y": 20.5,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "app-header__search",
+          "x": 16,
+          "y": 78,
+          "w": 288,
+          "h": 49
+        },
+        {
+          "name": "app-header__actions",
+          "x": 154.59375,
+          "y": 19,
+          "w": 149.40625,
+          "h": 47
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "path": "/",
+      "status": "PASS",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 375,
+        "h": 137
+      },
+      "children": [
+        {
+          "name": "public-header__brand",
+          "x": 20,
+          "y": 20,
+          "w": 204.25,
+          "h": 48
+        },
+        {
+          "name": "public-header__nav",
+          "x": 20,
+          "y": 92,
+          "w": 176.96875,
+          "h": 24
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "path": "/dashboard",
+      "status": "PASS",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 375,
+        "h": 147
+      },
+      "children": [
+        {
+          "name": "app-header__icon-button app-header__menu-button",
+          "x": 16,
+          "y": 20.5,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "app-header__search",
+          "x": 16,
+          "y": 78,
+          "w": 343,
+          "h": 49
+        },
+        {
+          "name": "app-header__actions",
+          "x": 209.59375,
+          "y": 19,
+          "w": 149.40625,
+          "h": 47
+        }
+      ]
+    },
+    {
+      "width": 479,
+      "path": "/",
+      "status": "PASS",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 479,
+        "h": 89
+      },
+      "children": [
+        {
+          "name": "public-header__brand",
+          "x": 20,
+          "y": 20,
+          "w": 204.25,
+          "h": 48
+        },
+        {
+          "name": "public-header__nav",
+          "x": 282.03125,
+          "y": 32,
+          "w": 176.96875,
+          "h": 24
+        }
+      ]
+    },
+    {
+      "width": 479,
+      "path": "/dashboard",
+      "status": "PASS",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 479,
+        "h": 147
+      },
+      "children": [
+        {
+          "name": "app-header__icon-button app-header__menu-button",
+          "x": 16,
+          "y": 20.5,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "app-header__search",
+          "x": 16,
+          "y": 78,
+          "w": 447,
+          "h": 49
+        },
+        {
+          "name": "app-header__actions",
+          "x": 313.59375,
+          "y": 19,
+          "w": 149.40625,
+          "h": 47
+        }
+      ]
+    },
+    {
+      "width": 480,
+      "path": "/",
+      "status": "PASS",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 480,
+        "h": 89
+      },
+      "children": [
+        {
+          "name": "public-header__brand",
+          "x": 32,
+          "y": 20,
+          "w": 204.25,
+          "h": 48
+        },
+        {
+          "name": "public-header__nav",
+          "x": 263.03125,
+          "y": 32,
+          "w": 184.96875,
+          "h": 24
+        }
+      ]
+    },
+    {
+      "width": 480,
+      "path": "/dashboard",
+      "status": "PASS",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 480,
+        "h": 88
+      },
+      "children": [
+        {
+          "name": "app-header__icon-button app-header__menu-button",
+          "x": 16,
+          "y": 21.5,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "app-header__search",
+          "x": 72,
+          "y": 19,
+          "w": 230.59375,
+          "h": 49
+        },
+        {
+          "name": "app-header__actions",
+          "x": 314.59375,
+          "y": 20,
+          "w": 149.40625,
+          "h": 47
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "path": "/",
+      "status": "PASS",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 768,
+        "h": 89
+      },
+      "children": [
+        {
+          "name": "public-header__brand",
+          "x": 32,
+          "y": 20,
+          "w": 204.25,
+          "h": 48
+        },
+        {
+          "name": "public-header__nav",
+          "x": 551.03125,
+          "y": 32,
+          "w": 184.96875,
+          "h": 24
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "path": "/dashboard",
+      "status": "PASS",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 768,
+        "h": 88
+      },
+      "children": [
+        {
+          "name": "app-header__icon-button app-header__menu-button",
+          "x": 16,
+          "y": 21.5,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "app-header__search",
+          "x": 72,
+          "y": 19,
+          "w": 518.59375,
+          "h": 49
+        },
+        {
+          "name": "app-header__actions",
+          "x": 602.59375,
+          "y": 20,
+          "w": 149.40625,
+          "h": 47
+        }
+      ]
+    },
+    {
+      "width": 1023,
+      "path": "/",
+      "status": "PASS",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 1023,
+        "h": 89
+      },
+      "children": [
+        {
+          "name": "public-header__brand",
+          "x": 32,
+          "y": 20,
+          "w": 204.25,
+          "h": 48
+        },
+        {
+          "name": "public-header__nav",
+          "x": 806.03125,
+          "y": 32,
+          "w": 184.96875,
+          "h": 24
+        }
+      ]
+    },
+    {
+      "width": 1023,
+      "path": "/dashboard",
+      "status": "PASS",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 1023,
+        "h": 88
+      },
+      "children": [
+        {
+          "name": "app-header__icon-button app-header__menu-button",
+          "x": 16,
+          "y": 21.5,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "app-header__search",
+          "x": 72,
+          "y": 19,
+          "w": 773.59375,
+          "h": 49
+        },
+        {
+          "name": "app-header__actions",
+          "x": 857.59375,
+          "y": 20,
+          "w": 149.40625,
+          "h": 47
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "path": "/",
+      "status": "PASS",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 1024,
+        "h": 89
+      },
+      "children": [
+        {
+          "name": "public-header__brand",
+          "x": 32,
+          "y": 20,
+          "w": 204.25,
+          "h": 48
+        },
+        {
+          "name": "public-header__nav",
+          "x": 807.03125,
+          "y": 32,
+          "w": 184.96875,
+          "h": 24
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "path": "/dashboard",
+      "status": "PASS",
+      "header": {
+        "x": 245,
+        "y": 0,
+        "w": 779,
+        "h": 88
+      },
+      "children": [
+        {
+          "name": "app-header__search",
+          "x": 289,
+          "y": 19,
+          "w": 420,
+          "h": 49
+        },
+        {
+          "name": "app-header__actions",
+          "x": 733,
+          "y": 20,
+          "w": 262,
+          "h": 47
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "path": "/",
+      "status": "PASS",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 1366,
+        "h": 89
+      },
+      "children": [
+        {
+          "name": "public-header__brand",
+          "x": 32,
+          "y": 20,
+          "w": 204.25,
+          "h": 48
+        },
+        {
+          "name": "public-header__nav",
+          "x": 1149.03125,
+          "y": 32,
+          "w": 184.96875,
+          "h": 24
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "path": "/dashboard",
+      "status": "PASS",
+      "header": {
+        "x": 245,
+        "y": 0,
+        "w": 1121,
+        "h": 88
+      },
+      "children": [
+        {
+          "name": "app-header__search",
+          "x": 289,
+          "y": 19,
+          "w": 490,
+          "h": 49
+        },
+        {
+          "name": "app-header__actions",
+          "x": 1075,
+          "y": 20,
+          "w": 262,
+          "h": 47
+        }
+      ]
+    },
+    {
+      "width": 1487,
+      "path": "/",
+      "status": "PASS",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "w": 1487,
+        "h": 89
+      },
+      "children": [
+        {
+          "name": "public-header__brand",
+          "x": 32,
+          "y": 20,
+          "w": 204.25,
+          "h": 48
+        },
+        {
+          "name": "public-header__nav",
+          "x": 1270.03125,
+          "y": 32,
+          "w": 184.96875,
+          "h": 24
+        }
+      ]
+    },
+    {
+      "width": 1487,
+      "path": "/dashboard",
+      "status": "PASS",
+      "header": {
+        "x": 245,
+        "y": 0,
+        "w": 1242,
+        "h": 88
+      },
+      "children": [
+        {
+          "name": "app-header__search",
+          "x": 289,
+          "y": 19,
+          "w": 490,
+          "h": 49
+        },
+        {
+          "name": "app-header__actions",
+          "x": 1196,
+          "y": 20,
+          "w": 262,
+          "h": 47
+        }
+      ]
+    }
+  ]
+}

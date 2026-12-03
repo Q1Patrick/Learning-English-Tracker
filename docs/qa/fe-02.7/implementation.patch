@@ -1,0 +1,792 @@
+diff --git a/frontend/src/App.tsx b/frontend/src/App.tsx
+--- a/frontend/src/App.tsx
++++ b/frontend/src/App.tsx
+@@ -1,21 +1,27 @@
+-import { useEffect, useRef } from 'react'
+-import { useLocation } from 'react-router'
+-
+-import AppRouter from './app/AppRouter'
+-import './app/layouts/layouts.css'
+-
+-// Mỗi layout sở hữu một vùng main; không bọc thêm main ở đây để tránh landmark lồng nhau.
+-export default function App() {
+-  const { pathname } = useLocation()
+-  const previousPath = useRef(pathname)
+-
+-  useEffect(() => {
+-    if (previousPath.current !== pathname) {
+-      // Đợi trang mới mount rồi chuyển focus; link cũ có thể đã bị tháo cùng layout.
+-      document.getElementById('main-content')?.focus({ preventScroll: true })
+-      previousPath.current = pathname
+-    }
+-  }, [pathname])
+-
+-  return <AppRouter />
+-}
++import { useEffect, useRef } from 'react'
++import { useLocation } from 'react-router'
++
++import AppRouter from './app/AppRouter'
++import { getPageTitle } from './app/pageTitles'
++import './app/layouts/layouts.css'
++
++// Mỗi layout sở hữu một vùng main; không bọc thêm main ở đây để tránh landmark lồng nhau.
++export default function App() {
++  const { pathname } = useLocation()
++  const previousPath = useRef(pathname)
++
++  useEffect(() => {
++    // Query/hash không đổi trang: giữ title và focus khi người dùng đang lọc dữ liệu.
++    document.title = getPageTitle(pathname)
++  }, [pathname])
++
++  useEffect(() => {
++    if (previousPath.current !== pathname) {
++      // Đợi trang mới mount rồi chuyển focus; link cũ có thể đã bị tháo cùng layout.
++      document.getElementById('main-content')?.focus({ preventScroll: true })
++      previousPath.current = pathname
++    }
++  }, [pathname])
++
++  return <AppRouter />
++}
+diff --git a/frontend/src/app/AppRouter.tsx b/frontend/src/app/AppRouter.tsx
+--- a/frontend/src/app/AppRouter.tsx
++++ b/frontend/src/app/AppRouter.tsx
+@@ -1,45 +1,53 @@
+-import { Route, Routes } from 'react-router'
+-
+-import LoginPage from '../features/auth/LoginPage'
+-import RegisterPage from '../features/auth/RegisterPage'
+-import DashboardPage from '../features/dashboard/DashboardPage'
+-import DailyGoalsPage from '../features/goals/DailyGoalsPage'
+-import HomePage from '../features/home/HomePage'
+-import NotFoundPage from '../features/not-found/NotFoundPage'
+-import ProfileSettingsPage from '../features/profile/ProfileSettingsPage'
+-import StudySessionsPage from '../features/study-sessions/StudySessionsPage'
+-import VocabularyPage from '../features/vocabulary/VocabularyPage'
+-import AuthLayout from './layouts/AuthLayout'
+-import MainLayout from './layouts/MainLayout'
+-import PublicLayout from './layouts/PublicLayout'
+-
+-// Layout không có path: URL hiện có được giữ nguyên; Outlet nhận trang con tương ứng.
+-export default function AppRouter() {
+-  return (
+-    <Routes>
+-      <Route element={<PublicLayout />}>
+-        <Route path="/" element={<HomePage />} />
+-      </Route>
+-      <Route element={<AuthLayout variant="login" />}>
+-        <Route path="/login" element={<LoginPage />} />
+-      </Route>
+-      <Route element={<AuthLayout variant="register" />}>
+-        <Route path="/register" element={<RegisterPage />} />
+-      </Route>
+-
+-      {/* Đây là các trang khung; bảo vệ bằng phiên đăng nhập thật thuộc phần tích hợp auth. */}
+-      <Route element={<MainLayout />}>
+-        <Route path="/dashboard" element={<DashboardPage />} />
+-        <Route path="/vocabulary" element={<VocabularyPage />} />
+-        <Route path="/study-sessions" element={<StudySessionsPage />} />
+-        <Route path="/goals" element={<DailyGoalsPage />} />
+-        <Route path="/profile" element={<ProfileSettingsPage />} />
+-      </Route>
+-
+-      {/* Bắt URL không tồn tại trong React; HTTP fallback của hosting cấu hình riêng. */}
+-      <Route element={<PublicLayout />}>
+-        <Route path="*" element={<NotFoundPage />} />
+-      </Route>
+-    </Routes>
+-  )
+-}
++import { Navigate, Route, Routes, useLocation } from 'react-router'
++
++import LoginPage from '../features/auth/LoginPage'
++import RegisterPage from '../features/auth/RegisterPage'
++import DashboardPage from '../features/dashboard/DashboardPage'
++import DailyGoalsPage from '../features/goals/DailyGoalsPage'
++import HomePage from '../features/home/HomePage'
++import NotFoundPage from '../features/not-found/NotFoundPage'
++import ProfileSettingsPage from '../features/profile/ProfileSettingsPage'
++import StudySessionsPage from '../features/study-sessions/StudySessionsPage'
++import VocabularyPage from '../features/vocabulary/VocabularyPage'
++import AuthLayout from './layouts/AuthLayout'
++import MainLayout from './layouts/MainLayout'
++import PublicLayout from './layouts/PublicLayout'
++
++function DailyGoalsAlias() {
++  const { search, hash } = useLocation()
++
++  // Giữ bộ lọc/anchor và thay history để Back không lặp lại URL alias.
++  return <Navigate to={{ pathname: '/goals', search, hash }} replace />
++}
++
++// Layout không có path: URL hiện có được giữ nguyên; Outlet nhận trang con tương ứng.
++export default function AppRouter() {
++  return (
++    <Routes>
++      <Route element={<PublicLayout />}>
++        <Route path="/" element={<HomePage />} />
++      </Route>
++      <Route element={<AuthLayout variant="login" />}>
++        <Route path="/login" element={<LoginPage />} />
++      </Route>
++      <Route element={<AuthLayout variant="register" />}>
++        <Route path="/register" element={<RegisterPage />} />
++      </Route>
++      <Route path="/daily-goals" element={<DailyGoalsAlias />} />
++
++      {/* Đây là các trang khung; bảo vệ bằng phiên đăng nhập thật thuộc phần tích hợp auth. */}
++      <Route element={<MainLayout />}>
++        <Route path="/dashboard" element={<DashboardPage />} />
++        <Route path="/vocabulary" element={<VocabularyPage />} />
++        <Route path="/study-sessions" element={<StudySessionsPage />} />
++        <Route path="/goals" element={<DailyGoalsPage />} />
++        <Route path="/profile" element={<ProfileSettingsPage />} />
++      </Route>
++
++      {/* Bắt URL không tồn tại trong React; HTTP fallback của hosting cấu hình riêng. */}
++      <Route element={<PublicLayout />}>
++        <Route path="*" element={<NotFoundPage />} />
++      </Route>
++    </Routes>
++  )
++}
+diff --git a/frontend/src/app/layouts/MainLayout.tsx b/frontend/src/app/layouts/MainLayout.tsx
+--- a/frontend/src/app/layouts/MainLayout.tsx
++++ b/frontend/src/app/layouts/MainLayout.tsx
+@@ -1,56 +1,68 @@
+-import { useEffect, useRef, useState } from 'react'
+-import { Outlet } from 'react-router'
+-
+-import Header from './Header'
+-import Sidebar from './Sidebar'
+-
+-// Layout chỉ tổ chức giao diện. Bảo vệ các trang bằng phiên thật thuộc phần auth.
+-export default function MainLayout() {
+-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+-  const menuButtonRef = useRef<HTMLButtonElement>(null)
+-  const mainRef = useRef<HTMLElement>(null)
+-
+-  useEffect(() => {
+-    if (isMenuOpen) {
+-      // Menu là disclosure, không phải modal; đưa focus tới link khi mở bằng bàn phím.
+-      const sidebar = document.getElementById('app-sidebar')
+-      const firstLink = sidebar?.querySelector<HTMLAnchorElement>('a[aria-current="page"]')
+-        ?? sidebar?.querySelector<HTMLAnchorElement>('a[href]')
+-      firstLink?.focus()
+-    }
+-  }, [isMenuOpen])
+-
+-  function handleNavigate() {
+-    setIsMenuOpen(false)
+-    mainRef.current?.focus()
+-  }
+-
+-  return (
+-    <div
+-      className="app-shell"
+-      onKeyDown={(event) => {
+-        if (event.key === 'Escape' && isMenuOpen) {
+-          event.preventDefault()
+-          setIsMenuOpen(false)
+-          menuButtonRef.current?.focus()
+-        }
+-      }}
+-    >
+-      <a className="skip-link" href="#main-content">
+-        Đến nội dung chính
+-      </a>
+-      <Sidebar isOpen={isMenuOpen} onNavigate={handleNavigate} />
+-      <div className="app-shell__body">
+-        <Header
+-          isMenuOpen={isMenuOpen}
+-          onMenuToggle={() => setIsMenuOpen((open) => !open)}
+-          onNavigate={handleNavigate}
+-          menuButtonRef={menuButtonRef}
+-        />
+-        <main ref={mainRef} id="main-content" className="app-main" tabIndex={-1}>
+-          <Outlet />
+-        </main>
+-      </div>
+-    </div>
+-  )
+-}
++import { useEffect, useRef, useState } from 'react'
++import { Outlet, useLocation } from 'react-router'
++
++import Header from './Header'
++import Sidebar from './Sidebar'
++
++// Layout chỉ tổ chức giao diện. Bảo vệ các trang bằng phiên thật thuộc phần auth.
++export default function MainLayout() {
++  const { pathname } = useLocation()
++  const [previousPath, setPreviousPath] = useState(pathname)
++  const [isMenuOpen, setIsMenuOpen] = useState(false)
++  const menuButtonRef = useRef<HTMLButtonElement>(null)
++  const mainRef = useRef<HTMLElement>(null)
++
++  // Back/Forward không chạy callback click Link. Chỉ điều chỉnh khi route đổi:
++  // React render lại component này trước khi commit children, nên không nháy menu cũ.
++  // Cập nhật previousPath cùng lúc bảo đảm điều kiện dừng, không tạo vòng render.
++  if (previousPath !== pathname) {
++    setPreviousPath(pathname)
++    setIsMenuOpen(false)
++  }
++
++  useEffect(() => {
++    if (isMenuOpen) {
++      // Menu là disclosure, không phải modal; đưa focus tới link khi mở bằng bàn phím.
++      const sidebar = document.getElementById('app-sidebar')
++      const firstLink = sidebar?.querySelector<HTMLAnchorElement>('a[aria-current="page"]')
++        ?? sidebar?.querySelector<HTMLAnchorElement>('a[href]')
++      firstLink?.focus()
++    }
++  }, [isMenuOpen])
++
++  function handleNavigate() {
++    setIsMenuOpen(false)
++    mainRef.current?.focus()
++  }
++
++  return (
++    <div
++      className="app-shell"
++      onKeyDown={(event) => {
++        if (event.key === 'Escape' && isMenuOpen) {
++          event.preventDefault()
++          setIsMenuOpen(false)
++          // Khi resize lên desktop, nút menu có thể đã ẩn; giữ focus đang hợp lệ.
++          const menuButton = menuButtonRef.current
++          if (menuButton?.getClientRects().length) menuButton.focus()
++        }
++      }}
++    >
++      <a className="skip-link" href="#main-content">
++        Đến nội dung chính
++      </a>
++      <Sidebar isOpen={isMenuOpen} onNavigate={handleNavigate} />
++      <div className="app-shell__body">
++        <Header
++          isMenuOpen={isMenuOpen}
++          onMenuToggle={() => setIsMenuOpen((open) => !open)}
++          onNavigate={handleNavigate}
++          menuButtonRef={menuButtonRef}
++        />
++        <main ref={mainRef} id="main-content" className="app-main" tabIndex={-1}>
++          <Outlet />
++        </main>
++      </div>
++    </div>
++  )
++}
+diff --git a/frontend/src/app/layouts/Header.tsx b/frontend/src/app/layouts/Header.tsx
+--- a/frontend/src/app/layouts/Header.tsx
++++ b/frontend/src/app/layouts/Header.tsx
+@@ -1,159 +1,171 @@
+-import { Menu, X } from 'lucide-react'
+-import { useId, useRef, useState } from 'react'
+-import type { FormEvent, Ref } from 'react'
+-import { Link, useNavigate } from 'react-router'
+-
+-import { implementedNavigationItems } from './navigation'
+-import LayoutIcon from './LayoutIcon'
+-
+-interface HeaderProps {
+-  isMenuOpen: boolean
+-  onMenuToggle: () => void
+-  onNavigate: () => void
+-  menuButtonRef?: Ref<HTMLButtonElement>
+-}
+-
+-function normalizeSearch(value: string) {
+-  return value
+-    .normalize('NFD')
+-    .replace(/\p{Diacritic}/gu, '')
+-    .replace(/đ/gi, 'd')
+-    .toLowerCase()
+-    .trim()
+-}
+-
+-export default function Header({
+-  isMenuOpen,
+-  onMenuToggle,
+-  onNavigate,
+-  menuButtonRef,
+-}: HeaderProps) {
+-  const [query, setQuery] = useState('')
+-  const [isSearchOpen, setIsSearchOpen] = useState(false)
+-  const searchInputRef = useRef<HTMLInputElement>(null)
+-  const searchId = useId()
+-  const resultsId = `${searchId}-results`
+-  const navigate = useNavigate()
+-  const normalizedQuery = normalizeSearch(query)
+-  const matches = normalizedQuery
+-    ? implementedNavigationItems.filter((item) =>
+-        normalizeSearch(`${item.label} ${item.keywords ?? ''}`).includes(normalizedQuery),
+-      )
+-    : []
+-  const showResults = isSearchOpen && Boolean(normalizedQuery)
+-
+-  function finishNavigation() {
+-    setQuery('')
+-    setIsSearchOpen(false)
+-    onNavigate()
+-  }
+-
+-  function handleSearchSubmit(event: FormEvent<HTMLFormElement>) {
+-    event.preventDefault()
+-
+-    // Enter chỉ chuyển khi có đúng một kết quả; nhiều kết quả chọn bằng Link.
+-    if (matches.length === 1) {
+-      navigate(matches[0].to)
+-      finishNavigation()
+-    } else {
+-      setIsSearchOpen(true)
+-    }
+-  }
+-
+-  return (
+-    <header className="app-header">
+-      <button
+-        ref={menuButtonRef}
+-        type="button"
+-        className="app-header__icon-button app-header__menu-button"
+-        aria-label={isMenuOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
+-        aria-controls="app-sidebar"
+-        aria-expanded={isMenuOpen}
+-        onClick={onMenuToggle}
+-      >
+-        {isMenuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+-      </button>
+-
+-      {/* Chỉ tìm các trang đã có; không mô phỏng tìm kiếm dữ liệu hoặc gọi API. */}
+-      <form
+-        className="app-header__search"
+-        role="search"
+-        aria-label="Tìm trang trong ứng dụng"
+-        onSubmit={handleSearchSubmit}
+-        onBlur={(event) => {
+-          if (!event.currentTarget.contains(event.relatedTarget)) {
+-            setIsSearchOpen(false)
+-          }
+-        }}
+-        onKeyDown={(event) => {
+-          if (event.key === 'Escape' && showResults) {
+-            event.preventDefault()
+-            event.stopPropagation()
+-            setQuery('')
+-            setIsSearchOpen(false)
+-            searchInputRef.current?.focus()
+-          }
+-        }}
+-      >
+-        <LayoutIcon name="search" className="app-header__search-icon" />
+-        <label className="visually-hidden" htmlFor={searchId}>
+-          Tìm trang
+-        </label>
+-        <input
+-          ref={searchInputRef}
+-          id={searchId}
+-          className="app-header__search-input"
+-          type="search"
+-          placeholder="Tìm trang…"
+-          autoComplete="off"
+-          value={query}
+-          aria-controls={showResults ? resultsId : undefined}
+-          onChange={(event) => {
+-            setQuery(event.target.value)
+-            setIsSearchOpen(true)
+-          }}
+-          onFocus={() => setIsSearchOpen(true)}
+-        />
+-        {showResults && (
+-          <div id={resultsId} className="app-header__search-results">
+-            <p role="status">
+-              {matches.length ? `${matches.length} trang phù hợp` : 'Không tìm thấy trang phù hợp.'}
+-            </p>
+-            {matches.length > 0 && (
+-              <ul aria-label="Kết quả tìm trang">
+-                {matches.map(({ id, label, to, icon: Icon }) => (
+-                  <li key={id}>
+-                    <Link to={to} onClick={finishNavigation}>
+-                      <Icon size={18} aria-hidden="true" />
+-                      <span>{label}</span>
+-                    </Link>
+-                  </li>
+-                ))}
+-              </ul>
+-            )}
+-          </div>
+-        )}
+-      </form>
+-
+-      <div className="app-header__actions">
+-        {/* Chưa có API thông báo; không gắn badge số lượng hoặc thao tác giả. */}
+-        <button
+-          type="button"
+-          className="app-header__icon-button"
+-          disabled
+-          aria-label="Thông báo — Sắp có"
+-          title="Thông báo — Sắp có"
+-        >
+-          <LayoutIcon name="notification" />
+-          <span className="app-header__coming-soon">Sắp có</span>
+-        </button>
+-        <Link className="app-header__profile" to="/profile" onClick={onNavigate}>
+-          <span className="app-header__avatar" aria-hidden="true">
+-            <LayoutIcon name="user" />
+-          </span>
+-          <span>Hồ sơ</span>
+-        </Link>
+-      </div>
+-    </header>
+-  )
+-}
++import { Menu, X } from 'lucide-react'
++import { useId, useRef, useState } from 'react'
++import type { FormEvent, Ref } from 'react'
++import { Link, useNavigate } from 'react-router'
++
++import { implementedNavigationItems } from './navigation'
++import LayoutIcon from './LayoutIcon'
++import { isSameTabNavigation } from './navigationEvents'
++
++interface HeaderProps {
++  isMenuOpen: boolean
++  onMenuToggle: () => void
++  onNavigate: () => void
++  menuButtonRef?: Ref<HTMLButtonElement>
++}
++
++function normalizeSearch(value: string) {
++  return value
++    .normalize('NFD')
++    .replace(/\p{Diacritic}/gu, '')
++    .replace(/đ/gi, 'd')
++    .toLowerCase()
++    .trim()
++}
++
++export default function Header({
++  isMenuOpen,
++  onMenuToggle,
++  onNavigate,
++  menuButtonRef,
++}: HeaderProps) {
++  const [query, setQuery] = useState('')
++  const [isSearchOpen, setIsSearchOpen] = useState(false)
++  const searchInputRef = useRef<HTMLInputElement>(null)
++  const searchId = useId()
++  const resultsId = `${searchId}-results`
++  const navigate = useNavigate()
++  const normalizedQuery = normalizeSearch(query)
++  const matches = normalizedQuery
++    ? implementedNavigationItems.filter((item) =>
++        normalizeSearch(`${item.label} ${item.keywords ?? ''}`).includes(normalizedQuery),
++      )
++    : []
++  const showResults = isSearchOpen && Boolean(normalizedQuery)
++
++  function finishNavigation() {
++    setQuery('')
++    setIsSearchOpen(false)
++    onNavigate()
++  }
++
++  function handleSearchSubmit(event: FormEvent<HTMLFormElement>) {
++    event.preventDefault()
++
++    // Enter chỉ chuyển khi có đúng một kết quả; nhiều kết quả chọn bằng Link.
++    if (matches.length === 1) {
++      navigate(matches[0].to)
++      finishNavigation()
++    } else {
++      setIsSearchOpen(true)
++    }
++  }
++
++  return (
++    <header className="app-header">
++      <button
++        ref={menuButtonRef}
++        type="button"
++        className="app-header__icon-button app-header__menu-button"
++        aria-label={isMenuOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
++        aria-controls="app-sidebar"
++        aria-expanded={isMenuOpen}
++        onClick={onMenuToggle}
++      >
++        {isMenuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
++      </button>
++
++      {/* Chỉ tìm các trang đã có; không mô phỏng tìm kiếm dữ liệu hoặc gọi API. */}
++      <form
++        className="app-header__search"
++        role="search"
++        aria-label="Tìm trang trong ứng dụng"
++        onSubmit={handleSearchSubmit}
++        onBlur={(event) => {
++          if (!event.currentTarget.contains(event.relatedTarget)) {
++            setIsSearchOpen(false)
++          }
++        }}
++        onKeyDown={(event) => {
++          if (event.key === 'Escape' && showResults) {
++            event.preventDefault()
++            event.stopPropagation()
++            setQuery('')
++            setIsSearchOpen(false)
++            searchInputRef.current?.focus()
++          }
++        }}
++      >
++        <LayoutIcon name="search" className="app-header__search-icon" />
++        <label className="visually-hidden" htmlFor={searchId}>
++          Tìm trang
++        </label>
++        <input
++          ref={searchInputRef}
++          id={searchId}
++          className="app-header__search-input"
++          type="search"
++          placeholder="Tìm trang…"
++          autoComplete="off"
++          value={query}
++          aria-controls={showResults ? resultsId : undefined}
++          onChange={(event) => {
++            setQuery(event.target.value)
++            setIsSearchOpen(true)
++          }}
++          onFocus={() => setIsSearchOpen(true)}
++        />
++        {showResults && (
++          <div id={resultsId} className="app-header__search-results">
++            <p role="status">
++              {matches.length ? `${matches.length} trang phù hợp` : 'Không tìm thấy trang phù hợp.'}
++            </p>
++            {matches.length > 0 && (
++              <ul aria-label="Kết quả tìm trang">
++                {matches.map(({ id, label, to, icon: Icon }) => (
++                  <li key={id}>
++                    <Link
++                      to={to}
++                      onClick={(event) => {
++                        if (isSameTabNavigation(event)) finishNavigation()
++                      }}
++                    >
++                      <Icon size={18} aria-hidden="true" />
++                      <span>{label}</span>
++                    </Link>
++                  </li>
++                ))}
++              </ul>
++            )}
++          </div>
++        )}
++      </form>
++
++      <div className="app-header__actions">
++        {/* Chưa có API thông báo; không gắn badge số lượng hoặc thao tác giả. */}
++        <button
++          type="button"
++          className="app-header__icon-button"
++          disabled
++          aria-label="Thông báo — Sắp có"
++          title="Thông báo — Sắp có"
++        >
++          <LayoutIcon name="notification" />
++          <span className="app-header__coming-soon">Sắp có</span>
++        </button>
++        <Link
++          className="app-header__profile"
++          to="/profile"
++          onClick={(event) => {
++            if (isSameTabNavigation(event)) onNavigate()
++          }}
++        >
++          <span className="app-header__avatar" aria-hidden="true">
++            <LayoutIcon name="user" />
++          </span>
++          <span>Hồ sơ</span>
++        </Link>
++      </div>
++    </header>
++  )
++}
+diff --git a/frontend/src/app/layouts/Sidebar.tsx b/frontend/src/app/layouts/Sidebar.tsx
+--- a/frontend/src/app/layouts/Sidebar.tsx
++++ b/frontend/src/app/layouts/Sidebar.tsx
+@@ -1,58 +1,67 @@
+-import { Link, NavLink } from 'react-router'
+-
+-import logo from '../../assets/layout/logo.svg'
+-import LayoutIcon from './LayoutIcon'
+-import { accountNavigationItems, navigationItems } from './navigation'
+-import type { AppNavigationItem } from './navigation'
+-
+-interface SidebarProps {
+-  isOpen: boolean
+-  onNavigate: () => void
+-}
+-
+-function NavigationItem({ item, onNavigate }: { item: AppNavigationItem; onNavigate: () => void }) {
+-  const content = (
+-    <>
+-      <LayoutIcon name={item.id} className="app-sidebar__icon" />
+-      <span>{item.label}</span>
+-    </>
+-  )
+-
+-  // Mục chưa có route không nhận focus/click; không tạo URL giả.
+-  if (item.disabled || !item.to) {
+-    return (
+-      <span className="app-sidebar__link" role="link" aria-disabled="true">
+-        {content}
+-        <small>Sắp có</small>
+-      </span>
+-    )
+-  }
+-
+-  return (
+-    <NavLink
+-      to={item.to}
+-      end={item.end}
+-      className={({ isActive }) => `app-sidebar__link${isActive ? ' active' : ''}`}
+-      onClick={onNavigate}
+-    >
+-      {content}
+-    </NavLink>
+-  )
+-}
+-
+-export default function Sidebar({ isOpen, onNavigate }: SidebarProps) {
+-  return (
+-    <aside id="app-sidebar" className={`app-sidebar${isOpen ? ' is-open' : ''}`} aria-label="Thanh bên">
+-      <Link className="app-sidebar__brand" to="/" onClick={onNavigate}>
+-        <img src={logo} width={48} height={48} alt="" />
+-        <strong>Learning English<br />Tracker</strong>
+-      </Link>
+-      <nav className="app-sidebar__nav" aria-label="Điều hướng ứng dụng">
+-        {navigationItems.map((item) => <NavigationItem key={item.id} item={item} onNavigate={onNavigate} />)}
+-        <div className="app-sidebar__section" role="group" aria-label="Tài khoản">
+-          {accountNavigationItems.map((item) => <NavigationItem key={item.id} item={item} onNavigate={onNavigate} />)}
+-        </div>
+-      </nav>
+-    </aside>
+-  )
+-}
++import { Link, NavLink } from 'react-router'
++
++import logo from '../../assets/layout/logo.svg'
++import LayoutIcon from './LayoutIcon'
++import { accountNavigationItems, navigationItems } from './navigation'
++import type { AppNavigationItem } from './navigation'
++import { isSameTabNavigation } from './navigationEvents'
++
++interface SidebarProps {
++  isOpen: boolean
++  onNavigate: () => void
++}
++
++function NavigationItem({ item, onNavigate }: { item: AppNavigationItem; onNavigate: () => void }) {
++  const content = (
++    <>
++      <LayoutIcon name={item.id} className="app-sidebar__icon" />
++      <span>{item.label}</span>
++    </>
++  )
++
++  // Mục chưa có route không nhận focus/click; không tạo URL giả.
++  if (item.disabled || !item.to) {
++    return (
++      <span className="app-sidebar__link" role="link" aria-disabled="true">
++        {content}
++        <small>Sắp có</small>
++      </span>
++    )
++  }
++
++  return (
++    <NavLink
++      to={item.to}
++      end={item.end}
++      className={({ isActive }) => `app-sidebar__link${isActive ? ' active' : ''}`}
++      onClick={(event) => {
++        if (isSameTabNavigation(event)) onNavigate()
++      }}
++    >
++      {content}
++    </NavLink>
++  )
++}
++
++export default function Sidebar({ isOpen, onNavigate }: SidebarProps) {
++  return (
++    <aside id="app-sidebar" className={`app-sidebar${isOpen ? ' is-open' : ''}`} aria-label="Thanh bên">
++      <Link
++        className="app-sidebar__brand"
++        to="/"
++        onClick={(event) => {
++          if (isSameTabNavigation(event)) onNavigate()
++        }}
++      >
++        <img src={logo} width={48} height={48} alt="" />
++        <strong>Learning English<br />Tracker</strong>
++      </Link>
++      <nav className="app-sidebar__nav" aria-label="Điều hướng ứng dụng">
++        {navigationItems.map((item) => <NavigationItem key={item.id} item={item} onNavigate={onNavigate} />)}
++        <div className="app-sidebar__section" role="group" aria-label="Tài khoản">
++          {accountNavigationItems.map((item) => <NavigationItem key={item.id} item={item} onNavigate={onNavigate} />)}
++        </div>
++      </nav>
++    </aside>
++  )
++}
+diff --git a/frontend/src/app/layouts/navigationEvents.ts b/frontend/src/app/layouts/navigationEvents.ts
+new file mode 100644
+--- /dev/null
++++ b/frontend/src/app/layouts/navigationEvents.ts
+@@ -0,0 +1,15 @@
++import type { MouseEvent } from 'react'
++
++// Chỉ đóng menu/xóa query/đổi focus khi Link điều hướng ngay trong tab hiện tại.
++// Ctrl/Meta/Shift/Alt-click và target khác để trình duyệt xử lý theo hành vi mặc định.
++export function isSameTabNavigation(event: MouseEvent<HTMLAnchorElement>) {
++  const target = event.currentTarget.getAttribute('target')
++
++  return !event.defaultPrevented
++    && event.button === 0
++    && !event.ctrlKey
++    && !event.metaKey
++    && !event.shiftKey
++    && !event.altKey
++    && (!target || target === '_self')
++}
+diff --git a/frontend/src/app/pageTitles.ts b/frontend/src/app/pageTitles.ts
+new file mode 100644
+--- /dev/null
++++ b/frontend/src/app/pageTitles.ts
+@@ -0,0 +1,22 @@
++const applicationName = 'Learning English Tracker'
++
++// Giữ tên trang cùng nhãn h1 hiện có; không phụ thuộc dữ liệu API hoặc tên tài khoản.
++const pageTitles: ReadonlyMap<string, string> = new Map([
++  ['/', applicationName],
++  ['/login', 'Đăng nhập'],
++  ['/register', 'Đăng ký'],
++  ['/dashboard', 'Bảng điều khiển'],
++  ['/vocabulary', 'Từ vựng'],
++  ['/study-sessions', 'Buổi học'],
++  ['/goals', 'Mục tiêu hằng ngày'],
++  ['/profile', 'Hồ sơ và cài đặt'],
++])
++
++export function getPageTitle(pathname: string): string {
++  // Router không phân biệt hoa/thường và chấp nhận dấu / cuối; title phải khớp trang.
++  const normalizedPath = pathname.toLowerCase().replace(/\/+$/, '') || '/'
++  const canonicalPath = normalizedPath === '/daily-goals' ? '/goals' : normalizedPath
++  const title = pageTitles.get(canonicalPath) ?? 'Không tìm thấy trang'
++
++  return title === applicationName ? applicationName : `${title} | ${applicationName}`
++}

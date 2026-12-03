@@ -1,0 +1,33 @@
+FE-03.3 final quality checks — 2026-11-19 (client date, Asia/Bangkok)
+These are actual final tool outputs. Earlier backend/browser checks are summarized separately.
+
+npm.cmd run lint; npm.cmd run build (cwd frontend)
+
+> frontend@0.0.0 lint
+> oxlint
+
+
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 2209 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                    0.47 kB │ gzip:  0.30 kB
+dist/assets/register-cap-CcGAKhAx.png              8.00 kB
+dist/assets/register-illustration-DdWXWn3S.webp  618.69 kB
+dist/assets/index-DsZ7kETB.css                    16.36 kB │ gzip:  3.83 kB
+dist/assets/index-NSKzjsJM.js                    304.83 kB │ gzip: 97.59 kB
+
+✓ built in 507ms
+
+ruff check (three helpers); run-auth-qa.py --instance fe033-review --check-only; read-only inspector
+All checks passed!
+System check identified no issues (0 silenced).
+QA schema ready; no learner database changed.
+{"counts":{"users":1,"profiles":1,"usersWithoutProfile":0,"profilesWithoutUser":0},"checks":{"integrityOk":true,"foreignKeysOk":true,"allUsersHaveProfiles":true,"allProfilesHaveUsers":true},"ok":true}
+
+git diff --check (exit0; CRLF normalization notices omitted)
+PASS — no whitespace errors in tracked diff.

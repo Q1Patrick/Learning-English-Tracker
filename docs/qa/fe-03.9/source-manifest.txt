@@ -1,0 +1,15 @@
+HEAD: 8866110bdfbbeefaee9ec498739e8ab570620dfb
+Source paths added or modified before FE-03.9. SHA-256 of working-tree bytes.
+
+cd779be471e6fb2526eb486865f7f38ff4cc0de866f4d9598611450e848d098c  frontend/scripts/run-auth-qa.py
+827cfc9149ed4bf378c4d2eef5c4146e9c0483ca487c428ffca7deb27e736a9a  frontend/src/app/AppRouter.tsx
+5ce7ae82739a0739b2ab47ca8d9c0aa39153abc1b6b4624a745e0acb98bd0e57  frontend/src/features/auth/LoginPage.tsx
+fbafe0da62d335e9e9d5ec33dd118edd5dd8931ae07594526085aa166ed9d58d  frontend/src/features/auth/ProtectedRoute.tsx
+8145c9a17c03d0be544a6866d71e19e67127364c06d98c283127bc411c4c445b  frontend/src/features/auth/protected-routes.ts
+f155ec03c08ad77bbaae99ef88dbb182103d18d6d3b2bd11a67a63603f67d3fb  frontend/src/features/auth/session-api.ts
+1fef7da3755a79844caf13928b6437bc9f4cff95eb82b8c22b5cb22e6e9eb562  frontend/src/features/auth/session-status.css
+c4941563fc9d4e3f9606ead5007f517726c761f555ce4351b1ad3737eaeb6afb  frontend/src/features/auth/SessionStatus.tsx
+291649eb24bb724eb757dcb03c2b5893e915428f97377f310055e07b1a899971  frontend/src/features/profile/api.ts
+4e4954e5c856b26a4c8ba3ffa9aea999bf1acb3510c3705bdcb8f5e21c6a2a44  frontend/src/features/profile/profile.css
+25e55e8d0a3c057e4e54ef3035469d66214eed16810710bab87a1c665480c299  frontend/src/features/profile/ProfileSettingsPage.tsx
+42c94ba8ac858c4f3e49f01c46e064925eb9856bedd31238ec258543dd797c85  frontend/src/features/profile/types.ts

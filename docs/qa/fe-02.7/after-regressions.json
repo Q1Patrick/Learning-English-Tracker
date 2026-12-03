@@ -1,0 +1,268 @@
+{
+  "date": "2026-11-18",
+  "origin": "http://127.0.0.1:4178",
+  "checks": [
+    {
+      "id": "MENU-01-history",
+      "status": "PASS",
+      "back": {
+        "path": "/dashboard",
+        "search": "",
+        "hash": "",
+        "title": "Bảng điều khiển | Learning English Tracker",
+        "expanded": "false",
+        "query": "",
+        "focus": "main-content"
+      },
+      "forward": {
+        "path": "/vocabulary",
+        "search": "",
+        "hash": "",
+        "title": "Từ vựng | Learning English Tracker",
+        "expanded": "false",
+        "query": "",
+        "focus": "main-content"
+      }
+    },
+    {
+      "id": "MENU-01-same-route",
+      "status": "PASS",
+      "state": {
+        "path": "/vocabulary",
+        "search": "",
+        "hash": "",
+        "title": "Từ vựng | Learning English Tracker",
+        "expanded": "false",
+        "query": "",
+        "focus": "main-content"
+      }
+    },
+    {
+      "id": "CLICK-01-ctrl-search",
+      "status": "PASS",
+      "original": {
+        "path": "/dashboard",
+        "search": "",
+        "hash": "",
+        "title": "Bảng điều khiển | Learning English Tracker",
+        "expanded": "false",
+        "query": "profile",
+        "focus": ""
+      },
+      "opened": [
+        {
+          "url": "http://127.0.0.1:4178/profile"
+        }
+      ]
+    },
+    {
+      "id": "CLICK-01-shift-search",
+      "status": "PASS",
+      "original": {
+        "path": "/dashboard",
+        "search": "",
+        "hash": "",
+        "title": "Bảng điều khiển | Learning English Tracker",
+        "expanded": "false",
+        "query": "profile",
+        "focus": ""
+      },
+      "opened": [
+        {
+          "url": "http://127.0.0.1:4178/profile"
+        }
+      ]
+    },
+    {
+      "id": "CLICK-01-ctrl-sidebar",
+      "status": "PASS",
+      "original": {
+        "path": "/dashboard",
+        "search": "",
+        "hash": "",
+        "title": "Bảng điều khiển | Learning English Tracker",
+        "expanded": "true",
+        "query": "",
+        "focus": "app-sidebar__link"
+      },
+      "opened": [
+        {
+          "url": "http://127.0.0.1:4178/vocabulary"
+        }
+      ]
+    },
+    {
+      "id": "CLICK-01-normal-click",
+      "status": "PASS",
+      "state": {
+        "path": "/profile",
+        "search": "",
+        "hash": "",
+        "title": "Hồ sơ và cài đặt | Learning English Tracker",
+        "expanded": "false",
+        "query": "",
+        "focus": "main-content"
+      }
+    },
+    {
+      "id": "CLICK-01-link-enter",
+      "status": "PASS",
+      "state": {
+        "path": "/profile",
+        "search": "",
+        "hash": "",
+        "title": "Hồ sơ và cài đặt | Learning English Tracker",
+        "expanded": "false",
+        "query": "",
+        "focus": "main-content"
+      }
+    },
+    {
+      "id": "CLICK-01-search-submit",
+      "status": "PASS",
+      "state": {
+        "path": "/profile",
+        "search": "",
+        "hash": "",
+        "title": "Hồ sơ và cài đặt | Learning English Tracker",
+        "expanded": "false",
+        "query": "",
+        "focus": "main-content"
+      }
+    },
+    {
+      "id": "ROUTE-01-alias",
+      "status": "PASS",
+      "state": {
+        "path": "/goals",
+        "search": "?from=qa",
+        "hash": "#daily-goals-title",
+        "title": "Mục tiêu hằng ngày | Learning English Tracker",
+        "expanded": "false",
+        "query": "",
+        "focus": "main-content"
+      }
+    },
+    {
+      "id": "ROUTE-01-reload",
+      "status": "PASS",
+      "state": {
+        "path": "/goals",
+        "search": "?from=qa",
+        "hash": "#daily-goals-title",
+        "title": "Mục tiêu hằng ngày | Learning English Tracker",
+        "expanded": "false",
+        "query": "",
+        "focus": ""
+      }
+    },
+    {
+      "id": "ROUTE-01-case-slash",
+      "status": "PASS",
+      "state": {
+        "path": "/goals",
+        "search": "?from=case",
+        "hash": "#daily-goals-title",
+        "title": "Mục tiêu hằng ngày | Learning English Tracker",
+        "expanded": "false",
+        "query": "",
+        "focus": "main-content"
+      }
+    },
+    {
+      "id": "ROUTE-01-history-replace",
+      "status": "PASS",
+      "back": {
+        "path": "/dashboard",
+        "search": "",
+        "hash": "",
+        "title": "Bảng điều khiển | Learning English Tracker",
+        "expanded": "false",
+        "query": "",
+        "focus": ""
+      },
+      "forward": {
+        "path": "/goals",
+        "search": "?from=history",
+        "hash": "#daily-goals-title",
+        "title": "Mục tiêu hằng ngày | Learning English Tracker",
+        "expanded": "false",
+        "query": "",
+        "focus": "main-content"
+      }
+    },
+    {
+      "id": "TITLE-01",
+      "status": "PASS",
+      "routes": [
+        {
+          "path": "/",
+          "title": "Learning English Tracker"
+        },
+        {
+          "path": "/login",
+          "title": "Đăng nhập | Learning English Tracker"
+        },
+        {
+          "path": "/register",
+          "title": "Đăng ký | Learning English Tracker"
+        },
+        {
+          "path": "/dashboard",
+          "title": "Bảng điều khiển | Learning English Tracker"
+        },
+        {
+          "path": "/vocabulary",
+          "title": "Từ vựng | Learning English Tracker"
+        },
+        {
+          "path": "/study-sessions",
+          "title": "Buổi học | Learning English Tracker"
+        },
+        {
+          "path": "/goals",
+          "title": "Mục tiêu hằng ngày | Learning English Tracker"
+        },
+        {
+          "path": "/profile",
+          "title": "Hồ sơ và cài đặt | Learning English Tracker"
+        },
+        {
+          "path": "/unknown-qa",
+          "title": "Không tìm thấy trang | Learning English Tracker"
+        },
+        {
+          "path": "/PROFILE/",
+          "title": "Hồ sơ và cài đặt | Learning English Tracker"
+        }
+      ]
+    },
+    {
+      "id": "TITLE-01-query-hash-focus",
+      "status": "PASS",
+      "state": {
+        "path": "/dashboard",
+        "search": "?filter=qa",
+        "hash": "#dashboard-title",
+        "title": "Bảng điều khiển | Learning English Tracker",
+        "expanded": "false",
+        "query": "profile",
+        "focus": "_r_0_"
+      }
+    },
+    {
+      "id": "RESIZE-01-guard",
+      "status": "PASS",
+      "state": {
+        "expanded": "false",
+        "focus": "<a aria-current=\"page\" class=\"app-sidebar__link active\" href=\"/dashboard\" data-discover=\"true\"><span aria-hidden=\"true\" class=\"layout-icon app-sidebar__icon\" style=\"mask-image: url(&quot;data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='25'%20height='25'%20viewBox='35%20174%2025%2025'%20fill='none'%3e%3cpath%20d='M39.1667%20177.125H44.375C44.9503%20177.125%2045.4167%20177.591%2045.4167%20178.167V183.375C45.4167%20183.95%2044.9503%20184.417%2044.375%20184.417H39.1667C38.5914%20184.417%2038.125%20183.95%2038.125%20183.375V178.167C38.125%20177.591%2038.5914%20177.125%2039.1667%20177.125Z'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='white'%20xmlns='http://www.w3.org/2000/svg'%20/%3e%3cpath%20d='M50.6249%20177.125H55.8333C56.4085%20177.125%2056.8749%20177.591%2056.8749%20178.167V183.375C56.8749%20183.95%2056.4085%20184.417%2055.8333%20184.417H50.6249C50.0496%20184.417%2049.5833%20183.95%2049.5833%20183.375V178.167C49.5833%20177.591%2050.0496%20177.125%2050.6249%20177.125Z'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='white'%20xmlns='http://www.w3.org/2000/svg'%20/%3e%3cpath%20d='M39.1667%20188.583H44.375C44.9503%20188.583%2045.4167%20189.05%2045.4167%20189.625V194.833C45.4167%20195.409%2044.9503%20195.875%2044.375%20195.875H39.1667C38.5914%20195.875%2038.125%20195.409%2038.125%20194.833V189.625C38.125%20189.05%2038.5914%20188.583%2039.1667%20188.583Z'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='white'%20xmlns='http://www.w3.org/2000/svg'%20/%3e%3cpath%20d='M50.6249%20188.583H55.8333C56.4085%20188.583%2056.8749%20189.05%2056.8749%20189.625V194.833C56.8749%20195.409%2056.4085%20195.875%2055.8333%20195.875H50.6249C50.0496%20195.875%2049.5833%20195.409%2049.5833%20194.833V189.625C49.5833%20189.05%2050.0496%20188.583%2050.6249%20188.583Z'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='white'%20xmlns='http://www.w3.org/2000/svg'%20/%3e%3c/svg%3e&quot;);\"></span><span>Dashboard</span></a>",
+        "visible": true
+      }
+    }
+  ],
+  "console": {
+    "errors": [],
+    "warnings": []
+  },
+  "status": "PASS"
+}

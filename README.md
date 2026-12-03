@@ -10,9 +10,7 @@
 
 **Learning English Tracker** is an in-development web application for independent English learners. It provides a backend for managing vocabulary, recording study sessions, setting daily goals, and monitoring progress. The project is designed to grow into a complete learning experience with a polished web interface and AI-assisted writing feedback.
 
-**Current state:** The repository's `main` branch contains the Django REST API and data models described below. A learner-facing frontend, a working AI-feedback endpoint, and a production deployment have **not** been verified as implemented on `main`.
-
-**Local FE-03.5 implementation:** The working branch includes React AuthContext with Django database-backed web sessions, HttpOnly cookies, CSRF, reload recovery, Remember me and server logout. Existing JWT APIs remain compatible. See [frontend run/review instructions](frontend/README.md#fe-035--authcontext-và-django-session-phía-server) and the [session API contract](docs/API.md#web-session--fe-035). This describes the local implementation, not a deployment or a claim that these changes were pushed to main.
+**Current state on `feat/UI/UX`:** The React app supports registration, login, Remember me, reload recovery, protected routes, profile viewing, and server logout using Django sessions. The learning screens are ready for API integration in FE-04. See the [frontend guide](frontend/README.md), [session API contract](docs/API.md#web-session--fe-035), and [FE-03 acceptance record](docs/qa/fe-03.9/ACCEPTANCE.md).
 
 ---
 
@@ -49,19 +47,18 @@ The primary audience is students and self-directed English learners. The applica
 
 Status labels distinguish **code present in the repository** from **functionality verified in a running application**.
 
-| Feature | Status on `main` | Relevant implementation |
+| Feature | Status on `feat/UI/UX` | Relevant implementation |
 | --- | --- | --- |
-| Email registration and JWT login | Implemented in code; runtime verification pending | `apps/accounts/` |
-| JWT refresh and verification | Implemented in code; runtime verification pending | `apps/accounts/urls.py` |
-| User profile and CEFR level | Implemented in code; runtime verification pending | `apps/accounts/` |
-| Vocabulary CRUD and mastery tracking | Implemented in code; runtime verification pending | `apps/vocabulary/` |
-| Study-session tracking | Implemented in code; runtime verification pending | `apps/learning/` |
-| Daily study goals | Implemented in code; runtime verification pending | `apps/goals/` |
-| Daily/weekly dashboard statistics | Implemented in code; runtime verification pending | `apps/statistic/` |
-| API health check | Implemented in code; runtime verification pending | `apps/learning/` |
-| Learner-facing web UI | Planned; no implementation found in the audited `main` tree | — |
-| AI writing feedback | Planned; existing files are scaffolding, with no registered API route | `apps/ai_feedback/` |
-| Quiz and flashcards | Future scope; not part of the current API | — |
+| Registration and login | React forms use the Django API and web sessions | `frontend/src/features/auth/`, `apps/accounts/` |
+| JWT login, refresh and verification | Available to Bearer clients | `apps/accounts/urls.py` |
+| Current user profile | API read/update and web view | `apps/accounts/`, `frontend/src/features/profile/` |
+| Vocabulary CRUD and mastery tracking | API available, web integration planned for FE-04 | `apps/vocabulary/` |
+| Study-session tracking | API available, web integration planned for FE-04 | `apps/learning/` |
+| Daily study goals | API available, web integration planned for FE-04 | `apps/goals/` |
+| Daily and weekly statistics | API available, web integration planned for FE-04 | `apps/statistic/` |
+| API health check | Available | `apps/learning/` |
+| AI writing feedback | API and history available, provider calls mocked in automated tests | `apps/ai_feedback/` |
+| Quiz | API supports submission, scoring and attempt history | `apps/quizzes/` |
 
 > **Verification note:** "Implemented in code" does not mean that all integration tests pass or that a feature has been deployed. Check your local branch, run the tests, and validate the API before marking a feature complete.
 
@@ -74,20 +71,17 @@ Status labels distinguish **code present in the repository** from **functionalit
 
 ## Technology stack
 
-The following technologies are **present in the audited source code**, not merely suggested for future use.
-
 | Layer | Technology |
 | --- | --- |
 | Language | Python 3.10+ |
 | Backend | Django 5.2.19 LTS |
 | REST API | Django REST Framework 3.16 |
-| Authentication | JWT via `djangorestframework-simplejwt` |
+| Frontend | React, TypeScript and Vite |
+| Authentication | Django sessions for the web app and SimpleJWT for Bearer clients |
 | Data access | Django ORM and migrations |
 | Current database | SQLite |
 | Automated checks | Django test runner and GitHub Actions |
 | Development environment | Python virtual environment (`venv`) |
-
-**Not yet an adopted stack on `main`:** React, TypeScript, Vite, Tailwind CSS, PostgreSQL, Docker, Redis, Celery, and any AI-provider SDK. These are potential future options, not documented requirements.
 
 Dependency versions are maintained in [`requirements/base.txt`](requirements/base.txt).
 
@@ -99,7 +93,7 @@ The current backend uses a modular Django application structure.
 flowchart LR
     Client["API client<br/>curl / Postman / future web UI"]
     Routes["Django URL routing"]
-    Auth["Accounts + JWT"]
+    Auth["Accounts, web sessions and JWT"]
     Features["Vocabulary / Learning / Goals"]
     Stats["Dashboard statistics service"]
     ORM["Django ORM"]
@@ -138,8 +132,10 @@ Learning-English-Tracker/
 │   ├── learning/                # Study sessions and health check
 │   ├── goals/                   # Daily-goal model and CRUD API
 │   ├── statistic/               # Dashboard calculations and API
-│   └── ai_feedback/             # Scaffold; AI API not implemented on main
-├── common/                      # Shared modules; some are placeholders
+│   ├── quizzes/                 # Quiz, scoring and attempt history
+│   └── ai_feedback/             # Writing feedback and history API
+├── common/                      # Shared backend modules
+├── frontend/                    # React app and frontend QA scripts
 ├── config/
 │   ├── settings/
 │   │   ├── base.py
@@ -152,7 +148,7 @@ Learning-English-Tracker/
 │   ├── base.txt
 │   ├── development.txt
 │   └── production.txt
-├── tests/                        # Test suite; coverage is incomplete
+├── tests/                       # Backend test suite
 ├── manage.py
 └── README.md
 ```
@@ -211,7 +207,7 @@ python manage.py migrate
 
 The current base settings configure **SQLite**. With the repository's current `BASE_DIR` definition, the database is located under `config/db.sqlite3`.
 
-> **Security notice:** The audited source contains a hardcoded Django `SECRET_KEY`. This is a known issue that must be remediated before production use. The current code does **not** automatically load a `.env` file, so creating `.env` alone does not fix this issue.
+Set Django environment variables in the process that runs the app. The app reads process environment variables and leaves `.env` loading to the caller.
 
 ### 5. Start the development server
 
@@ -248,13 +244,13 @@ python manage.py check
 python manage.py test
 ```
 
-A failing command should be investigated and reported; test success has not been asserted in this README.
+The [FE-03 acceptance record](docs/qa/fe-03.9/ACCEPTANCE.md) records local test results and browser coverage.
 
 ## API reference
 
 **Base URL:** `http://127.0.0.1:8000/api/v1/`
 
-Endpoints below are defined in the audited `main` branch. For authenticated requests, send:
+For the Bearer examples below, send the following header. The React app uses same-origin session cookies and sends CSRF on writes.
 
 ```http
 Authorization: Bearer <ACCESS_TOKEN>
@@ -278,7 +274,7 @@ Authorization: Bearer <ACCESS_TOKEN>
 
 These are **route-level contracts read from source code**. Actual request/response behavior must still be verified with automated tests and local API checks.
 
-**Not available on the audited `main` branch:** `/api/v1/ai-feedback/`. Do not integrate a frontend against that endpoint until the backend implementation and contract have been approved.
+See the [full API reference](docs/API.md) for web sessions, AI feedback, quizzes, and the learning data contracts.
 
 ## Example API workflow
 
@@ -369,45 +365,21 @@ python manage.py check
 
 The repository's [GitHub Actions workflow](.github/workflows/django.yml) is configured to run the Django test suite on pushes to `main` and pull requests targeting `main`, using Python **3.10, 3.11, and 3.12**.
 
-**Current limitation:** Several test modules are placeholders or empty. Existing test files and CI configuration do not guarantee full coverage or a passing build. Recommended coverage includes:
-
-- Registration, login, refresh, and profile authorization.
-- Validation and owner isolation for vocabulary, goals, and study sessions.
-- Daily statistics calculations, timezone boundaries, and empty-data cases.
-- Duplicate-record behavior and invalid inputs.
-- Mocked AI-provider failures when AI feedback is implemented.
-- Frontend integration and accessibility once a frontend exists.
+The backend suite covers account and session behavior, data ownership, statistics, quizzes and mocked AI responses. Frontend lint, build, and browser checks are run from the [frontend guide](frontend/README.md).
 
 ## Security and deployment readiness
 
-**This repository should be treated as a development project, not a production-ready application.**
-
-Issues identified in the audited source include:
-
-1. **Hardcoded Django secret:** `config/settings/base.py` contains a committed `SECRET_KEY`. It should be replaced with environment-based secret management and rotated before any production use; review Git history as appropriate.
-2. **Tracked database backup:** `config/db.sqlite3.backup` is present in the repository tree. Review it for sensitive data before deciding how to remove it safely.
-3. **Duplicate authentication definitions:** `CurrentUserView` is defined twice in `apps/accounts/views.py`, and `/auth/me/` is registered twice in `apps/accounts/urls.py`. Review and consolidate with tests.
-4. **Incomplete production configuration:** `config/settings/production.py` contains a placeholder host, and `requirements/production.txt` is empty.
-5. **Incomplete test coverage:** Some test files are empty or contain minimal placeholder tests.
-
-Before any public deployment, also confirm HTTPS, secure environment variables, correct `ALLOWED_HOSTS`, database backups, CORS/CSRF policy as applicable, error monitoring, deployment health checks, and a rollback strategy.
+The project is in development. Production settings read the Django secret and hosts from the environment. Production acceptance includes checking HTTPS, proxy behavior, private response caching, authentication rate limits and backups on the deployment environment.
 
 Avoid adding production URLs, live credentials, API keys, or real user data to documentation and commits.
 
 ## Roadmap
 
-The following items describe planned engineering work, **not completed features**.
-
 | Priority | Milestone | Key deliverables |
 | --- | --- | --- |
-| P0 | Audit and security stabilization | Verify local branch/tests, rotate and externalize secrets, review tracked backup |
-| P1 | Core API quality | Consolidate duplicate auth code, add focused tests, verify API contracts |
-| P1 | UI/UX and frontend MVP | Responsive login, dashboard, vocabulary, study sessions, goals, profile |
-| P2 | AI Writing Feedback | Approved API contract, provider abstraction, structured corrections, safe error handling, mocked tests |
-| P1 | Integration and release QA | Regression tests, bug tracking, security review, documentation |
-| P2 | Future learning enhancements | Quiz/flashcards and additional learning tools once the core product is stable |
-
-For AI feedback, the proposed flow is **authenticated client → Django endpoint → AI service adapter → AI provider → structured response**. A provider, SDK, billing model, and data-retention policy must be selected and approved before implementation.
+| P1 | FE-04 | Connect Vocabulary and Dashboard to the APIs, then integrate learning data writes, Goals and Study Sessions |
+| P1 | Integration and release QA | Cross-browser regression, hosting configuration and release verification |
+| P2 | Quiz and AI feedback | Connect the web experience to the existing APIs and verify the configured AI provider |
 
 ## Contributing
 
@@ -446,7 +418,7 @@ Suggested pull-request description:
 
 ## Project documentation
 
-The project may also maintain the following documents at the repository root as they are reviewed and added:
+The repository documents project status in `TASKS.md` and `PROGRESS.md`. The `docs/qa/` directory records test scope and results.
 
 - `PRD.md` — Product requirements and scope.
 - `ARCHITECTURE.md` — Existing system structure and design decisions.
@@ -456,8 +428,6 @@ The project may also maintain the following documents at the repository root as 
 - `PROGRESS.md` — Verified progress and issues.
 - `AGENTS.md` — Repository-specific AI-agent instructions.
 
-These documents are **not confirmed to exist on the audited GitHub `main` branch**. Do not treat proposed designs or task statuses as evidence that code has been implemented.
-
 ## License
 
 A license file was not found in the audited `main` branch. **Public visibility does not grant an open-source license.** The project owner should add an appropriate `LICENSE` file if redistribution or third-party reuse is intended.
@@ -465,5 +435,4 @@ A license file was not found in the audited `main` branch. **Public visibility d
 ---
 
 **Maintained by:** [Q1Patrick](https://github.com/Q1Patrick)<br>
-**Repository:** https://github.com/Q1Patrick/Learning-English-Tracker<br>
-**Documentation audit:** `main` at commit [`f88ef78`](https://github.com/Q1Patrick/Learning-English-Tracker/commit/f88ef78d58e2890cbc695e102c3a805af81b1cbe) (2026-08-16). Local or unpushed changes may differ.
+**Repository:** https://github.com/Q1Patrick/Learning-English-Tracker

@@ -1,0 +1,134 @@
+FE-03.5 full verification
+Date: 2026-11-20 (Asia/Bangkok)
+Command: python scripts/verify.py
+No --database-copy or learner database operation was requested.
+Output below is sanitized for credentials and local user paths.
+Exit code: 0
+
+Checking Git hygiene, dependencies, lint and formatting...
+No broken requirements found.
+All checks passed!
+131 files already formatted
+System check identified no issues (0 silenced).
+No changes detected
+Creating test database for alias 'default'...
+
+........................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 248 tests in 6.129s
+
+OK
+Destroying test database for alias 'default'...
+
+Found 248 test(s).
+System check identified no issues (0 silenced).
+Name                                                         Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------------------
+apps\accounts\apps.py                                            4      0      0      0   100%
+apps\accounts\managers.py                                       25      9      6      1    55%   9, 45-55
+apps\accounts\models.py                                         31      2      0      0    94%   21, 54
+apps\accounts\serializers.py                                    88      1     14      1    98%   164
+apps\accounts\session_auth.py                                   60      2     18      3    94%   64->70, 70->78, 83-84
+apps\accounts\session_serializers.py                            21      0      6      0   100%
+apps\accounts\session_views.py                                  47      0      2      0   100%
+apps\accounts\urls.py                                            6      0      0      0   100%
+apps\accounts\views.py                                          33      0      0      0   100%
+apps\ai_feedback\admin.py                                       11      2      0      0    82%   13, 16
+apps\ai_feedback\apps.py                                         4      0      0      0   100%
+apps\ai_feedback\management\commands\ai_feedback_smoke.py       19      0      2      0   100%
+apps\ai_feedback\management\commands\expire_ai_feedback.py      22      0      4      0   100%
+apps\ai_feedback\models.py                                      31      1      0      0    97%   98
+apps\ai_feedback\schemas.py                                     14      0      0      0   100%
+apps\ai_feedback\serializers.py                                 14      0      0      0   100%
+apps\ai_feedback\services.py                                    86      0     24      2    98%   110->109, 111->109
+apps\ai_feedback\throttles.py                                    6      0      0      0   100%
+apps\ai_feedback\urls.py                                         4      0      0      0   100%
+apps\ai_feedback\views.py                                       30      0      2      0   100%
+apps\goals\admin.py                                              9      0      0      0   100%
+apps\goals\apps.py                                               4      0      0      0   100%
+apps\goals\models.py                                            17      1      0      0    94%   60
+apps\goals\serializers.py                                       30      0      8      1    97%   33->39
+apps\goals\urls.py                                               4      0      0      0   100%
+apps\goals\views.py                                             20      0      0      0   100%
+apps\learning\admin.py                                           9      0      0      0   100%
+apps\learning\apps.py                                            4      0      0      0   100%
+apps\learning\models.py                                         27      1      0      0    96%   72
+apps\learning\serializers.py                                    19      7      8      2    52%   28, 31, 36-42
+apps\learning\urls.py                                            4      0      0      0   100%
+apps\learning\views.py                                          27      0      0      0   100%
+apps\quizzes\admin.py                                           55      5      6      1    90%   12, 59, 72, 75, 78
+apps\quizzes\apps.py                                             4      0      0      0   100%
+apps\quizzes\management\commands\seed_quizzes.py                97      0     16      0   100%
+apps\quizzes\models.py                                          87      4      0      0    95%   102, 142, 213, 255
+apps\quizzes\seed_data.py                                       25      0      0      0   100%
+apps\quizzes\serializers.py                                     55      0      2      0   100%
+apps\quizzes\services.py                                        83      3     34      3    95%   67, 144, 154
+apps\quizzes\urls.py                                             4      0      0      0   100%
+apps\quizzes\views.py                                           41      0      0      0   100%
+apps\statistic\apps.py                                           4      0      0      0   100%
+apps\statistic\quiz_services.py                                 25      0      4      0   100%
+apps\statistic\serializers.py                                   28      0      0      0   100%
+apps\statistic\services.py                                      42      4      4      1    89%   56-58, 94
+apps\statistic\urls.py                                           4      0      0      0   100%
+apps\statistic\views.py                                         11      0      0      0   100%
+apps\vocabulary\admin.py                                         8      0      0      0   100%
+apps\vocabulary\apps.py                                          4      0      0      0   100%
+apps\vocabulary\models.py                                       34      1      0      0    97%   92
+apps\vocabulary\serializers.py                                  33      1     10      2    93%   37, 41->47
+apps\vocabulary\urls.py                                          4      0      0      0   100%
+apps\vocabulary\views.py                                        22      0      0      0   100%
+common\database.py                                              15      1      6      2    86%   16, 17->exit
+common\environment.py                                           19      0      8      0   100%
+common\exceptions.py                                            37      1     12      1    96%   51
+common\filters.py                                               46      2     18      0    97%   55-56
+common\logging.py                                               28      0      6      0   100%
+common\middleware.py                                            23      0      0      0   100%
+common\pagination.py                                             5      0      0      0   100%
+common\timezones.py                                             15      0      0      0   100%
+--------------------------------------------------------------------------------------------------------
+TOTAL                                                         1588     48    220     20    96%
+
+17 empty files skipped.
+Testing migrations on a fresh, disposable SQLite database...
+Operations to perform:
+  Apply all migrations: accounts, admin, ai_feedback, auth, contenttypes, goals, learning, quizzes, sessions, vocabulary
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying accounts.0002_userprofile... OK
+  Applying accounts.0003_alter_userprofile_daily_target_minutes... OK
+  Applying accounts.0004_userprofile_timezone... OK
+  Applying accounts.0005_alter_user_managers_remove_user_username_and_more... OK
+  Applying accounts.0006_user_is_email_verified... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying ai_feedback.0001_initial... OK
+  Applying ai_feedback.0002_feedback_idempotency... OK
+  Applying goals.0001_initial... OK
+  Applying learning.0001_initial... OK
+  Applying learning.0002_history_query_indexes... OK
+  Applying quizzes.0001_initial... OK
+  Applying quizzes.0002_question... OK
+  Applying quizzes.0003_choice... OK
+  Applying quizzes.0004_quizattempt... OK
+  Applying quizzes.0005_attempt_answer_history_and_constraints... OK
+  Applying quizzes.0006_history_query_indexes... OK
+  Applying sessions.0001_initial... OK
+  Applying vocabulary.0001_initial... OK
+System check identified no issues (0 silenced).
+Production WSGI/ASGI imports passed.
+PASS: all checks passed. Learner database untouched; no commit, push, or paid AI call made.

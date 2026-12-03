@@ -1,0 +1,171 @@
+{
+  "date": "2026-11-18",
+  "method": "SHA256 comparison for git tracked+untracked nonignored files against preimplementation snapshot; excludes node_modules, dist and QA browser profile",
+  "baselineFiles": 235,
+  "protectedUnchanged": 226,
+  "modified": [
+    {
+      "path": "TASKS.md",
+      "authorized": true,
+      "before": "785DEC9C9A6F44335D4E2B4020B73C987E66748B6294CAC910A445745BB4C2AA",
+      "after": "BFA954377626C233A847BB67178A8C424B932713879B8073FCB4EF33BDF76285"
+    },
+    {
+      "path": "PROGRESS.md",
+      "authorized": true,
+      "before": "41089ABE8B4FB3787885571F18FBFFEF35B02BFDA6E704DD3D83295DEB36D833",
+      "after": "86EED3BCA4C7A4919A9004E6F2751AED2E3B8E28D4D6D28723CFD1DD7D3674FE"
+    },
+    {
+      "path": "frontend/README.md",
+      "authorized": true,
+      "before": "FA8AAC78B8BE1993010B57F41000A243ECBA006F6731513FE4EC91E788BF2517",
+      "after": "6F8BAD4DD30F299C7EE8E57D26DF8CDF181302E2F24981285A808EE0F169E510"
+    },
+    {
+      "path": "frontend/src/README.md",
+      "authorized": true,
+      "before": "2F3227EEDA69C80D919F0C3A43689E8737C1B62E75EF81D63C593F04C8D0AE53",
+      "after": "C77ED448CC799563137312B280EF73D9B2BB4885DCB61BA0C94C13CD00493425"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "authorized": true,
+      "before": "6033DE218104B9C0E0EF1AA450444BEDF0341273972E5E8655A8B29AA5C69F23",
+      "after": "8A85F370962F96B3BAB13817D89A6E6D7E578D84AD39AC4E6C0BD51F0356ABC1"
+    },
+    {
+      "path": "frontend/src/app/AppRouter.tsx",
+      "authorized": true,
+      "before": "61428BF1B7A08527E0AA045FF10EA3ACB3E70371FD0D6E788CE491F458858E6F",
+      "after": "7E66CCF5A8F0FF75047E56D3A8F429C0BC8075FD7D5E7A544ACFE08654BE085A"
+    },
+    {
+      "path": "frontend/src/app/layouts/Sidebar.tsx",
+      "authorized": true,
+      "before": "8125D2EC52331628E156C3737929E72E14FD1D694D8203EE18A3809B035A4AF8",
+      "after": "1B3F3F184F933B0916F3F0A44C8859401D82EA002809C5F83CFE413C427A8D0D"
+    },
+    {
+      "path": "frontend/src/app/layouts/MainLayout.tsx",
+      "authorized": true,
+      "before": "9900B51D4E2CC26A7078525A67B6E1DC29AF9259BB52517E7CCA6A56A5E32A31",
+      "after": "4920A0D95BE36C5DA40CD5F1D3036FAFB26D72B91A71FE7ECB2908D12B709897"
+    },
+    {
+      "path": "frontend/src/app/layouts/Header.tsx",
+      "authorized": true,
+      "before": "752944BF1063550F3BF36E1EFCB56A57D9C6F6DB238DA03E2388C1591AE1E702",
+      "after": "4FF043FCBE64C08B891EC3EF9C0597B8A070609150852BEE4C094753ECB178A4"
+    }
+  ],
+  "missing": [],
+  "added": [
+    {
+      "path": "docs/FE-02.7-QA.md",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/README.md",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/after-baseline-results.json",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/after-ctrl-search.png",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/after-daily-goals.png",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/after-desktop.png",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/after-layout-results.json",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/after-menu-history.png",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/after-mobile-menu-open.png",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/after-native-zoom-200.png",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/after-regressions.json",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/after-zoom-results.json",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/before-baseline-results.json",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/before-ctrl-search-result.png",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/before-ctrl-search.png",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/before-daily-goals.png",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/before-desktop.png",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/before-edge-results.json",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/before-menu-history.png",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/before-zoom-results.json",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/implementation.patch",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/verification-summary.json",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/visual-comparison.json",
+      "authorized": true
+    },
+    {
+      "path": "frontend/src/app/layouts/navigationEvents.ts",
+      "authorized": true
+    },
+    {
+      "path": "frontend/src/app/pageTitles.ts",
+      "authorized": true
+    },
+    {
+      "path": "docs/qa/fe-02.7/scope-check.json",
+      "authorized": true
+    }
+  ],
+  "note": "This report is included in the authorized artifact list; its own hash is intentionally omitted.",
+  "status": "PASS"
+}

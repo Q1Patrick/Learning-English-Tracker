@@ -1,0 +1,124 @@
+{
+  "task": "FE-03.5 Django runtime upgrade",
+  "date": "2026-11-20",
+  "timezone": "Asia/Bangkok",
+  "python": "3.12.10",
+  "django": {
+    "before": "4.2.30",
+    "after": "5.2.19",
+    "requiresPython": ">=3.10"
+  },
+  "sourceFilesChangedByUpgrade": [
+    "requirements/base.txt",
+    ".github/workflows/django.yml",
+    "README.md",
+    "docs/MAINTENANCE.md",
+    "pyproject.toml"
+  ],
+  "authorizedVerificationCompatibilityFiles": [
+    "scripts/verify.py",
+    "tests/test_verification.py"
+  ],
+  "verificationCompatibilityFix": {
+    "reason": "sqlite3 connection context managers commit or roll back transactions but do not close connections. Open handles prevented Windows from removing disposable SQLite files.",
+    "change": "Explicit contextlib.closing for connection lifetimes; writable connections retain their transaction context.",
+    "focusedRegressionTests": 5,
+    "focusedRegressionStatus": "PASS",
+    "evidence": "sqlite-cleanup-verification.txt"
+  },
+  "authorizedFormattingOnlyFiles": [
+    {
+      "path": "frontend/scripts/extract-login-assets.py",
+      "astUnchanged": true
+    },
+    {
+      "path": "frontend/scripts/extract-register-assets.py",
+      "astUnchanged": true
+    },
+    {
+      "path": "frontend/scripts/run-auth-qa.py",
+      "astUnchanged": true
+    }
+  ],
+  "ciPythonVersions": ["3.10", "3.11", "3.12"],
+  "localVerificationPython": "3.12.10",
+  "unchangedInstalledPackages": {
+    "djangorestframework": "3.16.1",
+    "djangorestframework-simplejwt": "5.5.1",
+    "asgiref": "3.11.1",
+    "sqlparse": "0.5.5",
+    "tzdata": "2026.6"
+  },
+  "dependencyCompatibility": {
+    "djangoRequires": ["asgiref>=3.8.1", "sqlparse>=0.3.1", "tzdata on Windows"],
+    "drfRequiresDjango": ">=4.2",
+    "simpleJwtRequiresDjango": ">=4.2",
+    "note": "Installed metadata and pip check establish dependency compatibility; behavior is checked separately."
+  },
+  "installation": {
+    "packagePin": "Django==5.2.19",
+    "status": "PASS",
+    "source": "PyPI",
+    "note": "The initial sandbox attempt did not finish and was interrupted. The authorized escalated installation completed successfully.",
+    "additionalPackagesInstalled": []
+  },
+  "checks": [
+    {
+      "name": "Django runtime version",
+      "status": "PASS",
+      "actual": "5.2.19"
+    },
+    {
+      "name": "pip check",
+      "status": "PASS",
+      "exitCode": 0,
+      "result": "No broken requirements found."
+    },
+    {
+      "name": "scripts/verify.py integration suite",
+      "status": "PASS",
+      "exitCode": 0,
+      "testsRun": 248,
+      "testFailures": 0,
+      "testErrors": 0,
+      "aggregateCoveragePercent": 96,
+      "passedChecks": [
+        "Working-tree Git hygiene without staging or committing",
+        "pip check",
+        "Ruff lint",
+        "Ruff format check (131 files)",
+        "Django system check",
+        "makemigrations --check --dry-run",
+        "Django test suite with coverage",
+        "Migrations on a fresh disposable SQLite database",
+        "Migration completeness check",
+        "Production deployment check with synthetic settings",
+        "Production WSGI and ASGI imports"
+      ],
+      "evidence": "full-verification.txt"
+    }
+  ],
+  "earlierVerificationAttempts": [
+    {
+      "attempt": 1,
+      "status": "FAIL",
+      "exitCode": 1,
+      "reason": "Stopped at Ruff format check for the three frontend Python utilities; no behavior tests or disposable migrations ran in this attempt.",
+      "resolution": "Root authorized formatting only; Python ASTs remained unchanged for all three files.",
+      "evidence": "full-verification-attempt-1.txt"
+    },
+    {
+      "attempt": 2,
+      "status": "FAIL",
+      "exitCode": 1,
+      "reason": "248 tests ran; five verification tests errored while removing temporary SQLite files whose handles remained open on Windows.",
+      "resolution": "Root authorized explicit connection closure in the two verification files; the five focused tests and final full suite passed.",
+      "evidence": "full-verification-attempt-2.txt"
+    }
+  ],
+  "databaseScope": "Fresh disposable SQLite databases and test fixtures only; no live learner database was opened, copied or migrated.",
+  "gitScope": "Project Git metadata was not modified. Hygiene tests create and stage files only in disposable temporary repositories.",
+  "learnerDatabaseOperationsByUpgrade": [],
+  "gitWrites": false,
+  "liveProviderRequests": false
+}

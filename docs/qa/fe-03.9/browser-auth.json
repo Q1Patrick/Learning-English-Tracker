@@ -1,0 +1,101 @@
+{
+  "task": "FE-03.9",
+  "browser": "Chrome headless via CDP",
+  "api": "Django 5.2 via real Vite proxy",
+  "passed": 23,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Login and Register fit 320 and 1366 pixels, with labelled controls and keyboard password toggle",
+      "result": "PASS"
+    },
+    {
+      "name": "Home and unknown URL 404 remain public",
+      "result": "PASS"
+    },
+    {
+      "name": "Invalid Register keeps focus on its first invalid field and does not POST",
+      "result": "PASS"
+    },
+    {
+      "name": "Valid Register POST returns HTTP 201 and Login explains that the account was created",
+      "result": "PASS"
+    },
+    {
+      "name": "Duplicate Register is refused by real Django and stays on Register",
+      "result": "PASS"
+    },
+    {
+      "name": "Login required fields are announced and do not submit a request",
+      "result": "PASS"
+    },
+    {
+      "name": "Wrong password receives a real HTTP 401 and shows a generic login error",
+      "result": "PASS"
+    },
+    {
+      "name": "Anonymous visits to all five protected pages and the alias never mount the private layout",
+      "result": "PASS"
+    },
+    {
+      "name": "Anonymous Profile visit redirects to Login before calling the private Profile endpoint",
+      "result": "PASS"
+    },
+    {
+      "name": "Real login returns to Profile and a delayed Django GET has an accessible loading state",
+      "result": "PASS"
+    },
+    {
+      "name": "Without Remember me, the HttpOnly session cookie has browser-session lifetime and Web Storage is empty",
+      "result": "PASS"
+    },
+    {
+      "name": "A new account displays actual default level/minutes/timezone and readable empty field values",
+      "result": "PASS"
+    },
+    {
+      "name": "Browser reload reads Account A again from Django",
+      "result": "PASS"
+    },
+    {
+      "name": "Signed-in Daily Goals alias preserves query+hash in the canonical route",
+      "result": "PASS"
+    },
+    {
+      "name": "A single failed Profile GET shows a local alert and keyboard Retry restores the same account",
+      "result": "PASS"
+    },
+    {
+      "name": "Navigating away while a Profile response is held cannot paint the old response",
+      "result": "PASS"
+    },
+    {
+      "name": "Logout expires the current account server session and Back cannot restore its Profile",
+      "result": "PASS"
+    },
+    {
+      "name": "Switching to Account B displays its real populated profile without Account A data",
+      "result": "PASS"
+    },
+    {
+      "name": "Remember me creates a persistent HttpOnly cookie and Account B survives browser F5",
+      "result": "PASS"
+    },
+    {
+      "name": "320 px mobile Profile fits the viewport and keeps a labelled heading/section",
+      "result": "PASS"
+    },
+    {
+      "name": "Profile rejects an expired real Django session and leaves no user details on screen",
+      "result": "PASS"
+    },
+    {
+      "name": "The browser used only session-authenticated GETs for Profile",
+      "result": "PASS"
+    },
+    {
+      "name": "No uncaught JavaScript exceptions",
+      "result": "PASS"
+    }
+  ]
+}

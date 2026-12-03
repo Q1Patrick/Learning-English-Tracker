@@ -1,0 +1,104 @@
+{
+  "task": "FE-03.5 cross-tab concurrency and accessibility",
+  "date": "2026-11-20",
+  "instance": "fe035-final",
+  "checks": [
+    {
+      "name": "Browser supports same-origin Web Locks",
+      "status": "PASS"
+    },
+    {
+      "name": "Third isolated QA account created through actual Register",
+      "status": "PASS"
+    },
+    {
+      "name": "Remember me label has44px pointertarget",
+      "status": "PASS"
+    },
+    {
+      "name": "Cross-tab Logout waits onlock held by in-flightLogin",
+      "status": "PASS",
+      "held": 1,
+      "pending": 1
+    },
+    {
+      "name": "Concurrent Login thenLogout ends anonymous without duplicatePOST",
+      "status": "PASS"
+    },
+    {
+      "name": "Fresh normalLogin still works after cross-tab serialization",
+      "status": "PASS"
+    },
+    {
+      "name": "Authenticated sessionbar responsive 320x850",
+      "status": "PASS",
+      "width": 320,
+      "scrollWidth": 320,
+      "buttonHeight": 44
+    },
+    {
+      "name": "Authenticated sessionbar responsive 375x850",
+      "status": "PASS",
+      "width": 375,
+      "scrollWidth": 375,
+      "buttonHeight": 44
+    },
+    {
+      "name": "Authenticated sessionbar responsive 900x850",
+      "status": "PASS",
+      "width": 900,
+      "scrollWidth": 900,
+      "buttonHeight": 44
+    },
+    {
+      "name": "Authenticated sessionbar responsive 1366x768",
+      "status": "PASS",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "buttonHeight": 44
+    },
+    {
+      "name": "Session status exposes a named accessibilityregion",
+      "status": "PASS"
+    },
+    {
+      "name": "Native browser200% zoom keeps Login usable",
+      "status": "PASS",
+      "width": 683,
+      "dpr": 2,
+      "overflow": false,
+      "fields": 2
+    },
+    {
+      "name": "Logout remains server-confirmed after latestcoordinator",
+      "status": "PASS"
+    },
+    {
+      "name": "No JavaScript runtimeexception in refinement suite",
+      "status": "PASS",
+      "exceptions": 0
+    },
+    {
+      "name": "Final QA contains3actualusers and3profiles, noorphans",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS",
+  "credentialsExcluded": true,
+  "databaseAfter": {
+    "counts": {
+      "users": 3,
+      "profiles": 3,
+      "usersWithoutProfile": 0,
+      "profilesWithoutUser": 0
+    },
+    "checks": {
+      "integrityOk": true,
+      "foreignKeysOk": true,
+      "allUsersHaveProfiles": true,
+      "allProfilesHaveUsers": true
+    },
+    "ok": true
+  },
+  "checkCount": 15
+}

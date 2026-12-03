@@ -1,0 +1,63 @@
+{
+  "environment": "Django in-process APIClient, SQLite in memory, CSRF enabled",
+  "checks": [
+    {
+      "name": "Anonymous GET vocabulary/ returns 401",
+      "result": "PASS"
+    },
+    {
+      "name": "Anonymous GET goals/ returns 401",
+      "result": "PASS"
+    },
+    {
+      "name": "Anonymous GET study-sessions/ returns 401",
+      "result": "PASS"
+    },
+    {
+      "name": "Anonymous GET statistic/dashboard/ returns 401",
+      "result": "PASS"
+    },
+    {
+      "name": "Register and log in with two Django QA sessions",
+      "result": "PASS"
+    },
+    {
+      "name": "Cookie session GET vocabulary/ returns a paginated list",
+      "result": "PASS"
+    },
+    {
+      "name": "Cookie session GET goals/ returns a paginated list",
+      "result": "PASS"
+    },
+    {
+      "name": "Cookie session GET study-sessions/ returns a paginated list",
+      "result": "PASS"
+    },
+    {
+      "name": "Cookie session GET Dashboard returns its own success/data envelope",
+      "result": "PASS"
+    },
+    {
+      "name": "vocabulary/ requires CSRF for create and keeps A's record out of B's results",
+      "result": "PASS"
+    },
+    {
+      "name": "goals/ requires CSRF for create and keeps A's record out of B's results",
+      "result": "PASS"
+    },
+    {
+      "name": "study-sessions/ requires CSRF for create and keeps A's record out of B's results",
+      "result": "PASS"
+    },
+    {
+      "name": "Dashboard computes dates and statistics for the authenticated owner",
+      "result": "PASS"
+    },
+    {
+      "name": "After Django Logout all four private FE-04 endpoints reject the same client",
+      "result": "PASS"
+    }
+  ],
+  "passed": 14,
+  "failed": 0
+}

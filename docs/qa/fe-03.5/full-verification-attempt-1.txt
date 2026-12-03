@@ -1,0 +1,15 @@
+FE-03.5 full verification
+Date: 2026-11-20 (Asia/Bangkok)
+Command: python scripts/verify.py
+No --database-copy or learner database operation was requested.
+Output below is sanitized for credentials and local user paths.
+Exit code: 1
+
+Checking Git hygiene, dependencies, lint and formatting...
+No broken requirements found.
+All checks passed!
+Would reformat: frontend\scripts\extract-login-assets.py
+Would reformat: frontend\scripts\extract-register-assets.py
+Would reformat: frontend\scripts\run-auth-qa.py
+3 files would be reformatted, 128 files already formatted
+FAIL: Command '('[workspace]\\.venv\\Scripts\\python.exe', '-m', 'ruff', 'format', '--check', '.')' returned non-zero exit status 1.

@@ -22,6 +22,10 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
+    build: {
+      // Giữ mốc tương thích của Vite 8 khi nâng phiên bản công cụ build.
+      target: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    },
     server: {
       proxy: {
         // Giữ nguyên /api/v1/... vì Django đã đăng ký prefix này; không rewrite.

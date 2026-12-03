@@ -1,0 +1,487 @@
+{
+  "task": "FE-03.4",
+  "date": "2026-11-19",
+  "method": "Real React form + actual Django development API + separate migrated SQLite QA database; no mocks",
+  "checks": [
+    {
+      "name": "Login layout 1366x768",
+      "status": "PASS",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "cardWidth": 480,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Login layout 1280x720",
+      "status": "PASS",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "cardWidth": 480,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Login layout 1024x768",
+      "status": "PASS",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "cardWidth": 471.046875,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Login layout 901x700",
+      "status": "PASS",
+      "width": 901,
+      "height": 700,
+      "scrollWidth": 886,
+      "cardWidth": 406.96875,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Login layout 900x850",
+      "status": "PASS",
+      "width": 900,
+      "height": 850,
+      "scrollWidth": 900,
+      "cardWidth": 480,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Login layout 768x850",
+      "status": "PASS",
+      "width": 768,
+      "height": 850,
+      "scrollWidth": 768,
+      "cardWidth": 480,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Login layout 375x850",
+      "status": "PASS",
+      "width": 375,
+      "height": 850,
+      "scrollWidth": 375,
+      "cardWidth": 351,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Login layout 320x850",
+      "status": "PASS",
+      "width": 320,
+      "height": 850,
+      "scrollWidth": 320,
+      "cardWidth": 296,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Login layout 1556x1091",
+      "status": "PASS",
+      "width": 1556,
+      "height": 1091,
+      "scrollWidth": 1556,
+      "cardWidth": 480,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "name": "Visible local assets loaded; source illustration and original vector logo slots",
+      "status": "PASS",
+      "assets": [
+        {
+          "loaded": true,
+          "local": true,
+          "naturalWidth": 48,
+          "naturalHeight": 48,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "loaded": true,
+          "local": true,
+          "naturalWidth": 819,
+          "naturalHeight": 873,
+          "width": 628.375,
+          "height": 628.5
+        },
+        {
+          "loaded": true,
+          "local": true,
+          "naturalWidth": 48,
+          "naturalHeight": 48,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "loaded": true,
+          "local": true,
+          "naturalWidth": 40,
+          "naturalHeight": 39,
+          "width": 28,
+          "height": 28
+        },
+        {
+          "loaded": true,
+          "local": true,
+          "naturalWidth": 39,
+          "naturalHeight": 40,
+          "width": 28,
+          "height": 28
+        },
+        {
+          "loaded": true,
+          "local": true,
+          "naturalWidth": 51,
+          "naturalHeight": 51,
+          "width": 32,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "Remember/reset clearly unavailable without fake handlers",
+      "status": "PASS"
+    },
+    {
+      "name": "Empty fields show linked errors, focus Email and send no HTTP",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid email blocked locally",
+      "status": "PASS"
+    },
+    {
+      "name": "Password toggle does not submit and has44px target",
+      "status": "PASS"
+    },
+    {
+      "name": "Unknown account/short password gets real401 generic error",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual offline failure remains Login with retryable form",
+      "status": "PASS"
+    },
+    {
+      "name": "Pending state disables controls; status outside busy region",
+      "status": "PASS"
+    },
+    {
+      "name": "Leaving Login aborts and ignores late response",
+      "status": "PASS"
+    },
+    {
+      "name": "Approved Register420px layout retained",
+      "status": "PASS"
+    },
+    {
+      "name": "Real registration201 redirects to new Login with success notice",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing account wrong password gives same generic401 and no tokens",
+      "status": "PASS"
+    },
+    {
+      "name": "Real Login200 plus double-submit makes exactly onePOST and Dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Validated access/refresh/user retained only in RAM handoff",
+      "status": "PASS"
+    },
+    {
+      "name": "Issued access actually authorizes GET me for same user",
+      "status": "PASS",
+      "success": true,
+      "idMatches": true,
+      "emailMatches": true,
+      "profile": true
+    },
+    {
+      "name": "No JWT/identity in URL/history/WebStorage and password form unmounted",
+      "status": "PASS",
+      "storageEmpty": true,
+      "noPasswordInputs": true,
+      "historySafe": true,
+      "urlSafe": true
+    },
+    {
+      "name": "Reload clears temporary RAM session as documented for03.4",
+      "status": "PASS"
+    },
+    {
+      "name": "Public auth payloads exact fields and no bearer/cookie",
+      "status": "PASS"
+    },
+    {
+      "name": "No JavaScript runtime exception",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly one isolated QA user/profile, standard Login and normalized PBKDF2 credentials",
+      "status": "PASS",
+      "database": {
+        "counts": {
+          "users": 1,
+          "profiles": 1,
+          "usersWithoutProfile": 0,
+          "profilesWithoutUser": 0
+        },
+        "checks": {
+          "integrityOk": true,
+          "foreignKeysOk": true,
+          "allUsersHaveProfiles": true,
+          "allProfilesHaveUsers": true,
+          "userExists": true,
+          "oneLinkedProfile": true,
+          "emailNormalized": true,
+          "firstNameEmpty": true,
+          "lastNameEmpty": true,
+          "isActive": true,
+          "isNotStaff": true,
+          "isNotSuperuser": true,
+          "emailUnverified": true,
+          "passwordUsable": true,
+          "passwordPbkdf2": true,
+          "emailMatchesExpected": true,
+          "storedPasswordDiffers": true,
+          "passwordMatches": true,
+          "displayNameEmpty": true,
+          "englishLevelA1": true,
+          "dailyTargetThirty": true,
+          "learningGoalEmpty": true,
+          "timezoneDefault": true
+        },
+        "passwordWhitespaceCheckApplied": false,
+        "ok": true
+      }
+    },
+    {
+      "name": "Actual accessibility tree labels Email and Password",
+      "status": "PASS"
+    },
+    {
+      "name": "Keyboard Tab follows Password, visibility toggle and Login",
+      "status": "PASS",
+      "order": [
+        {
+          "id": "login-password",
+          "toggle": false,
+          "submit": false
+        },
+        {
+          "id": "",
+          "toggle": true,
+          "submit": false
+        },
+        {
+          "id": "",
+          "toggle": false,
+          "submit": true
+        }
+      ]
+    },
+    {
+      "name": "Native Chrome zoom200% keeps form usable without horizontal overflow",
+      "status": "PASS",
+      "width": 683,
+      "dpr": 2,
+      "overflow": false,
+      "fields": 2
+    }
+  ],
+  "publicRequests": [
+    {
+      "path": "/api/v1/auth/login/",
+      "method": "POST",
+      "fields": [
+        "email",
+        "password"
+      ],
+      "hasAuthorization": false,
+      "hasCookie": false
+    },
+    {
+      "path": "/api/v1/auth/login/",
+      "method": "POST",
+      "fields": [
+        "email",
+        "password"
+      ],
+      "hasAuthorization": false,
+      "hasCookie": false
+    },
+    {
+      "path": "/api/v1/auth/login/",
+      "method": "POST",
+      "fields": [
+        "email",
+        "password"
+      ],
+      "hasAuthorization": false,
+      "hasCookie": false
+    },
+    {
+      "path": "/api/v1/auth/register/",
+      "method": "POST",
+      "fields": [
+        "email",
+        "password",
+        "password_confirm"
+      ],
+      "hasAuthorization": false,
+      "hasCookie": false
+    },
+    {
+      "path": "/api/v1/auth/login/",
+      "method": "POST",
+      "fields": [
+        "email",
+        "password"
+      ],
+      "hasAuthorization": false,
+      "hasCookie": false
+    },
+    {
+      "path": "/api/v1/auth/login/",
+      "method": "POST",
+      "fields": [
+        "email",
+        "password"
+      ],
+      "hasAuthorization": false,
+      "hasCookie": false
+    }
+  ],
+  "responses": [
+    {
+      "path": "/api/v1/auth/login/",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/auth/register/",
+      "status": 201
+    },
+    {
+      "path": "/api/v1/auth/login/",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/auth/login/",
+      "status": 200
+    }
+  ],
+  "runtimeExceptions": 0,
+  "status": "PASS",
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "cardWidth": 480,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "cardWidth": 480,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "cardWidth": 471.046875,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "width": 901,
+      "height": 700,
+      "scrollWidth": 886,
+      "cardWidth": 406.96875,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "width": 900,
+      "height": 850,
+      "scrollWidth": 900,
+      "cardWidth": 480,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "width": 768,
+      "height": 850,
+      "scrollWidth": 768,
+      "cardWidth": 480,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "width": 375,
+      "height": 850,
+      "scrollWidth": 375,
+      "cardWidth": 351,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "width": 320,
+      "height": 850,
+      "scrollWidth": 320,
+      "cardWidth": 296,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    },
+    {
+      "width": 1556,
+      "height": 1091,
+      "scrollWidth": 1556,
+      "cardWidth": 480,
+      "fields": 2,
+      "main": 1,
+      "h1": 1
+    }
+  ],
+  "checkCount": 32,
+  "notCovered": [
+    "Persistent session/AuthProvider",
+    "Protected routes (Dashboard still public placeholder)",
+    "Remember me/password reset awaiting TV1",
+    "Refresh/logout integration",
+    "Real screen reader/Firefox/Safari",
+    "Real5xx or malformedJSON UI flow"
+  ]
+}

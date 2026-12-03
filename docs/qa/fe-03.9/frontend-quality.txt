@@ -1,0 +1,47 @@
+Command: npm.cmd --prefix frontend run lint
+Exit code: 0
+
+> frontend@0.0.0 lint
+> oxlint
+
+
+Command: npm.cmd --prefix frontend run build
+Exit code: 0
+
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 2223 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                    0.47 kB │ gzip:   0.31 kB
+dist/assets/register-cap-CcGAKhAx.png              8.00 kB
+dist/assets/login-illustration-JimUxXP3.webp     437.85 kB
+dist/assets/register-illustration-DdWXWn3S.webp  618.69 kB
+dist/assets/index-BDR1OLHj.css                    22.38 kB │ gzip:   4.88 kB
+dist/assets/index-C8bzJBkS.js                    323.09 kB │ gzip: 102.47 kB
+
+✓ built in 425ms
+
+Vite proxy target: http://127.0.0.1:5189/api/v1/
+Command: npm.cmd --prefix frontend run check:api
+Exit code: 0
+
+> frontend@0.0.0 check:api
+> node scripts/check-api.mjs
+
+PASS Django health JSON is returned without unwrapping
+PASS Query parameters reach the real health endpoint
+PASS Anonymous current user is HTTP 401
+PASS Empty register preserves field validation errors
+PASS Empty login preserves field validation errors
+PASS Empty refresh preserves field validation errors
+PASS Submitted input cannot overwrite the server error code
+PASS Django HTML 404 remains a safe HTTP error
+PASS Unsupported response format remains HTTP 406
+PASS Abort stays cancellation instead of a network error
+PASS Endpoint cannot escape the configured API root
+PASS Invalid base configuration cannot change the target origin
+PASS: 12/12 API checks passed

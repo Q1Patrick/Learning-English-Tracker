@@ -1,6 +1,6 @@
 # API v1
 
-API dữ liệu yêu cầu `Authorization: Bearer <access-token>`. Health check và đăng ký/đăng nhập công khai. Endpoint kết thúc bằng `/`.
+API dữ liệu chấp nhận Bearer JWT hiện có hoặc cookie session web do Django cấp. Bearer được kiểm tra trước; Bearer sai không chuyển sang cookie để xác thực thay. Health check và đăng ký/đăng nhập công khai. Endpoint kết thúc bằng `/`.
 
 ## Response
 
@@ -51,6 +51,44 @@ Bộ lọc chỉ áp dụng trong dữ liệu của chính người dùng:
 - Từ vựng: `mastery_level`, `part_of_speech`, `search` trong từ/nghĩa/bản dịch/ví dụ/ghi chú.
 
 Ví dụ: `/api/v1/study-sessions/?date_from=2026-11-01&date_to=2026-11-09&activity_type=reading`.
+
+## Web session — FE-03.5
+
+React dùng session phía server, không nhận access/refresh JWT. Các endpoint JWT hiện có được giữ nguyên; web không dùng chúng làm đường dự phòng.
+
+| Method | Endpoint | Body / kết quả |
+|---|---|---|
+| GET | `/api/v1/auth/session/` | Bootstrap/kiểm tra phiên,200 cả authenticated/anonymous; cấp masked CSRF |
+| POST | `/api/v1/auth/session/login/` | `email`, `password`, `remember_me` boolean tùy chọn mặc định false; success200 |
+| POST | `/api/v1/auth/session/logout/` | Object rỗng; hủy session web hiện tại phía server;200 anonymous |
+
+Response là `{success:true,data}`:
+
+| Field trong data | Kiểu / ý nghĩa |
+|---|---|
+| `authenticated` | boolean, backend đã kiểm tra session/user |
+| `user` | null hoặc `{id:string,email,first_name,last_name,is_email_verified}`; chưa có Profile |
+| `csrf_token` | Masked CSRF64 ký tự cho header X-CSRFToken; không phải session ID/JWT |
+| `expires_at` | Unix seconds của deadline nhỏ hơn giữa idle/absolute; null nếu anonymous |
+| `expires_in` | Giây còn lại do server tính, để FE hẹn kiểm tra lại |
+| `absolute_expires_at` | Unix seconds của giới hạn tuyệt đối cố định; null nếu anonymous |
+
+Login/Logout yêu cầu X-CSRFToken đúng, kể cả trước đăng nhập. FE lấy từ bootstrap, giữ riêng trong RAM, cập nhật sau Login/Logout. CSRF cookie cũng HttpOnly. Thiếu/sai CSRF hoặc Origin không tin cậy →403 code csrf_failed; không đổi session. Credential sai/inactive →401 chung; validation/field lạ →400. remember_me phải là boolean JSON thật. Password không trim và không áp lại policy đăng ký.
+
+Cookie `let_sessionid`: HttpOnly, host-only, SameSite=Lax, path /. Production Secure/HTTPS; local QA HTTP loopback Secure=false. Dùng Django DB session, không dùng signed-cookie backend. Chỉ session có marker app được chấp nhận; cookie admin không có marker không tự thành app session và không bị bootstrap/logout app xóa.
+
+| Chính sách | Cookie | Giới hạn server |
+|---|---|---|
+| Remember me bỏ chọn | Theo phiên trình duyệt, không Max-Age | Absolute8 giờ, idle30 phút |
+| Remember me được chọn | Persistent tới absolute deadline | Absolute7 ngày, idle24 giờ |
+
+Bootstrap/focus không kéo dài idle; protected API hợp lệ cập nhật hoạt động sau CSRF. Absolute không trượt. Server kiểm tra inactive/password-hash/expiry. Browser có thể khôi phục session cookie khi mở lại, nên không dùng việc đóng browser thay cho giới hạn server.
+
+Logout hủy session web hiện tại; cookie cũ bị từ chối. Không thu hồi các phiên độc lập ở thiết bị khác hoặc JWT legacy đã cấp. API dữ liệu tiếp tục kiểm tra ownership; route guard React ở FE-03.6 chỉ điều khiển UI.
+
+Frontend chờ POST Logout tối đa 8 giây. Quá hạn hoặc mất phản hồi, frontend gửi GET bootstrap để xác nhận phiên trước khi điều hướng. Nếu Django vẫn ghi nhận phiên, người dùng có thể chủ động đăng xuất lại. Nếu GET cũng thất bại, giao diện cho phép kiểm tra phiên lại. Mỗi lần bấm gửi tối đa một POST Logout.
+
+Response session dùng Cache-Control no-store. Web gọi /api/v1/ cùng origin; client dùng session:true, cookie same-origin và X-CSRFToken cho request ghi. Không gửi chung Bearer; không ghi bí mật vào URL/WebStorage/log/BroadcastChannel. Tab chỉ gửi session-changed rồi đối chiếu server; Web Locks đồng bộ Login/Logout cùng origin khi có hỗ trợ.
 
 ## Quiz statistics trong dashboard
 
