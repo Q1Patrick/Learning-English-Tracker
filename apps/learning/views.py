@@ -8,6 +8,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from common.filters import filter_choice, filter_dates
+from common.timezones import get_user_timezone
 
 from .models import StudySession
 from .serializers import StudySessionSerializer
@@ -39,6 +40,11 @@ class StudySessionListCreateView(ListCreateAPIView):
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
+
+    def get_paginated_response(self, data):
+        response = super().get_paginated_response(data)
+        response.data["timezone"] = str(get_user_timezone(self.request.user))
+        return response
 
 
 class StudySessionDetailView(RetrieveUpdateDestroyAPIView):

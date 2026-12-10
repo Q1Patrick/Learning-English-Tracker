@@ -1,0 +1,92 @@
+.dashboard-overview {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.dashboard-overview h2 {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: 1.125rem;
+}
+
+.dashboard-today__date,
+.dashboard-caption {
+  margin: var(--space-1) 0 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+.dashboard-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+}
+
+.dashboard-metrics > div {
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+}
+
+.dashboard-metrics dt {
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+.dashboard-metrics dd,
+.dashboard-week__total {
+  margin: var(--space-1) 0 0;
+  color: var(--color-heading);
+  font-size: 1.375rem;
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--font-size-small);
+}
+
+.dashboard-progress progress {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 0.875rem;
+  accent-color: var(--color-link);
+}
+
+.dashboard-summaries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.dashboard-activity table {
+  width: 100%;
+  margin-top: var(--space-3);
+  border-collapse: collapse;
+  font-size: var(--font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-activity th,
+.dashboard-activity td {
+  padding: var(--space-2) var(--space-1);
+  text-align: end;
+}
+
+.dashboard-activity th:first-child {
+  text-align: start;
+}
+
+.dashboard-activity thead {
+  color: var(--color-muted);
+}
+
+.dashboard-activity tbody tr {
+  border-top: 1px solid var(--color-border);
+}

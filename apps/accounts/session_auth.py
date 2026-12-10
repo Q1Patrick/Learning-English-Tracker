@@ -29,6 +29,13 @@ def session_deadline(metadata):
     return min(metadata["absolute_expires_at"], metadata["last_activity"] + idle_seconds)
 
 
+def touch_app_session(request, metadata):
+    metadata = {**metadata, "last_activity": _now()}
+    request.session[APP_SESSION_KEY] = metadata
+    # DB SessionStore cập nhật key hiện tại. Request cũ không thể tạo lại phiên đã logout.
+    return metadata
+
+
 def start_app_session(request, user, remember_me):
     login(request, user)
     # Django không đổi key khi cùng user đăng nhập lại; web flow luôn xoay key.
@@ -80,10 +87,7 @@ def resolve_app_session(request, *, touch=True):
         logout(request)
         return None, None
     if touch:
-        metadata = {**metadata, "last_activity": now}
-        request.session[APP_SESSION_KEY] = metadata
-        # DB SessionStore chỉ UPDATE key hiện có; request cũ không INSERT lại phiên
-        # đã logout. SessionMiddleware chuyển UpdateError thành SessionInterrupted.
+        metadata = touch_app_session(request, metadata)
     return user, metadata
 
 
@@ -95,7 +99,7 @@ class AppSessionAuthentication(SessionAuthentication):
             return None
         self.enforce_csrf(raw_request)
         # Chỉ request đã qua CSRF mới cập nhật idle activity.
-        raw_request.session[APP_SESSION_KEY] = {**metadata, "last_activity": _now()}
+        touch_app_session(raw_request, metadata)
         return user, None
 
     def enforce_csrf(self, request):

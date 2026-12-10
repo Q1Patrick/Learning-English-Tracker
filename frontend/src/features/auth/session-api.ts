@@ -63,6 +63,16 @@ export async function fetchSession({ signal }: { signal?: AbortSignal } = {}): P
   return parseSessionResponse(response)
 }
 
+export async function touchSession(userId: string, csrfToken: string): Promise<SessionResponse> {
+  const response = await withRequestTimeout(
+    (signal) => apiClient.request<unknown>('auth/session/activity/', {
+      method: 'POST', session: true, csrfToken, signal, body: { user_id: userId },
+    }),
+    { milliseconds: sessionCheckTimeoutMs, code: 'session_activity_timeout' },
+  )
+  return parseSessionResponse(response)
+}
+
 export async function createSession(
   input: LoginInput,
   { csrfToken, rememberMe = false }: { csrfToken: string; rememberMe?: boolean },

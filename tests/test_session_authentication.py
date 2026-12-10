@@ -36,6 +36,7 @@ class SessionAuthenticationTests(APITestCase):
         self.session_url = reverse("accounts:session")
         self.login_url = reverse("accounts:session-login")
         self.logout_url = reverse("accounts:session-logout")
+        self.activity_url = reverse("accounts:session-activity")
         self.me_url = reverse("accounts:current-user")
 
     def bootstrap(self, client=None, **kwargs):
@@ -99,6 +100,56 @@ class SessionAuthenticationTests(APITestCase):
                 self.assertEqual(response.status_code, 403)
                 self.assertEqual(response.json()["error"]["code"], "csrf_failed")
                 self.assertIn("no-store", response["Cache-Control"])
+
+    def test_activity_updates_idle_for_current_user_and_keeps_absolute_limit(self):
+        csrf = self.login().data["data"]["csrf_token"]
+        before = self.set_activity(started_ago=120, idle_ago=60)
+        active = self.client.post(
+            self.activity_url, {"user_id": str(self.user.pk)}, format="json", HTTP_X_CSRFTOKEN=csrf
+        )
+
+        self.assertEqual(active.status_code, 200)
+        self.assertIn("no-store", active["Cache-Control"])
+        data = active.data["data"]
+        self.assertTrue(data["authenticated"])
+        self.assertEqual(data["user"]["id"], str(self.user.pk))
+        self.assertEqual(data["absolute_expires_at"], before["absolute_expires_at"])
+        self.assertGreater(
+            self.client.session[APP_SESSION_KEY]["last_activity"], before["last_activity"]
+        )
+
+    def test_activity_rejects_missing_csrf_and_does_not_touch_wrong_account(self):
+        csrf = self.login().data["data"]["csrf_token"]
+        before = self.set_activity(started_ago=120, idle_ago=60)
+        denied = self.client.post(self.activity_url, {"user_id": str(self.user.pk)}, format="json")
+        self.assertEqual(denied.status_code, 403)
+        self.assertEqual(self.client.session[APP_SESSION_KEY], before)
+
+        mismatch = self.client.post(
+            self.activity_url,
+            {"user_id": str(self.other_user.pk)},
+            format="json",
+            HTTP_X_CSRFTOKEN=csrf,
+        )
+        self.assertFalse(mismatch.data["data"]["authenticated"])
+        self.assertEqual(self.client.session[APP_SESSION_KEY], before)
+
+    def test_activity_cannot_revive_idle_or_absolute_expired_sessions(self):
+        idle = settings.APP_SESSION_IDLE_SECONDS + 1
+        absolute = settings.APP_SESSION_ABSOLUTE_SECONDS + 1
+        for started_ago, idle_ago in ((idle, idle), (absolute, 1)):
+            with self.subTest(started_ago=started_ago, idle_ago=idle_ago):
+                csrf = self.login().data["data"]["csrf_token"]
+                self.set_activity(started_ago=started_ago, idle_ago=idle_ago)
+                response = self.client.post(
+                    self.activity_url,
+                    {"user_id": str(self.user.pk)},
+                    format="json",
+                    HTTP_X_CSRFTOKEN=csrf,
+                )
+                self.assertEqual(response.status_code, 200)
+                self.assertFalse(response.data["data"]["authenticated"])
+                self.assertFalse(self.client.get(self.session_url).data["data"]["authenticated"])
 
     def test_wrong_csrf_and_untrusted_origin_are_rejected(self):
         token = self.bootstrap()

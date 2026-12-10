@@ -226,7 +226,7 @@ Người dùng đã duyệt phương án Django session phía server và tiếp 
 
 ## 11. FE-04.1 — Dữ liệu thật cho Vocabulary và Dashboard
 
-**TODO — kế hoạch ngày 03/12/2026.** Sau khi đăng nhập, người học xem được từ vựng và tiến độ thật của tài khoản mình. Hai màn hình tận dụng layout, điều hướng và phiên đã nghiệm thu ở FE-03.
+**DONE kỹ thuật local — chờ người dùng double-check.** Sau khi đăng nhập, người học xem được từ vựng và tiến độ thật của tài khoản mình. Hai màn hình tận dụng layout, điều hướng và phiên đã nghiệm thu ở FE-03. [Kết quả QA và lệnh chạy lại](docs/qa/fe-04.1/REPORT.md).
 
 ### Phạm vi và hợp đồng dữ liệu
 
@@ -257,3 +257,90 @@ Phạm vi này là đọc dữ liệu. Thêm/sửa/xóa, tìm kiếm/lọc, kế
 | Giao diện và hồi quy | Điều khiển đọc được ở 320 px, dùng được bằng bàn phím. Các luồng đăng nhập, F5 và Logout của FE-03 tiếp tục hoạt động. |
 
 Khi đạt, người học có hai màn hình đọc dữ liệu thật sau đăng nhập. Kết quả xác nhận nền xác thực FE-03 hoạt động với dữ liệu học tập và tạo cách tích hợp có thể dùng lại cho Goals, Study Sessions và các thao tác ghi có CSRF.
+
+## 12. FE-04.2 — Thêm, sửa và xóa từ vựng
+
+**DONE — người dùng đã xác nhận kiểm thử thành công.** Người học có thể quản lý từ vựng của mình ngay trên `/vocabulary`. Cơ chế gửi yêu cầu ghi qua phiên Django có thể dùng lại cho Goals và Study Sessions. [Báo cáo và lệnh kiểm thử](docs/qa/fe-04.2/REPORT.md).
+
+| Bước | Đầu ra dự kiến |
+|---|---|
+| 1. Kết nối thao tác ghi qua phiên | Bổ sung cơ chế gửi yêu cầu ghi dùng cookie cùng origin và `X-CSRFToken`. Tầng quản lý phiên giữ token trong bộ nhớ và kiểm tra tài khoản khi chuẩn bị lệnh ghi. Dùng `POST /api/v1/vocabulary/`, `PATCH /api/v1/vocabulary/{id}/` và `DELETE /api/v1/vocabulary/{id}/`. API hiện có trả `201`, `200` và `204` tương ứng. |
+| 2. Thêm và sửa | Dùng chung form cho từ, nghĩa, bản dịch, loại từ, câu ví dụ, mức ghi nhớ và ghi chú. Từ và nghĩa là bắt buộc. Form báo lỗi tại trường, giữ nội dung khi server từ chối và chặn gửi trùng khi đang lưu. Khi tạo thành công, quay về trang 1 để thấy từ mới. Khi sửa thành công, tải lại trang đang xem. |
+| 3. Xóa và cập nhật phân trang | Hộp xác nhận hiển thị từ sắp xóa và có nút Hủy. Sau `204`, tải lại trang hiện tại. Nếu vừa xóa mục cuối của trang cuối, quay về trang trước. |
+| 4. Xử lý lỗi và kiểm thử | Với `401`, kiểm tra lại phiên qua AuthProvider. Với `403` do CSRF, kiểm tra lại phiên trước lần gửi do người dùng chủ động. Phân biệt lỗi quyền truy cập và `404` ở bản ghi. Nếu mất phản hồi sau khi gửi, cho người dùng kiểm tra danh sách hoặc chi tiết để xác nhận kết quả trước khi thử lại. Mỗi lần xác nhận gửi tối đa một yêu cầu ghi. |
+
+Các thao tác ghi dùng API và schema Django hiện có. Tìm kiếm, bộ lọc, thao tác hàng loạt và tích hợp màn hình Goals/Study Sessions để ở các nhiệm vụ sau. [Hợp đồng API](docs/API.md).
+
+### Tiêu chí nghiệm thu FE-04.2
+
+- Tài khoản A thêm một từ, đổi nghĩa hoặc mức ghi nhớ, rồi tải lại trang. Dữ liệu mới vẫn đúng. Tạo từ trùng báo lỗi tại trường từ và giữ nội dung form.
+- Bấm Hủy trong xác nhận xóa giữ nguyên bản ghi. Xóa mục cuối ở trang 2 đưa người dùng về trang 1. Tải lại vẫn thấy mục đã bị xóa.
+- Tài khoản B không thấy và không sửa/xóa được bản ghi của A. Hết phiên hoặc đổi tài khoản trong lúc lưu không đưa dữ liệu hay kết quả của tài khoản trước sang tài khoản sau.
+- Lỗi CSRF, mạng và phản hồi chậm có thông báo phù hợp. Bấm lưu liên tiếp không tạo thêm lần ghi. Nếu kết quả chưa rõ, giao diện hướng dẫn kiểm tra trạng thái thực tế trước lần thử tiếp theo.
+- Chạy lint/build, bộ kiểm tra backend, kiểm thử trình duyệt bằng hai tài khoản QA và hồi quy FE-03/FE-04.1. Bàn giao báo cáo, checklist thao tác và lệnh PowerShell để chạy lại.
+
+## 13. FE-04.3 — Mục tiêu theo ngày và cập nhật Dashboard
+
+**DONE kỹ thuật local — chờ người dùng double-check.** Người học có thể đặt, xem, sửa và xóa mục tiêu số phút học cho từng ngày trên `/goals`. Dashboard hiển thị tiến độ theo mục tiêu vừa lưu khi người dùng mở lại trang. [Báo cáo QA và lệnh PowerShell](docs/qa/fe-04.3/REPORT.md).
+
+| Bước | Đầu ra dự kiến |
+|---|---|
+| 1. Kết nối danh sách mục tiêu | `GET /api/v1/goals/` hiển thị ngày, số phút và ghi chú, mới nhất theo ngày trước. Phân trang theo URL, có trạng thái tải, trống, lỗi và Thử lại. |
+| 2. Thêm, sửa và xóa | Dùng API `POST`, `PATCH`, `DELETE` hiện có và cơ chế phiên/CSRF từ FE-04.2. Form nhận ngày, số phút nguyên từ 5 đến 480, ghi chú tùy chọn tối đa 255 ký tự. Ngày trùng báo lỗi tại trường ngày và giữ nội dung form. Xóa cần xác nhận. Sau khi ghi thành công, tải lại danh sách và xử lý khi trang cuối không còn mục. |
+| 3. Đối chiếu Dashboard | Khi mở Dashboard, lấy lại thống kê từ Django. Mục tiêu của ngày hiện tại theo múi giờ hồ sơ được ưu tiên. Xóa mục tiêu hôm nay trả về mục tiêu mặc định của hồ sơ, hoặc mặc định hệ thống nếu chưa có hồ sơ. Sửa mục tiêu ngày khác không đổi tiến độ hôm nay. |
+| 4. Nghiệm thu | Dùng hai tài khoản QA, kiểm tra F5, ngày trùng, giới hạn phút, hết phiên, mất phản hồi và cách ly tài khoản. Chạy lint/build, bộ kiểm tra Django và hồi quy Vocabulary/Dashboard. Bàn giao báo cáo và lệnh PowerShell. |
+
+### Tiêu chí nghiệm thu FE-04.3
+
+- Với 25 phút đã học và mục tiêu mặc định 30 phút, đặt mục tiêu hôm nay thành 40 phút thì Dashboard hiện còn 15 phút và đạt 62,5%. Sửa thành 50 phút thì hiện còn 25 phút và đạt 50%. Xóa mục tiêu hôm nay thì quay lại 30 phút.
+- Mỗi tài khoản có tối đa một mục tiêu cho mỗi ngày. Hai tài khoản có thể đặt mục tiêu khác nhau cho cùng một ngày. Lỗi nhập liệu hoặc trùng ngày không làm mất nội dung form.
+- Ngày mục tiêu giữ nguyên qua F5. KPI hôm nay dùng `date` và `timezone` do Django trả về, kể cả khi trình duyệt ở múi giờ khác.
+- Khi kết quả lưu chưa rõ, người dùng kiểm tra lại danh sách trước lần thử tiếp theo. Đổi tài khoản hoặc hết phiên không hiển thị dữ liệu của tài khoản cũ.
+
+Phạm vi là mục tiêu theo ngày và đối chiếu số liệu Dashboard. Mục tiêu lặp theo lịch, nhập mục tiêu hàng loạt và giao diện ghi phiên học để ở nhiệm vụ sau. [Hợp đồng API](docs/API.md).
+
+## 14. FE-04.4 — Tìm kiếm, lọc và phân trang từ vựng
+
+**DONE kỹ thuật local.** Ưu tiên P1. Dựa trên danh sách và thao tác quản lý từ vựng của FE-04.2.
+
+- Giữ đầy đủ các trường từ, nghĩa, bản dịch, loại từ, ví dụ và mức ghi nhớ.
+- Nối tìm kiếm và bộ lọc `mastery_level`, `part_of_speech` với Django. Các bộ lọc kết hợp được với từ khóa.
+- Giữ tiêu chí và trang trên URL. Hiển thị tổng kết quả từ backend, 20 từ mỗi trang. Thay tiêu chí quay về trang 1.
+- Debounce từ khóa 300 ms, hủy yêu cầu cũ và hiển thị riêng trạng thái tải, danh sách trống, không khớp và lỗi.
+- Kiểm tra tìm kiếm, lọc, phân trang và quyền truy cập với hai tài khoản QA. [Báo cáo và lệnh kiểm thử](docs/qa/fe-04.4/REPORT.md).
+
+## 15. FE-04.5 — Ghi và quản lý buổi học
+
+**DONE kỹ thuật local.** Ưu tiên P1. Dùng lại luồng xác thực FE-03, đọc dữ liệu FE-04.1 và gửi yêu cầu ghi có CSRF.
+
+- `/study-sessions` hiển thị lịch sử từ Django, đủ sáu kỹ năng, với lọc theo khoảng ngày và phân trang theo URL.
+- Thêm, sửa và xóa buổi học, giới hạn 1–720 phút và điểm tùy chọn 0–100. Lịch sử làm mới sau khi lưu. Dashboard đọc được tổng mới khi mở lại.
+- Form nhập và danh sách hiển thị theo múi giờ hồ sơ. Django chuyển thời điểm sang UTC và từ chối giờ không hợp lệ do đổi giờ theo mùa.
+- Chrome và Edge xác nhận F5 giữ thay đổi, lọc đúng ngày hồ sơ và cách ly hai tài khoản. Bộ kiểm thử đối chiếu trực tiếp trong SQLite QA chính bản ghi được thêm, sửa và xóa từ giao diện. [Báo cáo QA và lệnh double-check](docs/qa/fe-04.5/REPORT.md).
+
+## 16. FE-04.6 — Hoàn thiện thống kê Dashboard
+
+**DONE kỹ thuật local.** Ưu tiên P1. Dựa trên mục tiêu FE-04.3 và dữ liệu buổi học FE-04.5.
+
+- Hiển thị phút đã học, mục tiêu, thời gian còn lại, phần trăm, số buổi, tổng phút tuần, ngày và múi giờ từ Django. Bảng hoạt động hôm nay hiển thị phút và số buổi theo kỹ năng.
+- Kiểm thử Dashboard khi rỗng, vượt mục tiêu, mất kết nối, đổi tài khoản và sau khi thêm, sửa, xóa buổi học. Chrome và Edge đạt ở 1440 px và 320 px.
+- Đã kiểm hồi quy Daily Goals và Study Sessions. Danh sách chỉ số Figma cần thêm dữ liệu được ghi trong [báo cáo và lệnh double-check](docs/qa/fe-04.6/REPORT.md).
+
+## 17. FE-04.7 — Đồng bộ dữ liệu giữa các màn hình
+
+**DONE kỹ thuật local.** Dashboard đọc thống kê mới khi mở lại. Danh sách lấy lại dữ liệu sau thao tác ghi và giữ bản đọc cùng truy vấn khi lỗi tạm thời, với trạng thái rõ ràng và nút thử lại.
+
+- Dùng một GET đang thực hiện cho màn hình hiện tại. Đổi bộ lọc, rời màn hình hoặc đổi phiên hủy đọc cũ và bỏ bản dữ liệu tương ứng.
+- Chrome và Edge đạt 5 nhóm với Django thật. [Quy tắc làm mới, báo cáo và lệnh double-check](docs/qa/fe-04.7/REPORT.md).
+
+## 18. FE-04.8 — Trạng thái UI, responsive và khả năng truy cập
+
+**DONE kỹ thuật local.** Chrome và Edge đã kiểm trạng thái tải, trống, lỗi, form và bố cục 375/768/1440 px. Đã sửa FE048-A11Y-01. Escape và Hủy trả focus về đúng nút mở ở cả ba editor. [Checklist, đối chiếu Figma, ảnh QA và lệnh double-check](docs/qa/fe-04.8/REPORT.md).
+
+## 19. FE-04.9 — Kiểm thử tích hợp và rà soát bảo mật
+
+**DONE kỹ thuật local.** Chạy 11 lượt bộ kiểm thử trình duyệt, đối chiếu quyền sở hữu và CSRF với Django, 254 bài kiểm thử Django, 12 kiểm tra API, lint và build. Ghi nhận một điểm củng cố cache ở mức P2 trước triển khai. [Ma trận kiểm thử, rà soát bảo mật và lệnh chạy lại](docs/qa/fe-04.9/REPORT.md).
+
+## 20. FE-04.10 — Rà soát mã và bàn giao FE-04
+
+**DONE kỹ thuật local, sẵn sàng bàn giao để review.** Đã rà cấu trúc module, TypeScript, API client, dependency, diff và tệp nhạy cảm. Lint, build, 254 bài Django, 12 kiểm tra API, các lượt UI/đồng bộ/bảo mật và `git diff --check` đều đạt. [Báo cáo hoàn thành, rủi ro và lệnh double-check](docs/qa/fe-04.10/REPORT.md) · [Nội dung PR](docs/qa/fe-04.10/PR-DESCRIPTION.md).
