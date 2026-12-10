@@ -10,7 +10,7 @@
 
 **Learning English Tracker** is an in-development web application for independent English learners. It provides a backend for managing vocabulary, recording study sessions, setting daily goals, and monitoring progress. The project is designed to grow into a complete learning experience with a polished web interface and AI-assisted writing feedback.
 
-**Current state on `feat/UI/UX`:** The React app supports registration, login, Remember me, reload recovery, protected routes, profile viewing, and server logout using Django sessions. The learning screens are ready for API integration in FE-04. See the [frontend guide](frontend/README.md), [session API contract](docs/API.md#web-session--fe-035), and [FE-03 acceptance record](docs/qa/fe-03.9/ACCEPTANCE.md).
+**Current development state:** The React app integrates Django registration and uses server-side sessions for login, protected routes, profile viewing, and logout. Learners can manage and filter vocabulary, record study sessions, set daily goals, and view daily progress and weekly totals from Django. FE-04 has passed local acceptance testing. [Frontend guide](frontend/README.md) · [FE-04 handover](docs/qa/fe-04.10/REPORT.md) · [API contract](docs/API.md)
 
 ---
 
@@ -47,15 +47,15 @@ The primary audience is students and self-directed English learners. The applica
 
 Status labels distinguish **code present in the repository** from **functionality verified in a running application**.
 
-| Feature | Status on `feat/UI/UX` | Relevant implementation |
+| Feature | Development status | Relevant implementation |
 | --- | --- | --- |
 | Registration and login | React forms use the Django API and web sessions | `frontend/src/features/auth/`, `apps/accounts/` |
 | JWT login, refresh and verification | Available to Bearer clients | `apps/accounts/urls.py` |
 | Current user profile | API read/update and web view | `apps/accounts/`, `frontend/src/features/profile/` |
-| Vocabulary CRUD and mastery tracking | API available, web integration planned for FE-04 | `apps/vocabulary/` |
-| Study-session tracking | API available, web integration planned for FE-04 | `apps/learning/` |
-| Daily study goals | API available, web integration planned for FE-04 | `apps/goals/` |
-| Daily and weekly statistics | API available, web integration planned for FE-04 | `apps/statistic/` |
+| Vocabulary and mastery tracking | The web app searches, filters, lists, adds, edits and deletes personal vocabulary with pagination. | `apps/vocabulary/`, `frontend/src/features/vocabulary/` |
+| Study-session tracking | The web app records, edits, deletes and filters personal study sessions by activity and profile-local date. | `apps/learning/`, `frontend/src/features/study-sessions/` |
+| Daily study goals | The web app lists, adds, edits and deletes personal goals. Today's goal is reflected on Dashboard. | `apps/goals/`, `frontend/src/features/goals/` |
+| Daily and weekly statistics | API available and connected to the web dashboard | `apps/statistic/`, `frontend/src/features/dashboard/` |
 | API health check | Available | `apps/learning/` |
 | AI writing feedback | API and history available, provider calls mocked in automated tests | `apps/ai_feedback/` |
 | Quiz | API supports submission, scoring and attempt history | `apps/quizzes/` |
@@ -377,7 +377,7 @@ Avoid adding production URLs, live credentials, API keys, or real user data to d
 
 | Priority | Milestone | Key deliverables |
 | --- | --- | --- |
-| P1 | FE-04 | Connect Vocabulary and Dashboard to the APIs, then integrate learning data writes, Goals and Study Sessions |
+| P1 | FE-04 | Vocabulary, Goals, Dashboard and Study Sessions passed local acceptance testing. [Handover](docs/qa/fe-04.10/REPORT.md) |
 | P1 | Integration and release QA | Cross-browser regression, hosting configuration and release verification |
 | P2 | Quiz and AI feedback | Connect the web experience to the existing APIs and verify the configured AI provider |
 

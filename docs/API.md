@@ -52,6 +52,10 @@ Bộ lọc chỉ áp dụng trong dữ liệu của chính người dùng:
 
 Ví dụ: `/api/v1/study-sessions/?date_from=2026-11-01&date_to=2026-11-09&activity_type=reading`.
 
+Danh sách buổi học trả thêm `timezone` là múi giờ Django dùng để lọc theo ngày. Khi tạo hoặc sửa, client có thể gửi `studied_at_local` theo định dạng `YYYY-MM-DDTHH:mm` để Django hiểu theo múi giờ đó và lưu UTC. Gửi một trong hai trường `studied_at_local` hoặc `studied_at`. Trường `studied_at` vẫn nhận timestamp ISO có offset và vẫn là trường thời điểm trong response. Nếu giờ địa phương không tồn tại hoặc bị lặp do chuyển giờ theo mùa, API trả `400` tại `studied_at_local`.
+
+`GET /api/v1/statistic/dashboard/` trả `{ "success": true, "data": { ... } }`. `date` và `timezone` xác định ngày hồ sơ. `target_minutes`, `target_source`, `studied_minutes`, `remaining_minutes`, `progress_percent` và `sessions_count` mô tả tiến độ hôm nay. `week_minutes` tính từ thứ Hai đến hết ngày hiện tại. `activity_breakdown` gom theo `activity_type` và trả `minutes` cùng `sessions`. [Bảng đối chiếu chỉ số FE-04](qa/fe-04.6/REPORT.md)
+
 ## Web session — FE-03.5
 
 React dùng session phía server, không nhận access/refresh JWT. Các endpoint JWT hiện có được giữ nguyên; web không dùng chúng làm đường dự phòng.
@@ -61,6 +65,7 @@ React dùng session phía server, không nhận access/refresh JWT. Các endpoin
 | GET | `/api/v1/auth/session/` | Bootstrap/kiểm tra phiên,200 cả authenticated/anonymous; cấp masked CSRF |
 | POST | `/api/v1/auth/session/login/` | `email`, `password`, `remember_me` boolean tùy chọn mặc định false; success200 |
 | POST | `/api/v1/auth/session/logout/` | Object rỗng; hủy session web hiện tại phía server;200 anonymous |
+| POST | `/api/v1/auth/session/activity/` | `{ "user_id": "<id của phiên>" }` qua CSRF. Ghi nhận hoạt động cho phiên hợp lệ của đúng tài khoản và trả deadline cập nhật. |
 
 Response là `{success:true,data}`:
 
@@ -83,6 +88,8 @@ Cookie `let_sessionid`: HttpOnly, host-only, SameSite=Lax, path /. Production Se
 | Remember me được chọn | Persistent tới absolute deadline | Absolute7 ngày, idle24 giờ |
 
 Bootstrap/focus không kéo dài idle; protected API hợp lệ cập nhật hoạt động sau CSRF. Absolute không trượt. Server kiểm tra inactive/password-hash/expiry. Browser có thể khôi phục session cookie khi mở lại, nên không dùng việc đóng browser thay cho giới hạn server.
+
+Form Daily Goals và Study Sessions báo hoạt động khi người dùng thật sự nhập, với giới hạn tần suất. Request chỉ gửi ID tài khoản của phiên, danh tính vẫn do cookie và Django xác nhận. Endpoint không kéo dài deadline tuyệt đối. Nếu không còn phiên hợp lệ hoặc ID gửi lên khác ID của phiên, response có `authenticated: false`.
 
 Logout hủy session web hiện tại; cookie cũ bị từ chối. Không thu hồi các phiên độc lập ở thiết bị khác hoặc JWT legacy đã cấp. API dữ liệu tiếp tục kiểm tra ownership; route guard React ở FE-03.6 chỉ điều khiển UI.
 

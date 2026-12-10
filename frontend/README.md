@@ -1,6 +1,22 @@
 # Learning English Tracker — Frontend
 
-React + TypeScript + Vite. Đăng ký và đăng nhập nối Django thật. Phiên Django hỗ trợ Remember me, khôi phục sau F5, bảo vệ trang và đăng xuất phía server. Profile đọc dữ liệu thật. Dashboard, Vocabulary, Daily Goals và Study Sessions đang là trang khung chờ FE-04.
+React + TypeScript + Vite. Đăng ký và đăng nhập nối Django thật. Phiên Django hỗ trợ Remember me, khôi phục sau F5, bảo vệ trang và đăng xuất phía server. Vocabulary, Daily Goals và Study Sessions hỗ trợ thêm, sửa, xóa. Dashboard đọc tiến độ thực tế theo mục tiêu hiện tại.
+
+## Bàn giao FE-04
+
+Sau khi đăng nhập, mở `/vocabulary` để tìm và quản lý từ vựng, `/study-sessions` để ghi buổi học, `/goals` để đặt mục tiêu và `/dashboard` để xem tiến độ. Phần trăm nằm ở dòng **Hoàn thành mục tiêu**. Dashboard tải lại số liệu khi mở lại trang hoặc F5. Số phút hôm nay tính theo ngày và múi giờ hồ sơ.
+
+Các màn hình đọc qua API client chung. Ghi dữ liệu dùng Django Session và `X-CSRFToken`. Khi mất phản hồi sau thao tác ghi, giao diện cho kiểm tra lại danh sách trước lần ghi tiếp theo. [Luồng đồng bộ](../docs/qa/fe-04.7/REPORT.md) · [Ma trận tích hợp và bảo mật](../docs/qa/fe-04.9/REPORT.md) · [Bàn giao, lệnh double-check và nội dung PR](../docs/qa/fe-04.10/REPORT.md)
+
+[FE-04.1 có lệnh double-check cho Vocabulary và Dashboard](../docs/qa/fe-04.1/REPORT.md#chạy-double-check-trong-powershell), gồm dữ liệu QA tạo riêng và bộ kiểm thử trình duyệt.
+
+Vocabulary hỗ trợ thêm, sửa và xóa với cookie phiên và CSRF. [FE-04.2 có lệnh double-check và dữ liệu cho hai tài khoản QA](../docs/qa/fe-04.2/REPORT.md).
+
+Vocabulary tìm kiếm và kết hợp bộ lọc mức ghi nhớ, loại từ qua API. URL giữ từ khóa, bộ lọc và số trang. [FE-04.4 có báo cáo và lệnh kiểm thử](../docs/qa/fe-04.4/REPORT.md).
+
+Study Sessions ghi lịch sử theo kỹ năng, thời lượng, điểm, ghi chú và múi giờ hồ sơ. [FE-04.5 có lệnh double-check với hai tài khoản QA](../docs/qa/fe-04.5/REPORT.md).
+
+[FE-04.3 có các bước double-check mục tiêu và Dashboard](../docs/qa/fe-04.3/REPORT.md), với 25 phút học được tạo trong database QA riêng.
 
 ## Phạm vi trình duyệt
 

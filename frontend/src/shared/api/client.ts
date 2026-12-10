@@ -7,6 +7,7 @@ export interface ApiRequestOptions {
   body?: unknown
   accessToken?: string
   signal?: AbortSignal
+  cache?: RequestCache
   // Chỉ bật cho luồng web cùng origin: browser quản lý cookie HttpOnly, JS không đọc session ID.
   session?: boolean
   csrfToken?: string
@@ -192,6 +193,7 @@ export function createApiClient({ baseUrl }: ApiClientOptions = {}): ApiClient {
           headers,
           body,
           signal,
+          cache: options.cache,
           credentials: session ? 'same-origin' : 'omit',
           redirect: 'error',
         })

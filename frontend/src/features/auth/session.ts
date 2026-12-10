@@ -1,6 +1,8 @@
-import { isAbortError, isApiError } from '../../shared/api/errors.ts'
+import { apiClient } from '../../shared/api/client.ts'
+import { ApiError, isAbortError, isApiError } from '../../shared/api/errors.ts'
+import { withRequestTimeout } from '../../shared/api/request-timeout.ts'
 import type { SessionActionOptions, SignInOptions } from './AuthContext.ts'
-import { createSession, deleteSession, fetchSession } from './session-api.ts'
+import { createSession, deleteSession, fetchSession, touchSession } from './session-api.ts'
 import type { AuthState, LoginInput, SessionResponse } from './types.ts'
 
 const checking: AuthState = Object.freeze({ status: 'checking', user: null, expiresAt: null })
@@ -25,6 +27,8 @@ let channel: BroadcastChannel | null = null
 let expiryTimer: ReturnType<typeof setTimeout> | null = null
 let expiryHint: { expiresAt: number; deadline: number } | null = null
 let checkedExpiry: number | null = null
+let pendingActivity: Promise<void> | null = null
+let nextActivityAt = 0
 
 function abortError(): DOMException {
   return new DOMException('Yêu cầu đã được hủy.', 'AbortError')
@@ -50,6 +54,11 @@ function scheduleExpiry() {
       scheduleExpiry()
       return
     }
+    if (pendingActivity) {
+      // Đợi kết quả lần nhập vừa được gửi trước khi đối chiếu deadline cũ.
+      void pendingActivity.then(scheduleExpiry)
+      return
+    }
     // Một deadline chỉ tự kiểm tra một lần, tránh lặp GET nếu server còn xác nhận phiên.
     checkedExpiry = hint.expiresAt
     void requestSession({ replace: true })
@@ -57,6 +66,7 @@ function scheduleExpiry() {
 }
 
 function publish(next: AuthState) {
+  if (next.status !== 'authenticated' || snapshot.user?.id !== next.user.id) nextActivityAt = 0
   snapshot = next
   scheduleExpiry()
   for (const listener of listeners) listener()
@@ -146,7 +156,7 @@ function waitForCaller(operation: Promise<void>, signal?: AbortSignal): Promise<
   })
 }
 
-async function withMutationLock(run: () => Promise<void>): Promise<void> {
+async function withMutationLock<T>(run: () => Promise<T>): Promise<T> {
   const locks = typeof navigator === 'undefined' ? undefined : navigator.locks
   // Browser thiếu Web Locks vẫn serialize trong tab; focus/notification đối chiếu lại server.
   if (!locks) return run()
@@ -233,8 +243,10 @@ export function subscribeSession(listener: () => void): () => void {
   return () => { listeners.delete(listener) }
 }
 
-export async function retrySession(): Promise<void> {
-  publish(checking)
+export async function retrySession({ background = false }: { background?: boolean } = {}): Promise<void> {
+  // Với 401 từ một API dữ liệu, màn hình đã ẩn dữ liệu lỗi. Kiểm tra ngầm tránh
+  // tháo và tải lại màn hình liên tục nếu Django vẫn xác nhận phiên hợp lệ.
+  if (!background) publish(checking)
   await requestSession({ replace: true })
 }
 
@@ -248,6 +260,75 @@ export function signInSession(input: LoginInput, options: SignInOptions = {}): P
 
 export function signOutSession(options: SessionActionOptions = {}): Promise<void> {
   return mutateSession((token) => deleteSession(token), options.signal)
+}
+
+export function reportSessionActivity(userId: string): void {
+  const inputAt = performance.now()
+  const canTouch = () => !pendingMutations && snapshot.status === 'authenticated'
+    && snapshot.user.id === userId && document.visibilityState === 'visible'
+  if (pendingActivity || !csrfToken || inputAt < nextActivityAt || !canTouch()) return
+
+  const operation = mutationTail.then(() => withMutationLock(async () => {
+    // Dùng chung hàng đợi với Login/Logout để response activity không ghi cookie cũ sau thao tác phiên.
+    if (!csrfToken || !canTouch() || performance.now() - inputAt > 5000) return
+    const response = await touchSession(userId, csrfToken)
+    if (!canTouch()) return
+    if (response.data.user?.id !== userId) {
+      void requestSession({ replace: true })
+      return
+    }
+
+    invalidateRead()
+    applyResponse(response, generation)
+    // Chỉ giảm tần suất request khi tiếp tục có input. Không đặt lịch gửi activity.
+    const interval = Math.min(60_000, Math.max(1000, (response.data.expires_in ?? 0) * 1000 / 3))
+    nextActivityAt = performance.now() + interval
+  }))
+  pendingActivity = operation.catch(() => {
+    // Lỗi mạng không tháo form. Chờ input mới hoặc luồng kiểm tra phiên thông thường.
+    if (canTouch()) nextActivityAt = performance.now() + 2000
+  }).finally(() => { pendingActivity = null })
+  mutationTail = pendingActivity
+}
+
+interface SessionWrite {
+  userId: string
+  endpoint: string
+  method: 'POST' | 'PATCH' | 'DELETE'
+  body?: unknown
+  signal: AbortSignal
+}
+
+export function writeWithSession({ userId, endpoint, method, body, signal }: SessionWrite): Promise<unknown> {
+  function requireCurrentUser() {
+    if (signal.aborted || pendingMutations) throw abortError()
+    if (snapshot.status !== 'authenticated' || snapshot.user.id !== userId) {
+      throw new ApiError({ kind: 'http', status: 401, code: 'write_session_changed' })
+    }
+  }
+
+  const operation = mutationTail.then(() => withMutationLock(async () => {
+    requireCurrentUser()
+    const before = await fetchSession({ signal }).catch((error: unknown) => {
+      if (signal.aborted) throw error
+      throw new ApiError({ kind: 'network', code: 'write_session_unverified' })
+    })
+    requireCurrentUser()
+    if (before.data.user?.id !== userId) {
+      throw new ApiError({ kind: 'http', status: 401, code: 'write_session_changed' })
+    }
+
+    // Chỉ hủy theo vòng đời màn hình trước khi gửi. Sau khi gửi, timeout có thể
+    // nghĩa là Django đã lưu, nên không tự gửi lại request.
+    return withRequestTimeout(
+      (requestSignal) => apiClient.request(endpoint, {
+        method, body, session: true, csrfToken: before.data.csrf_token, signal: requestSignal,
+      }),
+      { milliseconds: 8_000, code: 'learning_write_timeout' },
+    )
+  }))
+  mutationTail = operation.then(() => undefined, () => undefined)
+  return operation
 }
 
 export function observeSession(): () => void {

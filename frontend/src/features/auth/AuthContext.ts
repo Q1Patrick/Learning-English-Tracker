@@ -11,7 +11,7 @@ export interface SessionActionOptions {
 }
 
 export type AuthContextValue = AuthState & {
-  retrySession: () => Promise<void>
+  retrySession: (options?: { background?: boolean }) => Promise<void>
   signIn: (input: LoginInput, options?: SignInOptions) => Promise<void>
   signOut: (options?: SessionActionOptions) => Promise<void>
 }

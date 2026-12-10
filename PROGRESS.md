@@ -214,3 +214,68 @@ Copy block dưới đây để nối vào file; **chỉ điền kết quả th�
 - `COMP-01` và `OUT-03` đã PASS trên Chrome và Edge với bundle production phục vụ local. Kiểm lại đăng ký, đăng nhập, các route riêng, F5, hai tài khoản, Profile quá hạn, Logout trên hai tab, thử lại sau lỗi mạng và tự hết phiên.
 - `scripts/verify.py` PASS với 248 test và coverage 96%. Frontend lint/build và 12 kiểm tra API client PASS. Mức trình duyệt mục tiêu và giới hạn QA được ghi trong [biên bản nghiệm thu](docs/qa/fe-03.9/ACCEPTANCE.md).
 - FE-03 **đạt nghiệm thu kỹ thuật local**. Nhiệm vụ kế tiếp là [FE-04.1](TASKS.md#11-fe-041--dữ-liệu-thật-cho-vocabulary-và-dashboard), tải dữ liệu thật cho Vocabulary và Dashboard.
+
+## 18. Ngày 03/12/2026 — FE-04.1 Vocabulary và Dashboard
+
+- Vocabulary nối API Django, phân trang 20 mục theo URL và hỗ trợ quay về trang 1 khi trang đã lưu không còn tồn tại. Dashboard hiển thị ngày theo múi giờ hồ sơ, mục tiêu và tiến độ ngày, số phiên và tổng phút tuần.
+- Hai màn hình bỏ request cũ khi phiên, tài khoản hoặc trang thay đổi. `401` yêu cầu AuthProvider kiểm tra lại phiên để guard điều hướng. Tài khoản trống và lỗi tải có phản hồi riêng.
+- 5 nhóm FE-04.1 PASS trên mỗi trình duyệt Chrome 158 và Edge 158. 8 nhóm FE-03 PASS trên Chrome. Lint/build, 12 kiểm tra API và 248 test backend PASS. Dữ liệu kiểm thử nằm trong database QA riêng.
+- FE-04.1 **DONE kỹ thuật local, chờ double-check**. [Báo cáo và lệnh PowerShell](docs/qa/fe-04.1/REPORT.md).
+
+## 19. Ngày 08/12/2026 — FE-04.2 Quản lý từ vựng
+
+- Vocabulary có form thêm/sửa, xác nhận xóa, lỗi trùng từ và tải lại trang đúng sau khi lưu. Lệnh ghi qua phiên Django dùng CSRF mới và kiểm tra tài khoản trước khi gửi.
+- Đã thử với hai tài khoản QA riêng, gồm hết phiên trước khi gửi, Django từ chối CSRF, mất phản hồi sau khi tạo, và xóa mục cuối của trang cuối. Kết quả kiểm thử và giới hạn được ghi trong báo cáo.
+- FE-04.2 **DONE — người dùng đã xác nhận kiểm thử thành công**. [Lệnh PowerShell và giải thích file thay đổi](docs/qa/fe-04.2/REPORT.md).
+
+## 20. Ngày 08/12/2026 — FE-04.3 Mục tiêu theo ngày và Dashboard
+
+- Goals đọc, thêm, sửa và xóa dữ liệu thật qua phiên Django. Hỗ trợ phân trang URL, lỗi trùng ngày và tải lại khi kết quả lưu chưa rõ.
+- Chrome và Edge đều PASS. Với 25 phút đã học, Dashboard khớp các mốc 30 → 40 → 50 phút và quay về 30 phút khi xóa mục tiêu hôm nay. Mục tiêu ngày cũ không đổi tiến độ ngày hiện tại.
+- FE-04.3 **DONE kỹ thuật local, chờ double-check**. [Báo cáo và lệnh chạy lại](docs/qa/fe-04.3/REPORT.md).
+
+### Sửa lỗi bị chuyển về Login khi đang nhập ghi chú
+
+- Tái hiện trên cấu hình QA 12 giây. Form mục tiêu giờ báo hoạt động có giới hạn khi người dùng nhập, qua endpoint phiên có CSRF. Để yên form hoặc đến giới hạn tuyệt đối thì phiên vẫn hết hạn.
+- Kiểm lại trên Chrome và Edge với phiên ngắn, gồm lưu trọn ghi chú và hết phiên khi ngừng thao tác. Hướng dẫn thử tay đã chuyển về thời hạn mặc định. [Kết quả và lệnh tái hiện](docs/qa/fe-04.3/REPORT.md#kiểm-lại-phiên-khi-nhập-ghi-chú).
+
+## 21. Ngày 09/12/2026 — FE-04.4 Tìm kiếm và lọc từ vựng
+
+- Vocabulary tìm qua Django, lọc riêng hoặc kết hợp mức ghi nhớ và loại từ, hiển thị tổng kết quả và phân trang. URL giữ trạng thái khi tải lại, Back và Forward.
+- Đổi tiêu chí quay về trang 1 và hủy yêu cầu cũ. Danh sách trống, không khớp và lỗi mạng có trạng thái riêng.
+- Chrome và Edge đạt 5 nhóm FE-04.4 mỗi trình duyệt. [Báo cáo kiểm thử và lệnh double-check](docs/qa/fe-04.4/REPORT.md).
+
+## 22. Ngày 09/12/2026 — FE-04.5 Study Sessions
+
+- Nối lịch sử, bộ lọc kỹ năng/khoảng ngày, phân trang và các thao tác thêm, sửa, xóa với Django. Dashboard đọc tổng mới khi mở lại.
+- Dùng giờ theo hồ sơ ở form và danh sách. Django lưu UTC và giữ hợp đồng `studied_at` cho client cũ.
+- Chrome và Edge đạt 6 nhóm trình duyệt, gồm lọc khi phản hồi API thiếu múi giờ, F5 và cách ly hai tài khoản. Đã đối chiếu bản ghi tạo từ giao diện trong SQLite QA sau khi thêm, sửa và xóa. 254 test backend, 12 kiểm tra API, lint và build PASS. [Báo cáo QA và lệnh chạy](docs/qa/fe-04.5/REPORT.md).
+
+## 23. Ngày 09/12/2026 — FE-04.6 Thống kê Dashboard
+
+- Dùng `activity_breakdown` để hiển thị phút và số buổi theo kỹ năng hôm nay. Tổng tuần ghi rõ tính từ thứ Hai, và ngày hiển thị theo múi giờ của hồ sơ.
+- Chrome và Edge đạt 5 nhóm. Đối chiếu từng chỉ số sau thêm/sửa/xóa, tiến độ tối đa 100%, hai tài khoản, màn hình 320 px và lỗi có thể thử lại. Hồi quy FE-04.3, FE-04.5, 254 bài Django và 12 kiểm tra API đều đạt.
+- Đã đối chiếu frame Figma desktop và ghi các chỉ số cần thêm dữ liệu trong [báo cáo QA](docs/qa/fe-04.6/REPORT.md).
+
+## 24. FE-04.7 — Đồng bộ dữ liệu giữa các màn hình
+
+- Giữ dữ liệu của lần đọc thành công gần nhất trong lúc tải lại cùng truy vấn. Khóa thao tác ghi và hiện **Thử lại** khi lần đọc kế tiếp lỗi tạm thời.
+- Chrome và Edge xác nhận thử lại liên tiếp chỉ gửi một GET, yêu cầu cũ bị hủy khi đổi bộ lọc hoặc Logout, dữ liệu đúng sau CRUD và F5, và dữ liệu A không xuất hiện ở tài khoản B. [Báo cáo kiểm thử](docs/qa/fe-04.7/REPORT.md).
+
+## 25. FE-04.8 — Rà soát UI và khả năng truy cập
+
+- Đã kiểm bốn màn hình và chín chế độ modal trên Chrome và Edge ở 375, 768 và 1440 px. Đã lưu ảnh các trạng thái UI và đối chiếu Dashboard với Figma desktop.
+- Đã sửa FE048-A11Y-01 bằng cách đóng dialog trước khi React gỡ editor. Chrome và Edge đều đạt 27 ca Escape và 9 ca Hủy trả focus về đúng nút mở. [Báo cáo, ảnh và lệnh kiểm thử](docs/qa/fe-04.8/REPORT.md).
+- Người dùng xác nhận Dashboard đã hiển thị phần trăm đúng sau khi kiểm tra.
+
+## 26. FE-04.9 — Kiểm thử tích hợp và rà soát bảo mật
+
+- Đạt 11 lượt kiểm thử trình duyệt, 254 kiểm thử Django, 12 kiểm tra API, lint và build. Kiểm tra quyền với hai tài khoản bao phủ bốn GET ẩn danh, ba endpoint kiểm tra CSRF và chín thao tác chi tiết chéo tài khoản.
+- Ghi nhận FE049-SEC-01 về `Cache-Control` trước triển khai. [Ma trận kiểm thử và rà soát bảo mật](docs/qa/fe-04.9/REPORT.md).
+
+## 27. Ngày 10/12/2026 — FE-04.10 Rà soát mã và bàn giao
+
+- Hoàn tất code/diff review, cập nhật tài liệu vận hành và soạn nội dung PR. Không có thay đổi dependency hoặc migration trong phần FE-04 so với HEAD `1132be2`.
+- Chạy lại Chrome UI và đồng bộ, Edge bảo mật, 254 bài Django và 12 kiểm tra API. Lint, production build và `git diff --check` đạt.
+- Bàn giao các điểm còn mở về cache triển khai, xử lý cờ QA không hợp lệ và phạm vi E2E staging. [Hồ sơ FE-04](docs/qa/fe-04.10/REPORT.md) · [Nội dung PR](docs/qa/fe-04.10/PR-DESCRIPTION.md).
+- Kiểm tra cuối trước double-check đạt 20/20 lượt Chrome và Edge với 102 nhóm, 254 bài Django, 12 kiểm tra API, lint và build. [Kết quả theo từng nhiệm vụ và checklist thử tay](docs/qa/fe-04.10/REPORT.md#kiểm-tra-cuối-trước-double-check).

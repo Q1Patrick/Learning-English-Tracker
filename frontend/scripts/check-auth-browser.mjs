@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 
-const [browserPath, baseUrl = 'http://127.0.0.1:5196'] = process.argv.slice(2)
+const [browserPath, baseUrl = 'http://127.0.0.1:5196', learningInstance, suite] = process.argv.slice(2)
 const origin = new URL(baseUrl).origin
 assert.ok(browserPath && /^http:\/\/127\.0\.0\.1:\d+$/.test(origin), 'Use a browser executable and isolated loopback QA server')
 
@@ -130,6 +130,55 @@ try {
   }
 
   const page = await newPage(true)
+  if (learningInstance?.startsWith('fe047-') && suite === '--security') {
+    const { checkLearningSecurity } = await import('./check-learning-security.mjs')
+    await checkLearningSecurity({ page, origin, instance: learningInstance })
+  } else if (learningInstance?.startsWith('fe047-') && suite === '--ui') {
+    const { checkLearningUi } = await import('./check-learning-ui.mjs')
+    await checkLearningUi({ page, hold, instance: learningInstance })
+  } else if (learningInstance?.startsWith('fe047-') && !suite) {
+    const { checkLearningSync } = await import('./check-learning-sync.mjs')
+    await checkLearningSync({ page, hold, origin, instance: learningInstance })
+  } else if (learningInstance?.startsWith('fe046-') && !suite) {
+    const { checkDashboardBrowser } = await import('./check-dashboard-browser.mjs')
+    await checkDashboardBrowser({ page, hold, origin, instance: learningInstance })
+  } else if (learningInstance?.startsWith('fe045-') && (!suite || suite === '--legacy-list')) {
+    const { checkStudySessions } = await import('./check-study-sessions-browser.mjs')
+    await checkStudySessions({ page, origin, instance: learningInstance, legacyList: suite === '--legacy-list' })
+  } else if (learningInstance?.startsWith('fe044-') && !suite) {
+    const { checkVocabularyFilters } = await import('./check-vocabulary-filters.mjs')
+    await checkVocabularyFilters({ page, hold, origin, instance: learningInstance })
+  } else if (learningInstance?.startsWith('fe043-') && suite === '--draft') {
+    const { checkGoalDraftSession } = await import('./check-goals-browser.mjs')
+    await checkGoalDraftSession({ page, instance: learningInstance })
+  } else if (learningInstance?.startsWith('fe043-') && !suite) {
+    const { checkGoalsBrowser } = await import('./check-goals-browser.mjs')
+    await checkGoalsBrowser({ page, hold, origin, instance: learningInstance })
+  } else if (learningInstance && (suite === '--writes' || (learningInstance.startsWith('fe042-') && !suite))) {
+    const { checkVocabularyWrites } = await import('./check-vocabulary-writes.mjs')
+    await checkVocabularyWrites({ page, hold, origin, instance: learningInstance })
+  } else if (learningInstance) {
+    const { checkLearningBrowser } = await import('./check-learning-browser.mjs')
+    await checkLearningBrowser({ page, newPage, hold, origin, instance: learningInstance })
+  } else {
+    await checkAuth({ page, newPage, hold })
+  }
+} finally {
+  connections.forEach((connection) => connection.close())
+  try {
+    if (debuggerUrl) {
+      const version = await (await fetch(`${debuggerUrl}/json/version`)).json()
+      const control = await connect(version.webSocketDebuggerUrl)
+      try { await control.call('Browser.close') } finally { control.close() }
+    }
+  } catch {
+    // Browser startup or close may already have terminated the process.
+  } finally {
+    if (browser.exitCode === null) browser.kill()
+  }
+}
+
+async function checkAuth({ page, newPage, hold }) {
   const loginVisible = 'Boolean(document.querySelector("#login-email"))'
   const logoutButton = '.session-status button'
   const profileShows = (email) => `Array.from(document.querySelectorAll(".profile-settings dd")).some(e => e.textContent === ${JSON.stringify(email)})`
@@ -275,17 +324,4 @@ try {
   await page.wait('Idle expiry without reload', 'location.pathname === "/login"', 18_000)
   assert.equal(page.exceptions() + peer.exceptions(), 0)
   console.log('PASS SES-01/02/04 session cookie, GET timeout/retry, idle expiry and no uncaught browser errors')
-} finally {
-  connections.forEach((connection) => connection.close())
-  try {
-    if (debuggerUrl) {
-      const version = await (await fetch(`${debuggerUrl}/json/version`)).json()
-      const control = await connect(version.webSocketDebuggerUrl)
-      try { await control.call('Browser.close') } finally { control.close() }
-    }
-  } catch {
-    // Browser startup or close may already have terminated the process.
-  } finally {
-    if (browser.exitCode === null) browser.kill()
-  }
 }

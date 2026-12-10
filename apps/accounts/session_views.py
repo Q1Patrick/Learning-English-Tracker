@@ -12,7 +12,13 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .session_auth import APP_SESSION_KEY, resolve_app_session, session_deadline, start_app_session
+from .session_auth import (
+    APP_SESSION_KEY,
+    resolve_app_session,
+    session_deadline,
+    start_app_session,
+    touch_app_session,
+)
 from .session_serializers import SessionLoginSerializer
 
 
@@ -99,3 +105,16 @@ class SessionLogoutView(SessionView):
         # CSRF mới trong body giúp FE không cần đọc cookie HttpOnly.
         rotate_token(raw_request)
         return session_response(raw_request)
+
+
+@method_decorator(csrf_protect, name="dispatch")
+class SessionActivityView(SessionView):
+    http_method_names = ["post", "options"]
+
+    def post(self, request):
+        raw_request = request._request
+        user, metadata = resolve_app_session(raw_request, touch=False)
+        data = request.data
+        if user is None or not isinstance(data, dict) or data != {"user_id": str(user.pk)}:
+            return session_response(raw_request)
+        return session_response(raw_request, user, touch_app_session(raw_request, metadata))

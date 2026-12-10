@@ -1,6 +1,6 @@
-# Frontend — cấu trúc hiện tại đến FE-03.5
+# Frontend — cấu trúc hiện tại đến FE-04
 
-React + TypeScript + Vite, React Router Declarative. FE-03.5 dùng Django server-side session, AuthProvider toàn ứng dụng và cookie HttpOnly. Login cập nhật Context trước khi chuyển Dashboard; F5 khôi phục qua server. Các trang học còn là khung; Protected Routes thuộc FE-03.6. Mục FE-02.x/FE-03.4 bên dưới giữ lịch sử tại thời điểm đó. Xem [hướng dẫn session và double-check](../README.md#fe-035--authcontext-và-django-session-phía-server).
+React + TypeScript + Vite, React Router Declarative. Django giữ phiên phía server qua cookie HttpOnly. AuthProvider khôi phục phiên sau F5 và ProtectedRoute xác nhận phiên trước khi mở dữ liệu học tập. FE-04 nối Dashboard, Vocabulary, Study Sessions và Daily Goals với API thật. Các ghi chép theo mốc FE-02/FE-03 bên dưới ghi lại từng đợt triển khai. [Hướng dẫn chạy và lệnh double-check](../README.md#bàn-giao-fe-04)
 
 ## Cấu trúc và trách nhiệm
 
@@ -41,6 +41,7 @@ src/
     vocabulary/VocabularyPage.tsx
     study-sessions/StudySessionsPage.tsx
     goals/DailyGoalsPage.tsx
+    learning-data/          # Đọc, thử lại, phân trang và trạng thái dùng chung
     profile/ProfileSettingsPage.tsx
     not-found/NotFoundPage.tsx
   shared/
@@ -78,7 +79,8 @@ src/
 | `index.css` | Entry import global.css; main.tsx giữ một import index.css |
 | `shared/styles/tokens.css` | Màu, font, spacing, radius, shadow và kích thước chung |
 | `shared/styles/global.css` | Import tokens, baseline/reset, focus, skip link và visually-hidden |
-| `features/` | Component trang và logic riêng; giữ nguyên chín trang trong FE-02.5 |
+| `features/` | Component trang, module API và editor của từng tính năng |
+| `features/learning-data/` | GET qua API client, hủy request cũ, giữ dữ liệu khi làm mới, phân trang và lỗi tải |
 | `shared/ui` | FormField/PasswordField dùng lại; label/ref/error ARIA và visibility toggle |
 | `features/auth/api.ts` | Register DTO ba field, chuẩn hóa email, giữ nguyên password, guard response runtime |
 | `features/auth/registration.ts` | Validation client và ánh xạ lỗi API; không sao chép chính sách password của Django |
@@ -106,7 +108,7 @@ Các layout sở hữu đúng một `main#main-content`, không lồng main tron
 | `/profile` | MainLayout | ProfileSettingsPage | Hồ sơ và cài đặt |
 | URL khác, ví dụ `/khong-ton-tai` | PublicLayout | NotFoundPage | Không tìm thấy trang |
 
-Mỗi trang có một h1 và mô tả. Năm trang ứng dụng dùng cùng Sidebar/Header; Home, Login, Register và NotFound không có Sidebar. Profile & Settings dùng một route. Menu vẫn active khi URL có query hoặc dấu `/` cuối. FE-03.5 đã đọc user session thật và hiển thị email tại SessionStatus; chưa có ProtectedRoute, chưa hiển thị dữ liệu học tập/Profile.
+Năm trang ứng dụng dùng cùng Sidebar/Header sau khi ProtectedRoute xác nhận phiên Django. `SessionStatus` hiển thị tài khoản đang đăng nhập. Profile đọc dữ liệu qua API và bốn trang học hiển thị dữ liệu của tài khoản hiện tại. Menu giữ mục đang chọn khi URL có query hoặc dấu `/` cuối.
 
 FE-02.7 cập nhật title tab theo metadata trang, không thêm title trực quan vào Header. Register/Login hiện có h1 tiếng Anh theo ảnh, title tab vẫn là Đăng ký/Đăng nhập. Query/hash giữ nguyên pathname sẽ không gọi lại effect chuyển focus. Xem [báo cáo và bằng chứng QA](../../docs/FE-02.7-QA.md).
 
