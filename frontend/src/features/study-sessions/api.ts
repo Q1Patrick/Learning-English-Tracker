@@ -8,6 +8,7 @@ export interface SessionFilters {
   activity: string
   from: string
   to: string
+  search: string
 }
 
 export interface StudySessionDraft {
@@ -54,7 +55,7 @@ function isTimeZone(value: unknown): value is string {
   }
 }
 
-export const filterQueryKeys = { activity: 'activity_type', from: 'date_from', to: 'date_to' } as const
+export const filterQueryKeys = { activity: 'activity_type', from: 'date_from', to: 'date_to', search: 'search' } as const
 
 export function writeSessionFilters(params: URLSearchParams, filters: SessionFilters): void {
   for (const [key, query] of Object.entries(filterQueryKeys)) {

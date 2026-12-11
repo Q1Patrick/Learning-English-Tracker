@@ -130,7 +130,10 @@ try {
   }
 
   const page = await newPage(true)
-  if (learningInstance?.startsWith('fe047-') && suite === '--security') {
+  if (learningInstance?.startsWith('fe047-') && suite === '--redesign') {
+    const { checkRedesign } = await import('./check-redesign-browser.mjs')
+    await checkRedesign({ page, instance: learningInstance })
+  } else if (learningInstance?.startsWith('fe047-') && suite === '--security') {
     const { checkLearningSecurity } = await import('./check-learning-security.mjs')
     await checkLearningSecurity({ page, origin, instance: learningInstance })
   } else if (learningInstance?.startsWith('fe047-') && suite === '--ui') {

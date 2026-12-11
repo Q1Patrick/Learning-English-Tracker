@@ -1,6 +1,10 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
+import { CalendarDays, Plus } from 'lucide-react'
+
+import LoadingState from '../../shared/ui/LoadingState'
+import PageBanner from '../../shared/ui/PageBanner'
 import { useAuth } from '../auth/useAuth'
 import { isCalendarDate } from '../learning-data/api'
 import LearningLoadError, { LearningRefreshStatus } from '../learning-data/LearningLoadError'
@@ -14,7 +18,7 @@ import type { StudySessionAction } from './StudySessionEditor'
 import '../learning-data/learning-data.css'
 import './study-sessions.css'
 
-const emptyFilters: SessionFilters = { activity: '', from: '', to: '' }
+const emptyFilters: SessionFilters = { activity: '', from: '', to: '', search: '' }
 const number = new Intl.NumberFormat('vi-VN')
 
 function SessionFilterForm({ filters, onApply }: { filters: SessionFilters; onApply: (filters: SessionFilters) => void }) {
@@ -32,8 +36,12 @@ function SessionFilterForm({ filters, onApply }: { filters: SessionFilters; onAp
         setError('Hãy nhập ngày hợp lệ.')
       } else if (draft.from && draft.to && draft.from > draft.to) {
         setError('Đến ngày phải bằng hoặc sau Từ ngày.')
-      } else onApply(draft)
+      } else onApply({ ...draft, search: draft.search.trim() })
     }}>
+      <label className="study-field">Tìm trong ghi chú
+        <input name="search" type="search" value={draft.search} placeholder="Ví dụ: luyện nghe"
+          onChange={(event) => update('search', event.target.value)} />
+      </label>
       <label className="study-field">Kỹ năng
         <select name="activity_type" value={draft.activity} onChange={(event) => update('activity', event.target.value)}>
           <option value="">Tất cả</option>
@@ -49,7 +57,7 @@ function SessionFilterForm({ filters, onApply }: { filters: SessionFilters; onAp
       </label>
       <div className="study-actions">
         <button type="submit" className="learning-action">Áp dụng</button>
-        {(draft.activity || draft.from || draft.to || filters.activity || filters.from || filters.to) && (
+        {(draft.activity || draft.from || draft.to || draft.search || filters.activity || filters.from || filters.to || filters.search) && (
           <button type="button" className="learning-action" onClick={() => {
             setDraft(emptyFilters)
             setError('')
@@ -76,7 +84,7 @@ function StudySessionList({ page, filters, userId, focusTitle }: {
     if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) focusTitle()
   }
 
-  if (state.status === 'loading') return <p className="learning-panel" role="status">Đang tải buổi học…</p>
+  if (state.status === 'loading') return <LoadingState>Đang tải buổi học…</LoadingState>
   if (state.status === 'error') {
     if (page > 1 && state.error?.status === 404 && state.error.code === 'not_found') {
       return <div className="learning-panel learning-state">
@@ -118,21 +126,24 @@ function StudySessionList({ page, filters, userId, focusTitle }: {
     <>
       <LearningRefreshStatus state={state} retry={() => { focusTitle(); retry() }} />
       <div className="study-actions">
-        <button className="learning-action" type="button" disabled={readOnly || !supportsLocalTime} onClick={() => open({ kind: 'create' })}>Ghi buổi học</button>
-        {notice && <p role="status">{notice}</p>}
+        <button className="learning-action learning-action--primary" type="button"
+          disabled={readOnly || !supportsLocalTime} onClick={() => open({ kind: 'create' })}>
+          <Plus size={18} aria-hidden="true" /> Ghi buổi học
+        </button>
+        {notice && <p className="learning-notice" role="status">{notice}</p>}
       </div>
       {!supportsLocalTime && <p className="study-summary">Hãy khởi động lại Django để ghi hoặc sửa buổi học theo múi giờ hồ sơ.</p>}
       <p className="study-summary">Múi giờ hồ sơ: <strong>{timezone}</strong></p>
       <p className="study-summary" role="status">{number.format(count)} buổi học{count > 0 && ` · Trang ${number.format(page)}`}</p>
       {count === 0 ? (
-        <p className="learning-panel" role="status">{filters.activity || filters.from || filters.to
+        <p className="learning-panel" role="status">{filters.activity || filters.from || filters.to || filters.search
           ? 'Không có buổi học phù hợp với bộ lọc.' : 'Bạn chưa ghi buổi học nào.'}</p>
       ) : (
         <>
           <ul className="study-list" role="list" aria-label="Lịch sử buổi học">
             {entries.map((entry) => (
               <li className="learning-panel study-entry" key={entry.id}>
-                <h2>{activityTypes[entry.activity_type]}</h2>
+                <h2><span className="study-entry__type" data-activity={entry.activity_type}>{activityTypes[entry.activity_type]}</span></h2>
                 <p><time dateTime={entry.studied_at}>{localTime.format(new Date(entry.studied_at))}</time></p>
                 <dl className="study-entry__details">
                   <div><dt>Thời lượng</dt><dd>{number.format(entry.duration_minutes)} phút</dd></div>
@@ -170,12 +181,13 @@ function StudyWorkspace({ userId, focusTitle }: { userId: string; focusTitle: ()
     return {
       activity: isActivityType(activity) ? activity : '',
       from: params.get(filterQueryKeys.from) ?? '', to: params.get(filterQueryKeys.to) ?? '',
+      search: params.get(filterQueryKeys.search)?.trim() ?? '',
     }
   }, [location.search])
   if (page === null) return <Navigate replace to={pageAddress(location, 1)} />
 
   function apply(next: SessionFilters) {
-    if (next.activity === filters.activity && next.from === filters.from && next.to === filters.to) return
+    if (next.activity === filters.activity && next.from === filters.from && next.to === filters.to && next.search === filters.search) return
     const params = new URLSearchParams(location.search)
     writeSessionFilters(params, next)
     params.delete('page')
@@ -195,7 +207,8 @@ export default function StudySessionsPage() {
   const heading = useRef<HTMLHeadingElement>(null)
   return (
     <section className="learning-page" aria-labelledby="study-sessions-title">
-      <h1 id="study-sessions-title" ref={heading} tabIndex={-1}>Buổi học</h1>
+      <PageBanner id="study-sessions-title" title="Buổi học" icon={CalendarDays} headingRef={heading}
+        description="Ghi lại từng buổi học và tìm lại các hoạt động bạn đã luyện." />
       {auth.status === 'authenticated' && <StudyWorkspace key={auth.user.id} userId={auth.user.id} focusTitle={() => heading.current?.focus()} />}
     </section>
   )

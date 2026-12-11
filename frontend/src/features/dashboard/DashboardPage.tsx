@@ -1,10 +1,16 @@
 import { useRef } from 'react'
+import { CalendarDays, ChartNoAxesColumnIncreasing, Clock3, Hourglass, Target } from 'lucide-react'
+import { Link } from 'react-router'
 
+import LoadingState from '../../shared/ui/LoadingState'
+import PageBanner from '../../shared/ui/PageBanner'
+import ProgressDisplay from '../../shared/ui/ProgressDisplay'
 import { useAuth } from '../auth/useAuth'
 import LearningLoadError, { LearningRefreshStatus } from '../learning-data/LearningLoadError'
 import { useLearningResource } from '../learning-data/useLearningResource'
 import { activityTypes } from '../study-sessions/activity-types'
 import { fetchDashboard } from './api'
+import MetricValue from './MetricValue'
 import '../learning-data/learning-data.css'
 import './dashboard.css'
 
@@ -16,16 +22,15 @@ const minutes = (value: number) => `${number.format(value)} phút`
 function DashboardOverview({ focusTitle }: { focusTitle: () => void }) {
   const { state, retry } = useLearningResource(fetchDashboard)
 
-  if (state.status === 'loading') return <p className="learning-panel" role="status">Đang tải tiến độ học…</p>
+  if (state.status === 'loading') return <LoadingState>Đang tải tiến độ học…</LoadingState>
   if (state.status === 'error') return <LearningLoadError error={state.error} retry={() => { focusTitle(); retry() }} />
 
   const data = state.data
-  const progress = `${number.format(data.progressPercent)}%`
   const dailyMetrics = [
-    ['Đã học', minutes(data.studiedMinutes)],
-    ['Mục tiêu', minutes(data.targetMinutes)],
-    ['Còn lại', minutes(data.remainingMinutes)],
-    ['Số phiên học', number.format(data.sessionCount)],
+    { label: 'Đã học', value: data.studiedMinutes, unit: ' phút', icon: Clock3, tone: 'blue' },
+    { label: 'Mục tiêu', value: data.targetMinutes, unit: ' phút', icon: Target, tone: 'purple' },
+    { label: 'Còn lại', value: data.remainingMinutes, unit: ' phút', icon: Hourglass, tone: 'orange' },
+    { label: 'Số phiên học', value: data.sessionCount, icon: CalendarDays, tone: 'green' },
   ]
 
   return (
@@ -38,15 +43,14 @@ function DashboardOverview({ focusTitle }: { focusTitle: () => void }) {
           {' · '}{data.timezone}
         </p>
         <dl className="dashboard-metrics">
-          {dailyMetrics.map(([label, value]) => (
-            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          {dailyMetrics.map(({ label, value, unit, icon: Icon, tone }) => (
+            <div key={label} className="tracker-enter" data-tone={tone}>
+              <dt><span className="tracker-icon" aria-hidden="true"><Icon size={20} /></span>{label}</dt>
+              <MetricValue key={value} value={value} unit={unit} />
+            </div>
           ))}
         </dl>
-        <div className="dashboard-progress">
-          <label htmlFor="dashboard-progress">Hoàn thành mục tiêu</label>
-          <strong aria-hidden="true">{progress}</strong>
-          <progress id="dashboard-progress" max={100} value={data.progressPercent} aria-valuetext={progress} />
-        </div>
+        <ProgressDisplay id="dashboard-progress" label="Hoàn thành mục tiêu" value={data.progressPercent} />
       </section>
       <div className="dashboard-summaries">
         <section className="learning-panel dashboard-week" aria-labelledby="dashboard-week-title">
@@ -86,7 +90,11 @@ export default function DashboardPage() {
 
   return (
     <section className="learning-page" aria-labelledby="dashboard-title">
-      <h1 id="dashboard-title" ref={heading} tabIndex={-1}>Bảng điều khiển</h1>
+      <PageBanner id="dashboard-title" title="Bảng điều khiển" icon={ChartNoAxesColumnIncreasing}
+        description="Xem tiến độ hôm nay, thời gian học trong tuần và các kỹ năng bạn đã luyện."
+        headingRef={heading}>
+        <Link className="tracker-button tracker-button--surface" to="/study-sessions">Ghi buổi học</Link>
+      </PageBanner>
       {auth.status === 'authenticated' && (
         <DashboardOverview key={auth.user.id} focusTitle={() => heading.current?.focus()} />
       )}

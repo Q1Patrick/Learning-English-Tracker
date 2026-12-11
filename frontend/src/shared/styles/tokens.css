@@ -69,6 +69,24 @@
   --public-content-max: 1242px;
   --auth-content-max: 480px;
   --control-target-size: 44px;
+
+  --tracker-bg: #f0f5ff;
+  --tracker-navy: #10234e;
+  --tracker-sidebar-end: #122e70;
+  --tracker-blue: #0865d8;
+  --tracker-blue-deep: #1242ab;
+  --tracker-banner: linear-gradient(115deg, #17337e, #1849b1 64%, #075c9d);
+  --tracker-border: #d6e2f6;
+  --tracker-radius: 1.125rem;
+  --tracker-shadow: 0 4px 14px rgb(26 63 128 / 7%);
+  --tracker-shadow-hover: 0 10px 24px rgb(26 63 128 / 13%);
+  --tracker-ease: cubic-bezier(.2, .75, .25, 1);
+  --motion-fast: 160ms;
+  --motion-card: 220ms;
+  --motion-page: 280ms;
+  --motion-dialog: 220ms;
+  --motion-progress: 700ms;
+  --motion-stagger: 55ms;
 }
 
 /* Giữ mốc 1023px / 479px trực tiếp trong @media: CSS var không dùng được ở điều kiện này. */

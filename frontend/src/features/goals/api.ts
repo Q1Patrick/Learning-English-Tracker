@@ -25,8 +25,11 @@ function isPageLink(value: unknown): value is string | null {
   return value === null || (typeof value === 'string' && value.length > 0)
 }
 
-export async function fetchGoals(page: number, signal: AbortSignal) {
-  const response = await readLearningData(`goals/?page=${page}`, signal)
+export async function fetchGoals(page: number, from: string, to: string, signal: AbortSignal) {
+  const params = new URLSearchParams({ page: String(page) })
+  if (from) params.set('date_from', from)
+  if (to) params.set('date_to', to)
+  const response = await readLearningData(`goals/?${params}`, signal)
   if (!isRecord(response) || !isNonNegativeInteger(response.count)
     || !isPageLink(response.next) || !isPageLink(response.previous)
     || !Array.isArray(response.results) || !response.results.every(isGoal)

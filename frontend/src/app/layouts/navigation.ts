@@ -25,40 +25,40 @@ export interface AppNavigationItem {
 // Các mục chưa có trang giữ dạng không tương tác, không dùng link giả "#".
 export const navigationItems: readonly AppNavigationItem[] = [
   // Home khớp chính xác; các trang app nhận cả dấu / cuối và route con về sau.
-  { id: 'home', label: 'Home', icon: House, to: '/', end: true, keywords: 'trang chủ' },
+  { id: 'home', label: 'Trang chủ', icon: House, to: '/', end: true, keywords: 'home' },
   {
     id: 'dashboard',
-    label: 'Dashboard',
+    label: 'Bảng điều khiển',
     icon: LayoutDashboard,
     to: '/dashboard',
     end: false,
-    keywords: 'bảng điều khiển tổng quan',
+    keywords: 'dashboard tổng quan',
   },
   {
     id: 'vocabulary',
-    label: 'Vocabulary',
+    label: 'Từ vựng',
     icon: BookOpen,
     to: '/vocabulary',
     end: false,
-    keywords: 'từ vựng',
+    keywords: 'vocabulary',
   },
   {
     id: 'goals',
-    label: 'Daily Goals',
+    label: 'Mục tiêu hằng ngày',
     icon: Target,
     to: '/goals',
     end: false,
-    keywords: 'mục tiêu hằng ngày',
+    keywords: 'daily goals',
   },
   {
     id: 'study-sessions',
-    label: 'Study Sessions',
+    label: 'Phiên học',
     icon: Clock3,
     to: '/study-sessions',
     end: false,
-    keywords: 'buổi học phiên học',
+    keywords: 'study sessions buổi học',
   },
-  { id: 'statistics', label: 'Statistics', icon: ChartNoAxesCombined, disabled: true },
+  { id: 'statistics', label: 'Thống kê', icon: ChartNoAxesCombined, disabled: true },
   { id: 'quiz', label: 'Quiz', icon: ClipboardList, disabled: true },
   { id: 'ai-feedback', label: 'AI Feedback', icon: Sparkles, disabled: true },
 ]
@@ -67,11 +67,11 @@ export const navigationItems: readonly AppNavigationItem[] = [
 export const accountNavigationItems: readonly AppNavigationItem[] = [
   {
     id: 'profile',
-    label: 'Profile & Settings',
+    label: 'Hồ sơ & Cài đặt',
     icon: UserRound,
     to: '/profile',
     end: false,
-    keywords: 'hồ sơ cài đặt tài khoản',
+    keywords: 'profile settings hồ sơ cài đặt tài khoản',
   },
 ]
 

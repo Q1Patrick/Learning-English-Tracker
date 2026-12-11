@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bản xem trước tính năng · Learning English Tracker</title>
+  <link rel="stylesheet" href="../../frontend/src/shared/styles/global.css">
+  <style>
+    body { background: var(--tracker-bg); }
+    main { width: min(100% - 2rem, 68rem); margin: 0 auto; padding-block: 2rem; }
+    h1 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 4vw, 2.4rem); }
+    nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-block: 1rem 2rem; }
+    nav a { padding: .55rem 0; }
+    .preview { border-radius: var(--tracker-radius); background: white; box-shadow: var(--tracker-shadow); margin-block: 1.5rem; overflow: hidden; }
+    .hero { padding: clamp(1rem, 4vw, 2.75rem); color: white; background: var(--tracker-banner); }
+    .preview:nth-of-type(2) .hero { background: linear-gradient(115deg, #303188, #513cb1); }
+    .preview:nth-of-type(3) .hero { background: linear-gradient(115deg, #17337e, #2f4cb9, #075870); }
+    .hero h2 { margin: .5rem 0; font-size: clamp(1.35rem, 3vw, 2rem); }
+    .hero p { max-width: 56ch; margin: 0; color: #e8efff; }
+    .badge { display: inline-block; padding: .2rem .65rem; border-radius: 1rem; background: rgb(255 255 255 / 15%); color: white; font-size: .875rem; font-weight: 700; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; padding: clamp(.8rem, 3vw, 1.35rem); }
+    .cards article { padding: 1rem; border: 1px solid var(--tracker-border); border-radius: .8rem; background: #f5f8ff; }
+    .cards h3 { margin: 0 0 .4rem; font-size: 1rem; }
+    p { color: var(--color-muted); }
+    .cards p { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Bản xem trước tính năng</h1>
+    <p>Đề xuất giao diện cho các tính năng chưa mở trên web Learning English Tracker.</p>
+    <nav aria-label="Mục trong bản thiết kế">
+      <a href="#statistics">Thống kê</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#ai-feedback">AI Feedback</a>
+    </nav>
+    <section class="preview" id="statistics" aria-labelledby="statistics-title">
+      <header class="hero">
+        <span class="badge">Sắp có</span>
+        <h2 id="statistics-title">Thống kê học tập</h2>
+        <p>Khám phá cách một trang thống kê có thể trình bày thời gian học và kết quả luyện tập theo từng giai đoạn.</p>
+      </header>
+      <div class="cards">
+        <article><h3>Tiến độ theo ngày</h3><p>Vị trí đề xuất cho chuỗi tổng phút học khi có nguồn dữ liệu theo ngày.</p></article>
+        <article><h3>Thời gian theo kỹ năng</h3><p>Ưu tiên phút học và số phiên. Chỉ số này mô tả hoạt động luyện tập.</p></article>
+        <article><h3>Kết quả Quiz</h3><p>Khu vực dành cho điểm và lượt làm theo ngày từ lịch sử cá nhân.</p></article>
+      </div>
+    </section>
+    <section class="preview" id="quiz" aria-labelledby="quiz-title">
+      <header class="hero">
+        <span class="badge">Sắp có</span>
+        <h2 id="quiz-title">Quiz tiếng Anh</h2>
+        <p>Tìm bài luyện tập, nộp câu trả lời và xem lại kết quả khi tích hợp Quiz trên web.</p>
+      </header>
+      <div class="cards">
+        <article><h3>Từ vựng và ngữ pháp</h3><p>Giới thiệu dạng câu hỏi dựa trên nội dung mà API Quiz hiện hỗ trợ.</p></article>
+        <article><h3>Câu hỏi chọn đáp án</h3><p>Bố cục dự kiến cho nội dung câu hỏi và các phương án trả lời.</p></article>
+        <article><h3>Kết quả làm bài</h3><p>Vị trí dành cho điểm, số câu đúng và giải thích sau khi nộp.</p></article>
+      </div>
+    </section>
+    <section class="preview" id="ai-feedback" aria-labelledby="ai-title">
+      <header class="hero">
+        <span class="badge">Sắp có</span>
+        <h2 id="ai-title">AI Feedback cho bài viết</h2>
+        <p>Xem cách nhận góp ý cho một đoạn văn tiếng Anh ngay trên web sau khi tính năng được tích hợp.</p>
+      </header>
+      <div class="cards">
+        <article><h3>Bài viết đã chỉnh</h3><p>Vị trí trình bày bài gốc và phiên bản được đề xuất.</p></article>
+        <article><h3>Giải thích và góp ý</h3><p>Trình bày lỗi và gợi ý cải thiện ngữ pháp, từ vựng và độ rõ ràng.</p></article>
+        <article><h3>Lịch sử bài viết</h3><p>Khu vực dành cho phản hồi trước đây của chính người học.</p></article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

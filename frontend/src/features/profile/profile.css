@@ -1,12 +1,9 @@
-.profile-settings {
-  max-width: 56rem;
-}
-
 .profile-settings__panel {
   padding: clamp(var(--space-4), 3vw, var(--space-6));
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
+  border: 1px solid var(--tracker-border);
+  border-radius: var(--tracker-radius);
   background: var(--color-surface);
+  box-shadow: var(--tracker-shadow);
 }
 
 .profile-settings__panel:focus-visible {
@@ -44,6 +41,13 @@
   margin-block-end: var(--space-1);
   color: var(--color-muted);
   font-weight: var(--font-weight-medium);
+}
+
+.profile-settings__details > div {
+  min-width: 0;
+  padding: .85rem 1rem;
+  border-radius: .8rem;
+  background: #f3f7ff;
 }
 
 .profile-settings__details dd {

@@ -1,10 +1,11 @@
 # UI dùng chung
 
-Thư mục dành cho các component được nhiều trang sử dụng, ví dụ `Button`, `FormField`, `PasswordField`, `Card` và thông báo trạng thái.
+Thư mục chứa các component nhận dữ liệu qua props. Mỗi feature quyết định khi nào tải dữ liệu, hiển thị lỗi và cho phép thao tác.
 
-- Component ở đây nhận dữ liệu qua props và không chứa logic gọi API của từng feature.
-- Layout toàn ứng dụng nằm trong `src/app/layouts/`.
-- Component chỉ dùng trong một chức năng nên đặt cùng feature đó.
-- Chỉ thêm component khi bắt đầu sử dụng; FE-02.2 chưa triển khai UI.
+- `PageBanner` cung cấp tiêu đề trang, mô tả, icon và chỗ đặt một hành động chính.
+- `ProgressDisplay` nhận phần trăm đã xác thực. Thanh tiến độ native giữ nhãn đọc được bằng công nghệ hỗ trợ. Vòng tròn minh họa cùng giá trị.
+- `LoadingState` giữ thông báo tải bằng `role="status"`. Các dòng trang trí được ẩn khỏi trình đọc màn hình.
+- `FormField` và `PasswordField` quản lý label, mô tả trường và lỗi nhập liệu cho các form đang sử dụng.
+- Dùng lớp `.tracker-button` cho CTA trên banner và `.learning-action` cho thao tác dữ liệu. Banner, card và nút dùng palette trong `shared/styles/tokens.css`.
 
-File README này giúp thư mục được lưu cùng mã nguồn khi tạo commit sau này.
+Xem [quy tắc UI-01](../../../../docs/design/UI-01.md) để chọn token và hiệu ứng.

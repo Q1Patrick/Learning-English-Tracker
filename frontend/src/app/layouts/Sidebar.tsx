@@ -57,7 +57,14 @@ export default function Sidebar({ isOpen, onNavigate }: SidebarProps) {
         <strong>Learning English<br />Tracker</strong>
       </Link>
       <nav className="app-sidebar__nav" aria-label="Điều hướng ứng dụng">
-        {navigationItems.map((item) => <NavigationItem key={item.id} item={item} onNavigate={onNavigate} />)}
+        {navigationItems.filter((item) => !item.disabled).map((item) => (
+          <NavigationItem key={item.id} item={item} onNavigate={onNavigate} />
+        ))}
+        <div className="app-sidebar__section" role="group" aria-label="Tính năng sắp có">
+          {navigationItems.filter((item) => item.disabled).map((item) => (
+            <NavigationItem key={item.id} item={item} onNavigate={onNavigate} />
+          ))}
+        </div>
         <div className="app-sidebar__section" role="group" aria-label="Tài khoản">
           {accountNavigationItems.map((item) => <NavigationItem key={item.id} item={item} onNavigate={onNavigate} />)}
         </div>
