@@ -4,7 +4,7 @@ Ngày: 14/11/2026. Source đối chiếu: `9a0e341`, branch `feat/UI/UX`.
 
 Trạng thái: đặc tả bàn giao để review trước khi code. Các quyết định sản phẩm ở mục 1 đã được người dùng xác nhận; contract Remember me/Forgot password, thiết kế theo Figma và nghiệm thu UI còn chờ. Không phải bằng chứng frontend đã triển khai.
 
-Nguồn: [mapping.md](../mapping.md), [DESIGN.md](../DESIGN.md), [API.md](API.md), `apps/accounts/`, `config/settings/base.py`.
+Nguồn: [mapping.md](../design/mapping.md), [DESIGN.md](../design/DESIGN.md), [API.md](../API.md), `apps/accounts/`, `config/settings/base.py`.
 
 ## 1. Các quyết định đã chốt
 
@@ -168,5 +168,5 @@ TV2 gửi route, hướng dẫn chạy, ảnh desktop/mobile và lỗi kèm requ
 
 1. TV1/TV2 chốt AUTH-01/AUTH-02, origin/API URL, TTL và reset callback; cập nhật mapping bằng quyết định đã review.
 2. TV4/TV2 review mobile/components/states và đối chiếu ảnh/Figma khi truy cập được.
-3. Xuất assets gốc theo [manifest](design/auth-assets/README.md).
+3. Xuất assets gốc theo [manifest](../design/auth-assets/README.md).
 4. TV2 triển khai từng màn hình; TV4 nghiệm thu theo mục7. Cập nhật TASKS/PROGRESS sau khi có approval và kết quả thực tế.

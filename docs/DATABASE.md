@@ -77,6 +77,8 @@ DB UNIQUE `unique_vocabulary_word_per_user` trên `(user, word)`. Index `vocab_u
 
 Các lựa chọn từ loại: noun, verb, adjective, adverb, phrase, phrasal_verb, other. Mastery: new, learning, familiar, mastered. Đây là model/API choices, không phải CHECK enum ở database. API trim từ, từ chối từ rỗng và trả lỗi duplicate theo user; không tự lower-case toàn bộ từ. Vì vậy không khẳng định UNIQUE này gộp mọi biến thể hoa/thường. Service/queryset luôn giới hạn dữ liệu bằng user đang đăng nhập.
 
+FE-05.4 thêm `vocabulary_vocabularyreviewschedule` và `vocabulary_vocabularyreviewhistory` liên kết với UUID từ vựng hiện hữu. Django lưu lịch đầu cùng transaction thêm từ. Xóa từ cascade lịch và lịch sử. Admin giữ chủ sở hữu cố định sau khi tạo để lịch sử tiếp tục thuộc đúng tài khoản. [ERD Review, schema, nâng cấp và rollback](qa/fe-05.4/REPORT.md)
+
 ## 4. StudySession — `learning_studysession`
 
 Mục đích: ghi nhận một hoạt động học.
@@ -189,7 +191,7 @@ Custom indexes:
 - `quiz_user_completed_idx`: `(user, -completed_at, -id)` cho lịch sử riêng và khoảng thời gian.
 - `quiz_completed_idx`: `(-completed_at, -id)` cho truy vấn thời gian toàn cục/admin.
 
-Các snapshot không có tính chất referential integrity của FK; chúng được service chép trong cùng transaction với kết quả/answers. Backend kiểm tra câu thuộc đề, choice thuộc câu, đầy đủ/mỗi câu một lần và tự tính điểm; không tin điểm client gửi. Phân tích kế hoạch truy vấn: [INDEX_REVIEW.md](INDEX_REVIEW.md). Index không phải bằng chứng tự động về tốc độ production.
+Các snapshot không có tính chất referential integrity của FK; chúng được service chép trong cùng transaction với kết quả/answers. Backend kiểm tra câu thuộc đề, choice thuộc câu, đầy đủ/mỗi câu một lần và tự tính điểm; không tin điểm client gửi. Phân tích kế hoạch truy vấn: [INDEX_REVIEW.md](database/INDEX_REVIEW.md). Index không phải bằng chứng tự động về tốc độ production.
 
 Xóa đề giữ Attempt và chuyển `quiz_id` thành NULL; không lọc các lượt đó khỏi lịch sử/thống kê chỉ vì đề nguồn mất. Xóa User cascade lịch sử của User. `completed_at` là thời điểm hoàn tất, không phải thời lượng làm bài.
 

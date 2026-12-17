@@ -2,7 +2,7 @@
 
 Ngày14/11/2026. **Manifest chuẩn bị xuất; chưa có asset gốc được export.**
 
-Source: Figma được dẫn trong [mapping.md](../../../mapping.md): https://www.figma.com/design/7Z0gBaqUE3W6tWMFcRgnUP/Untitled?node-id=18-388 .
+Source: Figma được dẫn trong [mapping.md](../mapping.md): https://www.figma.com/design/7Z0gBaqUE3W6tWMFcRgnUP/Untitled?node-id=18-388 .
 
 Figma chưa kết nối; URL không đọc được bằng web tool. Ba ảnh HomePage.png/Login.png/Register.png cũng không có trong workspace. Cần quyền đọc/export source để kiểm tra đúng layer, kích thước và quyền sử dụng; không thay bằng logo/illustration tự đoán.
 
@@ -35,4 +35,4 @@ Danh sách là checklist, không xác nhận các layer này thực sự tồn t
 - [ ] Kiểm tra SVG/raster trên mobile và desktop, alt và độ sắc nét.
 - [ ] TV2 xác nhận nhận đủ file và mapping component sử dụng.
 
-Tài liệu này chưa thay thế việc export thực tế. Đặc tả luồng/components: [TV4_HOME_AUTH_HANDOFF.md](../../TV4_HOME_AUTH_HANDOFF.md).
+Tài liệu này chưa thay thế việc export thực tế. Đặc tả luồng/components: [TV4_HOME_AUTH_HANDOFF.md](../../handover/TV4_HOME_AUTH_HANDOFF.md).

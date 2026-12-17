@@ -204,7 +204,7 @@ main.tsx → index.css → shared/styles/global.css → tokens.css
 App.tsx  → app/layouts/layouts.css
 ```
 
-`@import` phải ở đầu file CSS. Token được khai báo ở :root, layout dùng var(); không sao chép bảng màu PROPOSED cũ trong DESIGN.md đè lên giao diện đã nghiệm thu.
+`@import` phải ở đầu file CSS. Token được khai báo ở :root, layout dùng var(); không sao chép bảng màu PROPOSED cũ trong docs/design/DESIGN.md đè lên giao diện đã nghiệm thu.
 
 | Muốn chỉnh | Vị trí |
 |---|---|
@@ -333,7 +333,7 @@ Tài liệu: [React Router](https://reactrouter.com/start/declarative/routing), 
 - FE-02.7: hoàn thành giai đoạn1–7 trong phạm vi QA nền; chờ người dùng double-check, chưa tạo PR.
 - [Kết quả FE-02.7](../../docs/FE-02.7-QA.md): lint/build/dependency PASS; 81 cặp route/viewport, 18 case Header, 15 nhóm regression, 9 route zoom200% đều đạt. Source/CSS/API ngoài phạm vi giữ nguyên.
 - Các bước feature: xây nội dung từng màn hình theo Figma, auth/session thật và request theo [API](../../docs/API.md).
-- Forgot/Reset Password vẫn cần contract theo [bàn giao TV4](../../docs/TV4_HOME_AUTH_HANDOFF.md).
+- Forgot/Reset Password vẫn cần contract theo [bàn giao TV4](../../docs/handover/TV4_HOME_AUTH_HANDOFF.md).
 
 FE-03.3 local hiện có cả file tracked đã sửa và file mới untracked; lịch sử FE-02.7 bên trên có trạng thái tại thời điểm đó. Từ thư mục gốc:
 

@@ -2,6 +2,43 @@
 
 React + TypeScript + Vite. Đăng ký và đăng nhập nối Django thật. Phiên Django hỗ trợ Remember me, khôi phục sau F5, bảo vệ trang và đăng xuất phía server. Vocabulary, Daily Goals và Study Sessions hỗ trợ thêm, sửa, xóa. Dashboard đọc tiến độ thực tế theo mục tiêu hiện tại.
 
+## Thống kê
+
+Mở `/statistics` sau khi đăng nhập hoặc chọn **Thống kê** ở thanh bên. Trang hiển thị tiến độ và kỹ năng hôm nay, tổng phút từ thứ Hai, kết quả Quiz, số từ theo mức ghi nhớ và lịch sử ôn. Trên biểu đồ Quiz, chọn **7 ngày** hoặc **30 ngày** rồi bấm từng ngày hay dùng phím mũi tên. Vạch cam là điểm 0, ngày trống chưa có bài làm. Bốn chỉ số phía trên biểu đồ tính trên toàn bộ lịch sử.
+
+Dashboard có nút **Ôn tập ngay** khi còn từ đến hạn và liên kết **Xem thống kê**. Các tab cùng trình duyệt có hỗ trợ BroadcastChannel cập nhật khi xác nhận lượt Quiz hoặc lượt ôn. Có thể bấm **Cập nhật** trên trang Thống kê để đọc lại dữ liệu. [Ảnh minh chứng và lệnh chạy FE-05.8](../docs/qa/fe-05.8/REPORT.md)
+
+## Quiz
+
+Mở `/quiz` sau khi đăng nhập để chọn đề, trả lời và nộp bài cho Django chấm. `/quiz/history` hiển thị các lượt làm của tài khoản hiện tại. Khi mất phản hồi nộp bài, chọn **Thử nộp lại** trên màn hình đang mở để gửi đúng bộ câu trả lời với cùng mã nộp. Nếu đã tải lại trang, xem lịch sử để kiểm tra bài đã được lưu hay chưa. [Hợp đồng, kết quả QA và lệnh chạy lại](../docs/qa/fe-05.2/REPORT.md)
+
+## Nhắc ôn tập
+
+Sau khi đăng nhập, mở chuông trên Header để xem tổng số từ cần ôn. Số từ học hôm qua là một phần của nhóm đến hạn hôm nay. Mở thông báo giữ nguyên số từ trên chuông. Chọn **Ôn tập ngay** rồi **Bắt đầu ôn tập** để học. Khi còn từ sau 21:00 theo múi giờ hồ sơ, web nhắc trong tab đang mở hoặc khi bạn quay lại tab. Chưa hỗ trợ gửi khi đã đóng web. [Lệnh chạy QA, thử qua 21:00 và kiểm tra trên hai tab](../docs/qa/fe-05.7/REPORT.md)
+
+## Flashcard
+
+Chọn **Flashcard** trong thanh bên hoặc **Ôn tập với Flashcard** trên trang Từ vựng để mở `/vocabulary/review`. Từ mới đến hạn vào ngày hôm sau theo múi giờ hồ sơ. Bấm thẻ hoặc dùng Space hay Enter để lật thẻ. Sau khi xem nghĩa, nhấn 1–4 để chọn Again, Hard, Good hoặc Easy. Django lưu từng kết quả và tính lần ôn tiếp theo. Khi quay lại sau khi tạm dừng, bạn ôn tiếp các từ còn đến hạn. [Ảnh màn hình, tài khoản QA và cách kiểm tra](../docs/qa/fe-05.6/REPORT.md)
+
+## AI Writing Feedback
+
+Mở `/ai-feedback` sau khi đăng nhập để gửi bài viết tiếng Anh, xem bản sửa và nhận xét, rồi xem lại ở `/ai-feedback/history`. Khi trình duyệt chưa xác nhận kết quả, dùng **Thử lại bằng cùng mã gửi** hoặc mở lịch sử. Provider thật dùng cấu hình ở Django. [Kết quả QA và lệnh chạy với provider giả lập](../docs/qa/fe-05.3/REPORT.md)
+
+Để sửa bài viết của bạn, chạy Django bằng `manage.py runserver` với `OPENAI_API_KEY` và `OPENAI_MODEL` trong môi trường backend. Cờ `--mock-ai` chỉ dùng với các bài mẫu của bộ kiểm thử trình duyệt. [Lệnh chạy Django với provider thật](../docs/qa/fe-05.3/REPORT.md#chạy-web-với-provider-thật)
+
+## Đồng bộ và kiểm thử FE-05
+
+Sau khi lưu, các tab cùng origin nhận loại thay đổi qua BroadcastChannel và tự đọc lại dữ liệu bằng phiên Django. Khi quay lại tab, nhiều thay đổi của cùng một nguồn được gộp vào một lần đọc. Nếu trình duyệt chặn BroadcastChannel, mở lại trang hoặc F5 để cập nhật. Chỉ các buổi học đã ghi mới cộng phút cho mục tiêu.
+
+Tại thư mục gốc trên Windows, dùng Node và môi trường Python đã cài của dự án. Mỗi ca dùng cổng loopback và SQLite QA riêng trong Temp. Script tắt hai server khi kết thúc, giữ lại dữ liệu QA và không gọi AI có phí. Ca Writing kiểm tra nút sao chép nên có thể thay đổi nội dung clipboard.
+
+```powershell
+npm.cmd --prefix frontend run build
+.\.venv\Scripts\python.exe -B frontend/scripts/verify-fe05.py --browser chrome --case integration
+```
+
+Bỏ `--case integration` để chạy cả 18 bộ. Dùng `--group advanced` cho sáu bộ FE-05 hoặc `--group regression` cho FE-03 và FE-04. Chọn `--browser edge` để chạy trên Edge. Ca integration tự chạy 12 kiểm tra API qua Vite. [Chi tiết luồng dữ liệu](../docs/qa/fe-05.9/REPORT.md) · [Kết quả và giới hạn](../docs/qa/fe-05.10/REPORT.md)
+
 ## Bàn giao FE-04
 
 Sau khi đăng nhập, mở `/vocabulary` để tìm và quản lý từ vựng, `/study-sessions` để ghi buổi học, `/goals` để đặt mục tiêu và `/dashboard` để xem tiến độ. Phần trăm nằm ở dòng **Hoàn thành mục tiêu**. Dashboard tải lại số liệu khi mở lại trang hoặc F5. Số phút hôm nay tính theo ngày và múi giờ hồ sơ.
@@ -111,7 +148,7 @@ Xem [tổng hợp kết quả](../docs/qa/fe-03.2/verification-summary.json), [H
 
 ## FE-03.3 — Register với API thật
 
-Register A theo quyết định D-01 trong [bàn giao TV4](../docs/TV4_HOME_AUTH_HANDOFF.md): chỉ có `email`, `password`, `password_confirm`. Full name, English level và Learning goal thuộc bước Profile sau này. Request là `POST /api/v1/auth/register/`; thành công HTTP201 chuyển sang `/login` kèm thông báo. Register không cấp JWT, không tự đăng nhập và không lưu thông tin đăng ký vào Web Storage/history.
+Register A theo quyết định D-01 trong [bàn giao TV4](../docs/handover/TV4_HOME_AUTH_HANDOFF.md): chỉ có `email`, `password`, `password_confirm`. Full name, English level và Learning goal thuộc bước Profile sau này. Request là `POST /api/v1/auth/register/`; thành công HTTP201 chuyển sang `/login` kèm thông báo. Register không cấp JWT, không tự đăng nhập và không lưu thông tin đăng ký vào Web Storage/history.
 
 ### Cách chạy để double-check
 

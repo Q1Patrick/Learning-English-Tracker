@@ -22,7 +22,7 @@
 | Trình duyệt | [check-integration-browser.mjs](../../../frontend/scripts/check-integration-browser.mjs), [check-learning-security.mjs](../../../frontend/scripts/check-learning-security.mjs), [check-goals-browser.mjs](../../../frontend/scripts/check-goals-browser.mjs) kiểm tra liên màn hình, header và hồi quy |
 | Ảnh | [capture-qa.mjs](../../../frontend/scripts/capture-qa.mjs) dùng chung cho Flashcard, chuông, Thống kê và tích hợp |
 | Sản phẩm | [Báo cáo FE-05.9](../fe-05.9/REPORT.md) liệt kê thay đổi React, client HTTP, phiên, view Django và kiểm thử |
-| Tài liệu | [README](../../../README.md), [hướng dẫn frontend](../../../frontend/README.md), [API](../../API.md), [TASKS](../../../TASKS.md), [PROGRESS](../../../PROGRESS.md), [mô tả PR](PR.md) |
+| Tài liệu | [README](../../../README.md), [hướng dẫn frontend](../../../frontend/README.md), [API](../../API.md), [TASKS](../../internal/TASKS.md), [PROGRESS](../../internal/PROGRESS.md), [mô tả PR](PR.md) |
 
 ## 4. API
 

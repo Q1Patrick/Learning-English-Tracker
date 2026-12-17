@@ -4,7 +4,7 @@
 > **Mục tiêu:** Bản đặc tả có thể bàn giao cho người thiết kế và TV2/Frontend AI Agent; không khẳng định các mockup đã được dựng hay giao diện đã kết nối API.  
 > **Ngày:** 11/11/2026.
 
-Đặc tả đang triển khai cho giao diện React nằm trong [UI-01 · Design System và chuyển động](docs/design/UI-01.md).
+Đặc tả đang triển khai cho giao diện React nằm trong [UI-01 · Design System và chuyển động](UI-01.md).
 
 ## 1. Nguyên tắc trải nghiệm
 
@@ -184,4 +184,4 @@ Tên component là gợi ý, framework (React hay templates) vẫn chờ quyết
 - [ ] Screen specs kèm acceptance criteria.
 - [ ] Nếu có Figma: gắn link artifact được tạo thật; không ghi link giả.
 
-**Tài liệu liên quan:** [PRD.md](PRD.md), [ARCHITECTURE.md](ARCHITECTURE.md), [TASKS.md](TASKS.md).
+**Tài liệu liên quan:** [PRD.md](../PRD.md), [ARCHITECTURE.md](../ARCHITECTURE.md), [TASKS.md](../internal/TASKS.md).

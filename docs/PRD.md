@@ -155,4 +155,4 @@ Chỉ gọi **MVP Ready** khi: user đăng nhập, từ vựng/buổi học/mụ
 4. Có cần email verification end-to-end không? Hiện có field `is_email_verified`, chưa xác minh workflow gửi email.
 5. Dùng `main` làm baseline hay đồng bộ lại `develop`? Cần kiểm tra lịch sử và thỏa thuận team.
 
-**Tham chiếu:** [ARCHITECTURE.md](ARCHITECTURE.md) · [DESIGN.md](DESIGN.md) · [RULES.md](RULES.md) · [TASKS.md](TASKS.md) · [PROGRESS.md](PROGRESS.md).
+**Tham chiếu:** [ARCHITECTURE.md](ARCHITECTURE.md) · [DESIGN.md](design/DESIGN.md) · [RULES.md](internal/RULES.md) · [TASKS.md](internal/TASKS.md) · [PROGRESS.md](internal/PROGRESS.md).
