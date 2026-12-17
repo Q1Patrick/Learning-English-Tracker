@@ -176,13 +176,13 @@ Không giả định mọi lỗi **400** đều có code `validation_error`, ho�
 
 ## 8. Nguồn đối chiếu
 
-- [API v1](docs/API.md)
-- [Accounts URL routes](apps/accounts/urls.py)
-- [Accounts serializers](apps/accounts/serializers.py)
-- [Accounts views và response](apps/accounts/views.py)
-- [User và UserProfile models](apps/accounts/models.py)
-- [Cấu hình JWT](config/settings/base.py)
-- [Cấu trúc lỗi DRF](common/exceptions.py)
+- [API v1](../API.md)
+- [Accounts URL routes](../../apps/accounts/urls.py)
+- [Accounts serializers](../../apps/accounts/serializers.py)
+- [Accounts views và response](../../apps/accounts/views.py)
+- [User và UserProfile models](../../apps/accounts/models.py)
+- [Cấu hình JWT](../../config/settings/base.py)
+- [Cấu trúc lỗi DRF](../../common/exceptions.py)
 - [Design specifications và checklist TV4 → TV2](DESIGN.md)
 
 Phạm vi tác vụ tạo tài liệu: chỉ thêm `mapping.md`; không thay đổi API, frontend, database hoặc các file kế hoạch khác. Không commit hoặc push trong tác vụ này.

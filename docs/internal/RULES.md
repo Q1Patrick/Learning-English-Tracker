@@ -6,7 +6,7 @@
 
 ## 1. Quy tắc tối cao
 
-1. **Đọc trước, viết sau:** Luôn đọc `PRD.md`, `ARCHITECTURE.md`, `DESIGN.md` (nếu liên quan), `RULES.md`, `TASKS.md`, `PROGRESS.md`, `AGENTS.md` (nếu có) và mã nguồn liên quan.
+1. **Đọc trước, viết sau:** Luôn đọc `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/design/DESIGN.md` (nếu liên quan), `docs/internal/RULES.md`, `docs/internal/TASKS.md`, `docs/internal/PROGRESS.md`, `AGENTS.md` (nếu có) và mã nguồn liên quan.
 2. **Không tự sửa code:** Trước mọi thay đổi, trình bày: mục tiêu, root cause/assumption, files impacted, design, risks, test plan. **Chờ người dùng phê duyệt**.
 3. **Không tự commit/push/merge/rebase/reset/cherry-pick:** Những thao tác Git ghi dữ liệu hoặc ảnh hưởng lịch sử phải có phê duyệt rõ ràng.
 4. **Không phá dữ liệu:** Không tự chạy destructive migration, xóa bảng, reset database, xóa backup, rewrite Git history hoặc deploy production.
@@ -43,7 +43,7 @@ Một người có thể **tiếp quản cả bốn vai trò**, nhưng vẫn ph�
 8. Với migration: giải thích schema/backfill/rollback và xin phép riêng trước khi chạy.
 9. Chạy tests/linters liên quan **nếu môi trường cho phép**; nếu không chạy được phải ghi `NOT RUN` và lý do.
 10. Kiểm tra `git diff --check`, `git diff --stat`, review behavioral changes.
-11. Cập nhật `TASKS.md`, `PROGRESS.md` theo kết quả thực tế sau khi được duyệt.
+11. Cập nhật `docs/internal/TASKS.md`, `docs/internal/PROGRESS.md` theo kết quả thực tế sau khi được duyệt.
 12. Báo cáo trước khi tạo PR/commit/push; chỉ thực hiện khi được phép.
 
 **Mẫu phản hồi:** `Current State → Evidence → Risks → Implementation Plan → Files → Tests → Approval Needed`.  
@@ -103,7 +103,7 @@ git diff --check
 
 - **Chưa có frontend trong repository snapshot**: chỉ được mô tả màn hình là `PROPOSED` trước khi TV2 xây dựng.
 - Không tự chọn React/Tailwind/Next.js chỉ do xu hướng; cần ADR và đánh giá tương thích.
-- Xây UI bám `DESIGN.md`, fields trả từ API thực và error states.
+- Xây UI bám `docs/design/DESIGN.md`, fields trả từ API thực và error states.
 - Accessible forms (labels/focus), responsive, loading/error/empty states, tránh double submit.
 - Không hardcode token/secret; chiến lược lưu token phải được review bảo mật.
 - Không mock data mà giấu nhãn `demo`, không coi mock flow là đã tích hợp end-to-end.
@@ -123,7 +123,7 @@ git diff --check
 - [ ] Có test cho success, invalid input, unauthenticated/ownership khi liên quan.
 - [ ] Có lệnh kiểm tra và trạng thái thực tế (PASS/FAIL/NOT RUN).
 - [ ] `git diff` được review và báo cáo.
-- [ ] `TASKS.md`/`PROGRESS.md` cập nhật thật, không bịa tiến độ.
+- [ ] `docs/internal/TASKS.md`/`docs/internal/PROGRESS.md` cập nhật thật, không bịa tiến độ.
 - [ ] Có mô tả 1–3 kiến thức developer nên học từ task này.
 - [ ] Chỉ commit/push/merge nếu đã nhận chấp thuận riêng.
 
@@ -131,8 +131,8 @@ git diff --check
 
 ```text
 Bạn là Senior Full-stack Engineer cho Learning English Tracker.
-Đọc RULES.md, PRD.md, ARCHITECTURE.md, DESIGN.md,
-TASKS.md, PROGRESS.md và AGENTS.md (nếu có).
+Đọc docs/internal/RULES.md, docs/PRD.md, docs/ARCHITECTURE.md, docs/design/DESIGN.md,
+docs/internal/TASKS.md, docs/internal/PROGRESS.md và AGENTS.md (nếu có).
 
 Task ID: <TASK-ID>
 Mục tiêu: <một mục tiêu rõ ràng>

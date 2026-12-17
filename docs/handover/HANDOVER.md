@@ -8,11 +8,11 @@ STATUS: In Review
 
 ## 2. Các file đã đọc
 
-AGENTS.md, IMPLEMENTATION_PLAN.md, cấu hình/dependency/CI, các URL/view/serializer/model/migration/test thuộc accounts, learning, goals, statistic, vocabulary, ai_feedback và quizzes. Đã đối chiếu Git state, lịch sử và diff, kiểm tra các file mới chưa được Git theo dõi.
+AGENTS.md, docs/project/IMPLEMENTATION_PLAN.md, cấu hình/dependency/CI, các URL/view/serializer/model/migration/test thuộc accounts, learning, goals, statistic, vocabulary, ai_feedback và quizzes. Đã đối chiếu Git state, lịch sử và diff, kiểm tra các file mới chưa được Git theo dõi.
 
 ## 3. Kế hoạch và phạm vi được duyệt
 
-Nguồn phê duyệt là yêu cầu của người dùng thực hiện IMPLEMENTATION_PLAN.md và bàn giao lệnh kiểm tra trước commit. Công việc bao gồm sửa API, cấu hình, logging, AI, quiz, test, migrations, CI và tài liệu; ngoài phạm vi là frontend, đổi database, nâng framework major, live AI, deployment và Git publishing.
+Nguồn phê duyệt là yêu cầu của người dùng thực hiện docs/project/IMPLEMENTATION_PLAN.md và bàn giao lệnh kiểm tra trước commit. Công việc bao gồm sửa API, cấu hình, logging, AI, quiz, test, migrations, CI và tài liệu; ngoài phạm vi là frontend, đổi database, nâng framework major, live AI, deployment và Git publishing.
 
 | Workstream | Owner | Deliverables | Trạng thái |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Danh sách dưới đây gồm công việc local đầu vào được giữ và
 - `.env.example`
 - `.github/workflows/django.yml`
 - `.gitignore`
-- `IMPLEMENTATION_PLAN.md`
+- `docs/project/IMPLEMENTATION_PLAN.md`
 - `README.md`
 - `apps/accounts/admin.py`
 - `apps/accounts/apps.py`

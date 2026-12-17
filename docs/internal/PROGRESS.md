@@ -105,7 +105,7 @@ Copy block dưới đây để nối vào file; **chỉ điền kết quả th�
 - Chỉ chuyển `DONE` khi acceptance criteria pass và được review. Test không chạy phải ghi `NOT RUN`.
 - Các file Markdown mới có thể đặt ở root repo, nhưng chỉ commit/push khi được chủ dự án phê duyệt.
 
-**Links:** [TASKS.md](TASKS.md) · [RULES.md](RULES.md) · [ARCHITECTURE.md](ARCHITECTURE.md).
+**Links:** [TASKS.md](TASKS.md) · [RULES.md](RULES.md) · [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 ## 8. Cập nhật local 18/11/2026 — FE-02.7, giai đoạn5–7
 
@@ -114,7 +114,7 @@ Copy block dưới đây để nối vào file; **chỉ điền kết quả th�
 - **GĐ5 — DONE:** Phân loại MENU-01, CLICK-01, ROUTE-01, TITLE-01; tách RESIZE-01 chưa tái hiện khỏi lỗi xác nhận, ghi Low/dependency cho FE-03.
 - **GĐ6 — DONE sau review kỹ thuật:** Đóng menu khi pathname đổi (Back/Forward), giữ hành vi modified-click của Link, alias `/daily-goals` replace về `/goals` giữ query/hash, cập nhật title tab. Có chú thích tại logic navigation/state; giữ Header/CSS/SVG và feature placeholders.
 - **Source sửa:** `App.tsx`, `app/AppRouter.tsx`, `layouts/MainLayout.tsx`, `layouts/Header.tsx`, `layouts/Sidebar.tsx`; thêm `app/pageTitles.ts`, `layouts/navigationEvents.ts` (đều trong frontend/src).
-- **GĐ7 — DONE báo cáo:** Cập nhật hai README frontend, TASKS/PROGRESS, [FE-02.7-QA.md](docs/FE-02.7-QA.md) và [minh chứng](docs/qa/fe-02.7/README.md). Có lệnh double-check từng giai đoạn và patch source để review dù file untracked.
+- **GĐ7 — DONE báo cáo:** Cập nhật hai README frontend, TASKS/PROGRESS, [FE-02.7-QA.md](../FE-02.7-QA.md) và [minh chứng](../qa/fe-02.7/README.md). Có lệnh double-check từng giai đoạn và patch source để review dù file untracked.
 - **Commands run:** `npm.cmd run lint` → PASS; `npm.cmd run build` → PASS (TypeScript + Vite, JS288.33kB/gzip90.14kB, CSS10.76kB/gzip2.67kB); `npm.cmd ls --depth=0` → PASS. Không cài package, không đổi dependency/lock.
 - **Browser QA sau sửa:** 81/81 cặp route/viewport, 18/18 case Header, 15/15 nhóm regression và 9/9 route native zoom200% PASS. Baseline không exception/error/warning, request lỗi hoặc private API call. Ảnh desktop trước–sau trùng byte trong cùng môi trường QA; không suy ra mọi thiết bị đều khớp pixel.
 - **Review:** Hai lượt review source độc lập không phát hiện blocker; kết quả tương tác được kiểm tra thêm trong Chrome thật. QA bằng Node/CDP có sẵn, chưa cài test framework/script test vào project.
@@ -131,7 +131,7 @@ Copy block dưới đây để nối vào file; **chỉ điền kết quả th�
 - **Actual checks:** Django check với config.settings.test PASS; 12/12 API checks PASS (9 request HTTP thật qua Vite +3 kiểm tra local); Chrome15 checks PASS (9 client checks +6 layout smoke ở375/1487px); lint/build PASS.
 - **Runtime:** Dùng Python3.12.10/.venv và requirements đã có. Django server kiểm tra dùng database :memory:, không chạy migration hoặc tạo user/token. Cảnh báo unapplied migrations là dự kiến cho smoke probes, không phải bằng chứng auth/database thật đã sẵn sàng.
 - **Scope:** Không sửa backend, CSS, asset, component trang, routing hoặc lockfile. Không thêm test framework/dependency frontend, không tạo mock response/server hoặc dữ liệu học tập.
-- **Evidence:** [tổng hợp kết quả](docs/qa/fe-03.2/verification-summary.json), [HTTP](docs/qa/fe-03.2/http-results.json), [browser](docs/qa/fe-03.2/browser-results.json), ảnh trong cùng thư mục.
+- **Evidence:** [tổng hợp kết quả](../qa/fe-03.2/verification-summary.json), [HTTP](../qa/fe-03.2/http-results.json), [browser](../qa/fe-03.2/browser-results.json), ảnh trong cùng thư mục.
 - **Limits:** Auth thành công/Bearer hợp lệ/refresh/profile chưa kiểm tra ở task này; HTTP204/205 và JSON success bị hỏng chưa có endpoint phù hợp để kiểm tra thật.
 - **Status:** FE-03.2 hoàn thành kỹ thuật, chờ người dùng nghiệm thu. FE-03.3+ chưa triển khai; session/Remember me/reset cần contract TV1. Chưa stage/commit/push/tạo PR/merge/deploy.
 
@@ -146,7 +146,7 @@ Copy block dưới đây để nối vào file; **chỉ điền kết quả th�
 - **Actual commands:** `npm.cmd --prefix frontend run lint` và `build` PASS; `manage.py test tests.test_authentication --settings=config.settings.test --noinput`8/8 PASS; `check:api`12/12 PASS (9 HTTP,3 local), không `--save` để giữ evidence FE-03.2. Ruff ba Python helper PASS; QA schema/system check PASS; inspector integrity/FK/counts PASS.
 - **Browser:** Chrome thật + React + Django thật28/28 checks PASS: required/email/confirmation, independent toggles,400 field/non_field/duplicate, offline/retry, abort,201, một POST khi submit lặp,3-key payload không credential, storage/history không chứa thông tin đăng ký, profile/user/PBKDF2/normalization/PW spaces, ARIA/focus, widths320/375/768/900/901/1024/1366/1556 và native zoom200%. Không exception JS. Không suy ra28 HTTP request từ28 checks.
 - **Review:** Hai review source độc lập; sửa confirmation error cũ khi Password đổi, đưa live status ra ngoài aria-busy form và tăng specificity cho h1 để giữ màu/kích thước theo ảnh. Final review không phát hiện blocker. Font chưa bundle Inter, minh họa lossless618.69kB; mobile ẩn trang trí nhưng chưa khẳng định không tải asset trên mọi browser.
-- **Evidence:** [tổng hợp](docs/qa/fe-03.3/verification-summary.json), [28 checks](docs/qa/fe-03.3/browser-results.json), [scope](docs/qa/fe-03.3/scope-check.json), ảnh desktop/mobile/required/success/zoom cùng thư mục. [README](frontend/README.md#fe-033--register-với-api-thật) có hai terminal commands, checklist và file map.
+- **Evidence:** [tổng hợp](../qa/fe-03.3/verification-summary.json), [28 checks](../qa/fe-03.3/browser-results.json), [scope](../qa/fe-03.3/scope-check.json), ảnh desktop/mobile/required/success/zoom cùng thư mục. [README](../../frontend/README.md#fe-033--register-với-api-thật) có hai terminal commands, checklist và file map.
 - **Limits / scope:** Chưa kiểm tra UI với5xx/success JSON hỏng, screen reader thực tế, Safari/Firefox/cảm ứng hoặc hosting. Không sửa backend source, endpoint, CORS/JWT, FE-03.2 client/proxy/package, lockfile, routes hoặc global/layout CSS. Không tạo mock response/dữ liệu học tập.
 - **Status:** FE-03.3 DONE kỹ thuật sau review, **REVIEW chờ người dùng double-check**. Các server/browser QA do agent mở sẽ được dừng sau kiểm chứng; database QA giữ lại trong Temp. Chưa stage/commit/push/tạo PR/merge/deploy. Nhật ký local không tự được đưa lên Git.
 - **Next:** FE-03.4 Login; session/Remember/reset cần chốt contract với TV1, Profile theo Register A. Không tự mở rộng task hiện tại.
@@ -163,7 +163,7 @@ Copy block dưới đây để nối vào file; **chỉ điền kết quả th�
 - **Actual tests:** Lint/build PASS; Ruff source/helper đã sửa PASS.17 Django tests PASS dưới config.settings.test, memory DB được tạo/hủy riêng. Chrome32 checks luồng chuẩn/layout/accessibility PASS; sau restart backend thêm7 checks khoảng trắng PASS. Tổng39, không coi39checks là39 HTTP request.
 - **Browser evidence:** Required/email validation, actual401/201/200, offline/abort, loading/lock, Register→Login notice, onePOST doubleSubmit, RAM handoff, Bearer GET me cùng user, storage/history/URL không credential, reload behavior đúng ranh giới. Native zoom200%, Tab order, accessibility tree và viewport320/375/768/900/901/1024/1280/1366/1556 PASS. Không JS exception.
 - **QA data:** `fe034-final` có2 user/profile thật tạo bằng UI, PBKDF2 và password spaces được kiểm tra riêng. `fe034-review` giữ dữ liệu điều tra trước fix. `manual` của người dùng kiểm tra vẫn1 user/1 profile, không đọc danh tính/mật khẩu hoặc chỉnh dữ liệu. Learner DB không bị dùng; chưa tạo dữ liệu học tập/mock server.
-- **Evidence / guide:** [tổng hợp](docs/qa/fe-03.4/verification-summary.json), [browser32](docs/qa/fe-03.4/browser-results.json), [password7](docs/qa/fe-03.4/password-whitespace-results.json), [backend17](docs/qa/fe-03.4/backend-tests.txt), [scope](docs/qa/fe-03.4/scope-check.json), ảnh cùng thư mục; [double-check](frontend/README.md#fe-034--login-ui-và-api-thật). Cần restart Django manual đang dùng --noreload để nhận fix.
+- **Evidence / guide:** [tổng hợp](../qa/fe-03.4/verification-summary.json), [browser32](../qa/fe-03.4/browser-results.json), [password7](../qa/fe-03.4/password-whitespace-results.json), [backend17](../qa/fe-03.4/backend-tests.txt), [scope](../qa/fe-03.4/scope-check.json), ảnh cùng thư mục; [double-check](../../frontend/README.md#fe-034--login-ui-và-api-thật). Cần restart Django manual đang dùng --noreload để nhận fix.
 - **Limits:** Chưa test screen reader thực tế/Firefox/Safari/touch hoặc UI5xx/JSON success hỏng; chưa có phiên bền vững/guards/refresh/logout/Profile hoặc deploy. Không thêm dependency frontend/lockfile, backend API hoặc migration.
 - **Status:** FE-03.4 DONE kỹ thuật sau review; **REVIEW chờ người dùng double-check**. Server/browser riêng do agent mở được dừng sau QA; DB QA giữ trong Temp. Chưa stage/commit/push/tạo PR/merge/deploy.
 - **Next:** FE-03.5 chốt session policy với TV1 và xây AuthContext từ RAM handoff hiện tại; Remember/reset vẫn cần contract.
@@ -180,7 +180,7 @@ Copy block dưới đây để nối vào file; **chỉ điền kết quả th�
 - **Actual checks:** pipcheck/Rufflint+format/Djangocheck/migrationdrift/fresh disposablemigrations/productioncheck/WSGI-ASGI PASS. Focused37 auth/session tests là subset của248. Frontendlint/build PASS. Chrome57 checks trên bản cuối:42 session/security và15 concurrency/accessibility, nativezoom200%,320px/44px targets.
 - **Browser proof:** F5 user đúng, cookie HttpOnly không đọc qua document.cookie, noWebStorage/JWT, CSRF missing/wrong/Origin403, oldcookie401 afterserverLogout, A/B ownership404 và forgedowner bị bỏ qua. Offline unavailable rồi retry, server idle/absolute bằng già hóa marker chỉ trong QA DB, queued abortedLogin/Logout và simultaneous two-tab WebLock. Không mock API; screenshot auth chỉ làm mờ email QA.
 - **QA data:** Instance fe035-final chứa3 user/profile tạo qua Register thật và2 study-session QA qua API. fe035-review giữ lượt thử trước. Các key/session ID/password chỉ trong RAM/Temp; không đưa vào Git, lệnh argv hoặc artifact. manual/learner DB không sửa. Không áp migration vào dữ liệu học tập thật.
-- **Evidence:** [summary](docs/qa/fe-03.5/verification-summary.json), [42 checks](docs/qa/fe-03.5/browser-results.json), [15 checks](docs/qa/fe-03.5/concurrency-results.json), [fullverify](docs/qa/fe-03.5/full-verification.txt), [upgrade](docs/qa/fe-03.5/upgrade-results.json), [scope](docs/qa/fe-03.5/scope-check.json); [lệnh double-check](frontend/README.md#fe-035--authcontext-và-django-session-phía-server).
+- **Evidence:** [summary](../qa/fe-03.5/verification-summary.json), [42 checks](../qa/fe-03.5/browser-results.json), [15 checks](../qa/fe-03.5/concurrency-results.json), [fullverify](../qa/fe-03.5/full-verification.txt), [upgrade](../qa/fe-03.5/upgrade-results.json), [scope](../qa/fe-03.5/scope-check.json); [lệnh double-check](../../frontend/README.md#fe-035--authcontext-và-django-session-phía-server).
 - **Limits:** Không productionTLS/deploy, screenreader thật/Firefox/Safari/touch hoặc mã hóa DB/backup. LegacyJWT chưa có global revocation/rate-limit mới; Logout session không revoke JWT hoặc session độc lập ở thiết bị khác. WebLocks không có thì fallback queue trong tab + recheck. Không gọi là đã chống được mọi tấn công.
 - **Status:** FE-03.5 DONE kỹ thuật sau review, REVIEW chờ người dùng double-check. Server/browser QA riêng được dừng sau kiểm chứng; DB QA giữ ởTemp. Không stage/commit/push/tạo PR/merge/deploy. Tiếp theo FE-03.6 Protected Routes dùng các trạng thái mới.
 
@@ -188,31 +188,31 @@ Copy block dưới đây để nối vào file; **chỉ điền kết quả th�
 
 - Guard dùng AuthState của FE-03.5 trước khi mount MainLayout và năm trang học. Login khôi phục URL nội bộ gồm query/hash, với Dashboard là đích mặc định. Logout tiếp tục chạy khi layout được tháo và Django xác nhận kết quả trước khi guard điều hướng.
 - QA local PASS: lint, build, `git diff --check`, 37 test Django auth/session, 15 assertion đích Login và 28 kiểm tra Chrome với Django thật. Các kiểm tra trình duyệt bao gồm F5, alias, Logout trên hai tab, hết phiên, backend dừng và khởi động lại, cùng thao tác Thử lại bằng bàn phím. Database QA chạy riêng trong Temp.
-- DONE kỹ thuật, chờ người dùng double-check. [Lệnh và checklist](frontend/README.md#fe-036--protected-routes).
+- DONE kỹ thuật, chờ người dùng double-check. [Lệnh và checklist](../../frontend/README.md#fe-036--protected-routes).
 
 ## 14. FE-03.7 — Phiên hết hạn và Logout
 
 - Tái hiện được việc trình duyệt vẫn chờ trên 9 giây khi phản hồi GET kiểm tra phiên bị giữ lại. GET giờ có giới hạn chờ 8 giây và dùng trạng thái `unavailable` để hiện nút Thử lại. Các lần hủy do điều hướng và các thao tác POST vẫn do coordinator quản lý.
 - Runner QA hỗ trợ thời hạn idle ngắn cho database Temp có tên riêng. Lint, build, Ruff, 37 test Django auth/session/JWT và 9 kiểm tra Chrome với Django thật đều PASS. Chrome xác nhận tự hết phiên không F5, khôi phục sau lỗi mạng, Logout hai tab và hai kết quả mất kết nối khác nhau trước và sau khi Django xử lý POST.
-- DONE kỹ thuật, chờ người dùng double-check. [Lệnh và kết quả mong đợi](frontend/README.md#fe-037--phiên-hết-hạn-và-logout).
+- DONE kỹ thuật, chờ người dùng double-check. [Lệnh và kết quả mong đợi](../../frontend/README.md#fe-037--phiên-hết-hạn-và-logout).
 
 ## 15. FE-03.8 — Current User & Profile
 
 - Trang `/profile` lấy dữ liệu thật từ `GET /api/v1/auth/me/` qua phiên Django. Adapter kiểm tra JSON và đối chiếu ID với AuthProvider. Layout dùng CSS theo lưới linh hoạt; trường trống và tài khoản cũ chưa có profile có thông báo riêng. Lỗi `401` hoặc ID lệch dẫn tới nút Kiểm tra phiên; lỗi tải có Thử lại và mã hỗ trợ khi API trả mã. GET có giới hạn chờ 8 giây.
 - Khi đổi tài khoản, `key` xóa trạng thái trang trước khi tải. Khi rời trang, effect hủy request cũ. Phạm vi là xem hồ sơ; API Django và quyền truy cập giữ contract FE-03.7.
 - Lint, build, `git diff --check`, 45 test Django và 13 kiểm tra Chrome với Django thật đều PASS. Có F5, tài khoản cũ không có profile, hai tài khoản, hủy request, tải quá hạn, lỗi mạng/Thử lại bằng bàn phím, `401` và chiều rộng 320 px. Database QA lưu riêng trong Temp.
-- DONE kỹ thuật, chờ người dùng double-check. [Lệnh và checklist](frontend/README.md#fe-038--xem-hồ-sơ-từ-django).
+- DONE kỹ thuật, chờ người dùng double-check. [Lệnh và checklist](../../frontend/README.md#fe-038--xem-hồ-sơ-từ-django).
 
 ## 16. FE-03.9 — Kiểm thử và review xác thực
 
 - Lint/build, `git diff --check`, 248 test Django (96% coverage), 45 test tập trung, 12 kiểm tra API client và 32 kiểm tra chức năng Chrome đều PASS. 14 kiểm tra Django APIClient bổ sung xác nhận bốn API FE-04 hoạt động với cookie session và tách quyền dữ liệu. Kiểm thử dùng database QA riêng.
 - Hai phát hiện đã xác nhận trong kiểm thử có kiểm soát: thiếu `AbortSignal.any` làm guard không tải được phiên, và Logout giữ trạng thái chờ khi phản hồi bị giữ hơn 9 giây. Đề xuất và giới hạn kiểm thử nằm trong báo cáo.
-- FE-03.9 hoàn tất kiểm thử/báo cáo; nghiệm thu FE-03 ở REVIEW. FE-04 có thể bắt đầu phần đọc. Phần ghi cần bổ sung thao tác gửi CSRF dùng chung. [Báo cáo, checklist và double-check](docs/qa/fe-03.9/REPORT.md).
+- FE-03.9 hoàn tất kiểm thử/báo cáo; nghiệm thu FE-03 ở REVIEW. FE-04 có thể bắt đầu phần đọc. Phần ghi cần bổ sung thao tác gửi CSRF dùng chung. [Báo cáo, checklist và double-check](../qa/fe-03.9/REPORT.md).
 
 ## 17. Ngày 03/12/2026 — Nghiệm thu kỹ thuật FE-03
 
 - `COMP-01` và `OUT-03` đã PASS trên Chrome và Edge với bundle production phục vụ local. Kiểm lại đăng ký, đăng nhập, các route riêng, F5, hai tài khoản, Profile quá hạn, Logout trên hai tab, thử lại sau lỗi mạng và tự hết phiên.
-- `scripts/verify.py` PASS với 248 test và coverage 96%. Frontend lint/build và 12 kiểm tra API client PASS. Mức trình duyệt mục tiêu và giới hạn QA được ghi trong [biên bản nghiệm thu](docs/qa/fe-03.9/ACCEPTANCE.md).
+- `scripts/verify.py` PASS với 248 test và coverage 96%. Frontend lint/build và 12 kiểm tra API client PASS. Mức trình duyệt mục tiêu và giới hạn QA được ghi trong [biên bản nghiệm thu](../qa/fe-03.9/ACCEPTANCE.md).
 - FE-03 **đạt nghiệm thu kỹ thuật local**. Nhiệm vụ kế tiếp là [FE-04.1](TASKS.md#11-fe-041--dữ-liệu-thật-cho-vocabulary-và-dashboard), tải dữ liệu thật cho Vocabulary và Dashboard.
 
 ## 18. Ngày 03/12/2026 — FE-04.1 Vocabulary và Dashboard
@@ -220,62 +220,114 @@ Copy block dưới đây để nối vào file; **chỉ điền kết quả th�
 - Vocabulary nối API Django, phân trang 20 mục theo URL và hỗ trợ quay về trang 1 khi trang đã lưu không còn tồn tại. Dashboard hiển thị ngày theo múi giờ hồ sơ, mục tiêu và tiến độ ngày, số phiên và tổng phút tuần.
 - Hai màn hình bỏ request cũ khi phiên, tài khoản hoặc trang thay đổi. `401` yêu cầu AuthProvider kiểm tra lại phiên để guard điều hướng. Tài khoản trống và lỗi tải có phản hồi riêng.
 - 5 nhóm FE-04.1 PASS trên mỗi trình duyệt Chrome 158 và Edge 158. 8 nhóm FE-03 PASS trên Chrome. Lint/build, 12 kiểm tra API và 248 test backend PASS. Dữ liệu kiểm thử nằm trong database QA riêng.
-- FE-04.1 **DONE kỹ thuật local, chờ double-check**. [Báo cáo và lệnh PowerShell](docs/qa/fe-04.1/REPORT.md).
+- FE-04.1 **DONE kỹ thuật local, chờ double-check**. [Báo cáo và lệnh PowerShell](../qa/fe-04.1/REPORT.md).
 
 ## 19. Ngày 08/12/2026 — FE-04.2 Quản lý từ vựng
 
 - Vocabulary có form thêm/sửa, xác nhận xóa, lỗi trùng từ và tải lại trang đúng sau khi lưu. Lệnh ghi qua phiên Django dùng CSRF mới và kiểm tra tài khoản trước khi gửi.
 - Đã thử với hai tài khoản QA riêng, gồm hết phiên trước khi gửi, Django từ chối CSRF, mất phản hồi sau khi tạo, và xóa mục cuối của trang cuối. Kết quả kiểm thử và giới hạn được ghi trong báo cáo.
-- FE-04.2 **DONE — người dùng đã xác nhận kiểm thử thành công**. [Lệnh PowerShell và giải thích file thay đổi](docs/qa/fe-04.2/REPORT.md).
+- FE-04.2 **DONE — người dùng đã xác nhận kiểm thử thành công**. [Lệnh PowerShell và giải thích file thay đổi](../qa/fe-04.2/REPORT.md).
 
 ## 20. Ngày 08/12/2026 — FE-04.3 Mục tiêu theo ngày và Dashboard
 
 - Goals đọc, thêm, sửa và xóa dữ liệu thật qua phiên Django. Hỗ trợ phân trang URL, lỗi trùng ngày và tải lại khi kết quả lưu chưa rõ.
 - Chrome và Edge đều PASS. Với 25 phút đã học, Dashboard khớp các mốc 30 → 40 → 50 phút và quay về 30 phút khi xóa mục tiêu hôm nay. Mục tiêu ngày cũ không đổi tiến độ ngày hiện tại.
-- FE-04.3 **DONE kỹ thuật local, chờ double-check**. [Báo cáo và lệnh chạy lại](docs/qa/fe-04.3/REPORT.md).
+- FE-04.3 **DONE kỹ thuật local, chờ double-check**. [Báo cáo và lệnh chạy lại](../qa/fe-04.3/REPORT.md).
 
 ### Sửa lỗi bị chuyển về Login khi đang nhập ghi chú
 
 - Tái hiện trên cấu hình QA 12 giây. Form mục tiêu giờ báo hoạt động có giới hạn khi người dùng nhập, qua endpoint phiên có CSRF. Để yên form hoặc đến giới hạn tuyệt đối thì phiên vẫn hết hạn.
-- Kiểm lại trên Chrome và Edge với phiên ngắn, gồm lưu trọn ghi chú và hết phiên khi ngừng thao tác. Hướng dẫn thử tay đã chuyển về thời hạn mặc định. [Kết quả và lệnh tái hiện](docs/qa/fe-04.3/REPORT.md#kiểm-lại-phiên-khi-nhập-ghi-chú).
+- Kiểm lại trên Chrome và Edge với phiên ngắn, gồm lưu trọn ghi chú và hết phiên khi ngừng thao tác. Hướng dẫn thử tay đã chuyển về thời hạn mặc định. [Kết quả và lệnh tái hiện](../qa/fe-04.3/REPORT.md#kiểm-lại-phiên-khi-nhập-ghi-chú).
 
 ## 21. Ngày 09/12/2026 — FE-04.4 Tìm kiếm và lọc từ vựng
 
 - Vocabulary tìm qua Django, lọc riêng hoặc kết hợp mức ghi nhớ và loại từ, hiển thị tổng kết quả và phân trang. URL giữ trạng thái khi tải lại, Back và Forward.
 - Đổi tiêu chí quay về trang 1 và hủy yêu cầu cũ. Danh sách trống, không khớp và lỗi mạng có trạng thái riêng.
-- Chrome và Edge đạt 5 nhóm FE-04.4 mỗi trình duyệt. [Báo cáo kiểm thử và lệnh double-check](docs/qa/fe-04.4/REPORT.md).
+- Chrome và Edge đạt 5 nhóm FE-04.4 mỗi trình duyệt. [Báo cáo kiểm thử và lệnh double-check](../qa/fe-04.4/REPORT.md).
 
 ## 22. Ngày 09/12/2026 — FE-04.5 Study Sessions
 
 - Nối lịch sử, bộ lọc kỹ năng/khoảng ngày, phân trang và các thao tác thêm, sửa, xóa với Django. Dashboard đọc tổng mới khi mở lại.
 - Dùng giờ theo hồ sơ ở form và danh sách. Django lưu UTC và giữ hợp đồng `studied_at` cho client cũ.
-- Chrome và Edge đạt 6 nhóm trình duyệt, gồm lọc khi phản hồi API thiếu múi giờ, F5 và cách ly hai tài khoản. Đã đối chiếu bản ghi tạo từ giao diện trong SQLite QA sau khi thêm, sửa và xóa. 254 test backend, 12 kiểm tra API, lint và build PASS. [Báo cáo QA và lệnh chạy](docs/qa/fe-04.5/REPORT.md).
+- Chrome và Edge đạt 6 nhóm trình duyệt, gồm lọc khi phản hồi API thiếu múi giờ, F5 và cách ly hai tài khoản. Đã đối chiếu bản ghi tạo từ giao diện trong SQLite QA sau khi thêm, sửa và xóa. 254 test backend, 12 kiểm tra API, lint và build PASS. [Báo cáo QA và lệnh chạy](../qa/fe-04.5/REPORT.md).
 
 ## 23. Ngày 09/12/2026 — FE-04.6 Thống kê Dashboard
 
 - Dùng `activity_breakdown` để hiển thị phút và số buổi theo kỹ năng hôm nay. Tổng tuần ghi rõ tính từ thứ Hai, và ngày hiển thị theo múi giờ của hồ sơ.
 - Chrome và Edge đạt 5 nhóm. Đối chiếu từng chỉ số sau thêm/sửa/xóa, tiến độ tối đa 100%, hai tài khoản, màn hình 320 px và lỗi có thể thử lại. Hồi quy FE-04.3, FE-04.5, 254 bài Django và 12 kiểm tra API đều đạt.
-- Đã đối chiếu frame Figma desktop và ghi các chỉ số cần thêm dữ liệu trong [báo cáo QA](docs/qa/fe-04.6/REPORT.md).
+- Đã đối chiếu frame Figma desktop và ghi các chỉ số cần thêm dữ liệu trong [báo cáo QA](../qa/fe-04.6/REPORT.md).
 
 ## 24. FE-04.7 — Đồng bộ dữ liệu giữa các màn hình
 
 - Giữ dữ liệu của lần đọc thành công gần nhất trong lúc tải lại cùng truy vấn. Khóa thao tác ghi và hiện **Thử lại** khi lần đọc kế tiếp lỗi tạm thời.
-- Chrome và Edge xác nhận thử lại liên tiếp chỉ gửi một GET, yêu cầu cũ bị hủy khi đổi bộ lọc hoặc Logout, dữ liệu đúng sau CRUD và F5, và dữ liệu A không xuất hiện ở tài khoản B. [Báo cáo kiểm thử](docs/qa/fe-04.7/REPORT.md).
+- Chrome và Edge xác nhận thử lại liên tiếp chỉ gửi một GET, yêu cầu cũ bị hủy khi đổi bộ lọc hoặc Logout, dữ liệu đúng sau CRUD và F5, và dữ liệu A không xuất hiện ở tài khoản B. [Báo cáo kiểm thử](../qa/fe-04.7/REPORT.md).
 
 ## 25. FE-04.8 — Rà soát UI và khả năng truy cập
 
 - Đã kiểm bốn màn hình và chín chế độ modal trên Chrome và Edge ở 375, 768 và 1440 px. Đã lưu ảnh các trạng thái UI và đối chiếu Dashboard với Figma desktop.
-- Đã sửa FE048-A11Y-01 bằng cách đóng dialog trước khi React gỡ editor. Chrome và Edge đều đạt 27 ca Escape và 9 ca Hủy trả focus về đúng nút mở. [Báo cáo, ảnh và lệnh kiểm thử](docs/qa/fe-04.8/REPORT.md).
+- Đã sửa FE048-A11Y-01 bằng cách đóng dialog trước khi React gỡ editor. Chrome và Edge đều đạt 27 ca Escape và 9 ca Hủy trả focus về đúng nút mở. [Báo cáo, ảnh và lệnh kiểm thử](../qa/fe-04.8/REPORT.md).
 - Người dùng xác nhận Dashboard đã hiển thị phần trăm đúng sau khi kiểm tra.
 
 ## 26. FE-04.9 — Kiểm thử tích hợp và rà soát bảo mật
 
 - Đạt 11 lượt kiểm thử trình duyệt, 254 kiểm thử Django, 12 kiểm tra API, lint và build. Kiểm tra quyền với hai tài khoản bao phủ bốn GET ẩn danh, ba endpoint kiểm tra CSRF và chín thao tác chi tiết chéo tài khoản.
-- Ghi nhận FE049-SEC-01 về `Cache-Control` trước triển khai. [Ma trận kiểm thử và rà soát bảo mật](docs/qa/fe-04.9/REPORT.md).
+- Ghi nhận FE049-SEC-01 về `Cache-Control` trước triển khai. [Ma trận kiểm thử và rà soát bảo mật](../qa/fe-04.9/REPORT.md).
 
 ## 27. Ngày 10/12/2026 — FE-04.10 Rà soát mã và bàn giao
 
 - Hoàn tất code/diff review, cập nhật tài liệu vận hành và soạn nội dung PR. Không có thay đổi dependency hoặc migration trong phần FE-04 so với HEAD `1132be2`.
 - Chạy lại Chrome UI và đồng bộ, Edge bảo mật, 254 bài Django và 12 kiểm tra API. Lint, production build và `git diff --check` đạt.
-- Bàn giao các điểm còn mở về cache triển khai, xử lý cờ QA không hợp lệ và phạm vi E2E staging. [Hồ sơ FE-04](docs/qa/fe-04.10/REPORT.md) · [Nội dung PR](docs/qa/fe-04.10/PR-DESCRIPTION.md).
-- Kiểm tra cuối trước double-check đạt 20/20 lượt Chrome và Edge với 102 nhóm, 254 bài Django, 12 kiểm tra API, lint và build. [Kết quả theo từng nhiệm vụ và checklist thử tay](docs/qa/fe-04.10/REPORT.md#kiểm-tra-cuối-trước-double-check).
+- Bàn giao các điểm còn mở về cache triển khai, xử lý cờ QA không hợp lệ và phạm vi E2E staging. [Hồ sơ FE-04](../qa/fe-04.10/REPORT.md) · [Nội dung PR](../qa/fe-04.10/PR-DESCRIPTION.md).
+- Kiểm tra cuối trước double-check đạt 20/20 lượt Chrome và Edge với 102 nhóm, 254 bài Django, 12 kiểm tra API, lint và build. [Kết quả theo từng nhiệm vụ và checklist thử tay](../qa/fe-04.10/REPORT.md#kiểm-tra-cuối-trước-double-check).
+
+## 28. UI-01 — Giao diện và chuyển động
+
+- Dựng Design System và các trang React trên nhánh `feat/ui-01-motion-redesign`. Dashboard và Goals dùng cùng nguồn tiến độ. Nối lọc ngày Goals và tìm ghi chú Study Sessions theo phạm vi đã duyệt.
+- Profile ở chế độ xem theo lựa chọn của người dùng. Bản thiết kế ba tính năng tương lai lưu cùng tài liệu.
+- Hồi quy chạy trên SQLite QA trong Temp. Ghi nhận kết quả browser, 254 bài Django, 12 kiểm tra API, lint/build, kích thước bundle và ảnh trước/sau trong [báo cáo UI-01](../qa/ui-01/REPORT.md).
+
+## 29. FE-05.2 — Quiz Integration
+
+- Mở các route Quiz theo phiên Django. Điểm và chi tiết đáp án lấy từ kết quả đã lưu. Lịch sử dùng API phân trang theo tài khoản.
+- Xác nhận trước khi nộp và giữ nguyên khóa nộp cùng bộ câu trả lời khi thử lại sau lỗi mạng. Chrome và Edge đều nhận `200` khi thử lại sau một phản hồi `201` bị chặn, với đúng một lượt làm trong lịch sử.
+- Lint, build, 254 bài Django và 12 ca smoke API đều đạt. [Ma trận kiểm thử và cách chạy lại](../qa/fe-05.2/REPORT.md)
+
+## 30. FE-05.3 — AI Writing Feedback
+
+- Mở màn hình luyện viết, lịch sử cá nhân và chi tiết phản hồi. Thử lại cùng mã gửi khi chưa rõ kết quả, hiển thị lỗi dịch vụ và thời gian chờ khi Django giới hạn gửi.
+- Chrome và Edge xác nhận bản sửa, sao chép, lỗi provider, mất phản hồi sau khi lưu, quyền sở hữu và đăng xuất qua tab trong lúc chờ phản hồi. Nghiệm thu provider thật đang bị chặn do thiếu cấu hình backend. [Báo cáo QA](../qa/fe-05.3/REPORT.md)
+
+## 31. FE-05.4 — Vocabulary Review Database & API
+
+- Thiết kế được người dùng duyệt trước khi tạo migrations. Lịch ôn và lịch sử dùng chung từ vựng hiện có, giữ API CRUD và mức mastery. Ghi rating dùng version và khóa idempotency để kiểm soát request đồng thời.
+- Kiểm thử tạo lịch, nâng cấp từ cũ, quyền sở hữu, rollback và vòng đời dữ liệu trên SQLite QA riêng. [Hợp đồng, kết quả và quy trình migration](../qa/fe-05.4/REPORT.md)
+
+## 32. FE-05.5 — Spaced Repetition Engine
+
+- Dùng lịch ngày mai cho từ mới và các mốc 1, 3, 7, 14 ngày tính từ lần ôn thực tế. Kiểm tra đổi múi giờ, giờ mùa hè, từ quá hạn và gửi lại sau nhiều lượt.
+- Đạt 40 bài Vocabulary và Review, 282 bài Django và 180 ca gửi đồng thời trên SQLite trong RAM và dạng tệp. [Bằng chứng và lệnh kiểm tra](../qa/fe-05.5/REPORT.md)
+
+## 33. FE-05.6 — Flashcard & Active Recall
+
+- Mở `/vocabulary/review` từ thanh bên hoặc trang Từ vựng. Chỉ hiện đáp án sau khi lật. Tiến độ tăng khi Django xác nhận đã lưu. Khi quay lại, hàng đợi lấy các từ còn đến hạn theo tài khoản.
+- Chrome 158 và Edge 159 đạt 7/7 nhóm mỗi trình duyệt, gồm thử lại sau khi mất phản hồi và xung đột giữa hai tab. Edge đạt 5/5 nhóm hồi quy FE-04. [Bằng chứng và hướng dẫn thử với SQLite QA](../qa/fe-05.6/REPORT.md)
+
+## 34. FE-05.7 — Smart Reminder & Notification
+
+- Dùng chung bản tổng hợp cho Header và Flashcard. Hiển thị số từ còn đến hạn sau khi ôn, giới hạn lời nhắc theo tài khoản và ngày trong cache Django. Không đổi schema.
+- Chrome 158 và Edge 159 đạt 7/7 nhóm trên mỗi trình duyệt. Đã thử khi tab mở và khi ẩn qua 21:00, mất mạng, tải lại, đổi tài khoản và hoàn thành ôn tập. Đạt 285 bài Django và 12 kiểm tra API client. [Ảnh và hướng dẫn chạy thử trong 6 giây](../qa/fe-05.7/REPORT.md)
+
+## 35. FE-05.8 — Advanced Statistics
+
+- Tái sử dụng số liệu học tập và Quiz từ Dashboard, lịch ôn từ chuông và lịch sử phân trang. Thêm API tổng hợp mức ghi nhớ và đánh giá bằng hai truy vấn. Không đổi schema.
+- Chrome 158 và Edge 159 đạt 7/7 nhóm mỗi trình duyệt. Đã kiểm tra điểm 0, ngày trống, phân trang, đổi tài khoản, chấm thẻ và nộp Quiz ở tab khác. Đạt 290 bài Django, 12 kiểm tra API client và 5 nhóm hồi quy Dashboard. [Báo cáo và ảnh FE-05.8](../qa/fe-05.8/REPORT.md)
+
+## 36. FE-05.9 — Cross-Feature Integration
+
+- Khi đổi mục tiêu và ghi thêm một buổi học ở tab khác, trang Thống kê cập nhật từ 38/40 lên 48/60 phút với một lượt đọc Dashboard khi quay lại. Hai phản hồi cũ từ Dashboard và chuông đã bị hủy trong kịch bản kiểm thử.
+- Cả Chrome và Edge đã kiểm tra ba lượt ôn, kết quả và lịch sử Quiz, bài viết QA sau F5, hết hạn ở hai tab và đăng nhập tài khoản trống. [Báo cáo FE-05.9](../qa/fe-05.9/REPORT.md)
+
+## 37. FE-05.10 — Testing, Security Review & Acceptance
+
+- Ngày 14/12/2026, Chrome đạt 18/18 bộ, Edge đạt 6/6 bộ FE-05, API client đạt 12/12, Django đạt 292/292 với coverage backend 97%. Lint, build, migration tạm và Git diff --check đạt.
+- Chờ xác minh Writing với OpenAI thật khi có cấu hình và được phép gửi bài. Chưa tạo PR hoặc triển khai trên dữ liệu thật. [Bằng chứng và lệnh chạy](../qa/fe-05.10/REPORT.md) · [Mô tả PR](../qa/fe-05.10/PR.md)

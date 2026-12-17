@@ -250,4 +250,4 @@ Không tự chạy `migrate`, reset database, cài dependency, sửa file hoặc
 - **ADR-004:** Provider AI, thời gian lưu, data policy, quota, retry/timeout.
 - **ADR-005:** Branch integration và chiến lược backport `develop`/`main`.
 
-Tham khảo [PRD.md](PRD.md), [RULES.md](RULES.md), [TASKS.md](TASKS.md).
+Tham khảo [PRD.md](PRD.md), [RULES.md](internal/RULES.md), [TASKS.md](internal/TASKS.md).
