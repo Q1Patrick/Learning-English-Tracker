@@ -1,5 +1,6 @@
 import { ApiError } from '../../shared/api/errors'
 import { writeWithSession } from '../auth/session'
+import { notifyLearningChange } from '../learning-data/learningChanges'
 import { isCalendarDate, isNonNegativeInteger, isRecord, readLearningData } from '../learning-data/api'
 
 export interface GoalDraft {
@@ -50,9 +51,11 @@ export async function saveGoal(userId: string, id: string | undefined, draft: Go
   if (!isGoal(response) || (id && response.id !== id)) {
     throw new ApiError({ kind: 'invalid-response', code: 'invalid_goal_save' })
   }
+  notifyLearningChange('goal')
 }
 
 export async function removeGoal(userId: string, id: string, signal: AbortSignal) {
   const response = await writeWithSession({ userId, endpoint: `goals/${id}/`, method: 'DELETE', signal })
   if (response !== undefined) throw new ApiError({ kind: 'invalid-response', code: 'invalid_goal_delete' })
+  notifyLearningChange('goal')
 }

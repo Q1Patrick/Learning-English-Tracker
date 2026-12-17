@@ -1,12 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
-import { Outlet, useLocation } from 'react-router'
+import type { SyntheticEvent } from 'react'
+import { Outlet, useLocation, useOutletContext } from 'react-router'
 
 import Header from './Header'
 import Sidebar from './Sidebar'
 import SessionStatus from '../../features/auth/SessionStatus'
+import type { ProtectedRouteContext } from '../../features/auth/ProtectedRoute'
+import { reportSessionActivity } from '../../features/auth/session'
+import ReviewSummaryProvider from '../../features/vocabulary-review/ReviewSummaryProvider'
 
 // Layout chỉ tổ chức giao diện. Bảo vệ các trang bằng phiên thật thuộc phần auth.
 export default function MainLayout() {
+  const { user } = useOutletContext<ProtectedRouteContext>()
+  return (
+    <ReviewSummaryProvider key={user.id} userId={user.id}>
+      <AppShell userId={user.id} />
+    </ReviewSummaryProvider>
+  )
+}
+
+function AppShell({ userId }: { userId: string }) {
   const { pathname } = useLocation()
   const [previousPath, setPreviousPath] = useState(pathname)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -36,9 +49,17 @@ export default function MainLayout() {
     mainRef.current?.focus()
   }
 
+  function recordActivity(event: SyntheticEvent) {
+    if (!event.nativeEvent.isTrusted || !(event.target instanceof Element)) return
+    if (!event.target.closest('.session-status')) reportSessionActivity(userId)
+  }
+
   return (
     <div
       className="app-shell"
+      onClickCapture={recordActivity}
+      onKeyDownCapture={recordActivity}
+      onInputCapture={recordActivity}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && isMenuOpen) {
           event.preventDefault()

@@ -1,4 +1,6 @@
 from django.db.models import Count, Prefetch
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -43,6 +45,7 @@ class QuizDetailView(generics.RetrieveAPIView):
         return Response({"success": True, "data": self.get_serializer(self.get_object()).data})
 
 
+@method_decorator(never_cache, name="dispatch")
 class QuizSubmitView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -62,6 +65,7 @@ class QuizSubmitView(APIView):
         )
 
 
+@method_decorator(never_cache, name="dispatch")
 class QuizAttemptListView(generics.ListAPIView):
     permission_classes = [IsAuthenticated]
     serializer_class = QuizAttemptListSerializer
@@ -70,6 +74,7 @@ class QuizAttemptListView(generics.ListAPIView):
         return QuizAttempt.objects.filter(user=self.request.user)
 
 
+@method_decorator(never_cache, name="dispatch")
 class QuizAttemptDetailView(generics.RetrieveAPIView):
     permission_classes = [IsAuthenticated]
     serializer_class = QuizAttemptDetailSerializer

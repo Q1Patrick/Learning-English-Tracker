@@ -1,13 +1,17 @@
 import { useRef } from 'react'
-import { CalendarDays, ChartNoAxesColumnIncreasing, Clock3, Hourglass, Target } from 'lucide-react'
+import { CalendarDays, ChartNoAxesColumnIncreasing, ClipboardList, Clock3, Hourglass, Target } from 'lucide-react'
 import { Link } from 'react-router'
 
 import LoadingState from '../../shared/ui/LoadingState'
 import PageBanner from '../../shared/ui/PageBanner'
 import ProgressDisplay from '../../shared/ui/ProgressDisplay'
+import { protectedPaths } from '../auth/protected-routes'
 import { useAuth } from '../auth/useAuth'
 import LearningLoadError, { LearningRefreshStatus } from '../learning-data/LearningLoadError'
+import { useLearningRevision } from '../learning-data/learningChanges'
 import { useLearningResource } from '../learning-data/useLearningResource'
+import QuizMetrics from '../statistics/QuizMetrics'
+import ReviewCard from '../statistics/ReviewCard'
 import { activityTypes } from '../study-sessions/activity-types'
 import { fetchDashboard } from './api'
 import MetricValue from './MetricValue'
@@ -20,7 +24,8 @@ const calendar = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'full', timeZone:
 const minutes = (value: number) => `${number.format(value)} phút`
 
 function DashboardOverview({ focusTitle }: { focusTitle: () => void }) {
-  const { state, retry } = useLearningResource(fetchDashboard)
+  const revision = useLearningRevision('dashboard')
+  const { state, retry } = useLearningResource(fetchDashboard, revision)
 
   if (state.status === 'loading') return <LoadingState>Đang tải tiến độ học…</LoadingState>
   if (state.status === 'error') return <LearningLoadError error={state.error} retry={() => { focusTitle(); retry() }} />
@@ -52,6 +57,19 @@ function DashboardOverview({ focusTitle }: { focusTitle: () => void }) {
         </dl>
         <ProgressDisplay id="dashboard-progress" label="Hoàn thành mục tiêu" value={data.progressPercent} />
       </section>
+      <div className="stats-pair dashboard-practice">
+        <ReviewCard />
+        <section className="learning-panel stats-quiz" aria-label="Kết quả Quiz">
+          <div className="stats-heading">
+            <h2><ClipboardList size={20} aria-hidden="true" /> Kết quả Quiz</h2>
+            <Link to={protectedPaths.statistics}>Xem thống kê</Link>
+          </div>
+          {data.quiz ? <QuizMetrics quiz={data.quiz} /> : (
+            <p className="stats-note">Chưa tải được thống kê Quiz. <button type="button" className="learning-action" onClick={retry}>Thử lại</button></p>
+          )}
+          <Link className="learning-action" to={protectedPaths.quiz}>Làm Quiz</Link>
+        </section>
+      </div>
       <div className="dashboard-summaries">
         <section className="learning-panel dashboard-week" aria-labelledby="dashboard-week-title">
           <h2 id="dashboard-week-title">Tổng thời gian tuần này</h2>

@@ -1,6 +1,14 @@
 from rest_framework import serializers
 
 
+class VocabularyStatisticsSerializer(serializers.Serializer):
+    user_id = serializers.CharField()
+    total_words = serializers.IntegerField()
+    mastery = serializers.DictField(child=serializers.IntegerField())
+    total_reviews = serializers.IntegerField()
+    ratings = serializers.DictField(child=serializers.IntegerField())
+
+
 class ActivityBreakdownSerializer(serializers.Serializer):
     activity_type = serializers.CharField()
     minutes = serializers.IntegerField()

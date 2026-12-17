@@ -130,7 +130,25 @@ try {
   }
 
   const page = await newPage(true)
-  if (learningInstance?.startsWith('fe047-') && suite === '--redesign') {
+  if (learningInstance?.startsWith('fe059-') && suite === '--integration') {
+    const { checkIntegration } = await import('./check-integration-browser.mjs')
+    await checkIntegration({ page, newPage, hold, instance: learningInstance })
+  } else if (learningInstance?.startsWith('fe058-') && suite === '--statistics') {
+    const { checkStatistics } = await import('./check-statistics-browser.mjs')
+    await checkStatistics({ page, newPage, hold, instance: learningInstance })
+  } else if (learningInstance?.startsWith('fe057-') && suite === '--reminder') {
+    const { checkReminder } = await import('./check-reminder-browser.mjs')
+    await checkReminder({ page, newPage, hold, instance: learningInstance })
+  } else if (learningInstance?.startsWith('fe056-') && suite === '--review') {
+    const { checkReview } = await import('./check-review-browser.mjs')
+    await checkReview({ page, newPage, hold, instance: learningInstance })
+  } else if (learningInstance?.startsWith('fe053-') && suite === '--ai-feedback') {
+    const { checkWritingFeedback } = await import('./check-ai-feedback-browser.mjs')
+    await checkWritingFeedback({ page, newPage, hold, origin })
+  } else if (learningInstance?.startsWith('fe052-') && suite === '--quiz') {
+    const { checkQuiz } = await import('./check-quiz-browser.mjs')
+    await checkQuiz({ page, hold })
+  } else if (learningInstance?.startsWith('fe047-') && suite === '--redesign') {
     const { checkRedesign } = await import('./check-redesign-browser.mjs')
     await checkRedesign({ page, instance: learningInstance })
   } else if (learningInstance?.startsWith('fe047-') && suite === '--security') {

@@ -30,3 +30,8 @@ class VocabularyAdmin(admin.ModelAdmin):
         "created_at",
         "updated_at",
     )
+
+    def get_readonly_fields(self, request, obj=None):
+        readonly = super().get_readonly_fields(request, obj)
+        # Review ownership follows the vocabulary owner.
+        return (*readonly, "user") if obj is not None else readonly

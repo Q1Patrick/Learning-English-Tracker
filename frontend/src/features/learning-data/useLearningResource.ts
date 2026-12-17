@@ -48,5 +48,12 @@ export function useLearningResource<T>(load: (signal: AbortSignal) => Promise<T>
     }
   }, [retry, refreshKey])
 
-  return { state, retry }
+  // On write or return to the tab an earlier read can predate a confirmed change.
+  const reloadLatest = useCallback(() => {
+    activeRead.current?.abort()
+    activeRead.current = null
+    retry()
+  }, [retry])
+
+  return { state, retry, reloadLatest }
 }

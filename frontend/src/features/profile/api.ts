@@ -35,7 +35,9 @@ function parseLearningProfile(value: unknown): LearningProfile | null {
 export async function fetchCurrentUser(userId: string, signal: AbortSignal): Promise<CurrentUserProfile> {
   // Session cookie do trình duyệt gửi cùng origin; GET không cần CSRF hoặc Bearer.
   const response = await withRequestTimeout(
-    (requestSignal) => apiClient.request<unknown>('auth/me/', { session: true, signal: requestSignal }),
+    (requestSignal) => apiClient.request<unknown>('auth/me/', {
+      session: true, expectedUserId: userId, cache: 'no-store', signal: requestSignal,
+    }),
     { milliseconds: profileTimeoutMs, code: 'profile_load_timeout', signal },
   )
 

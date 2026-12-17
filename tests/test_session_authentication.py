@@ -275,6 +275,45 @@ class SessionAuthenticationTests(APITestCase):
         )
         self.assertEqual(trimmed.status_code, 401)
 
+    def test_browser_account_precondition_cannot_select_another_owner(self):
+        csrf = self.login().data["data"]["csrf_token"]
+        before = self.set_activity(started_ago=120, idle_ago=60)
+        wrong_tab = {"HTTP_X_APP_USER_ID": str(self.other_user.pk)}
+        path = "/api/v1/vocabulary/"
+        self.assertEqual(self.client.get(path, **wrong_tab).status_code, 401)
+        response = self.client.post(
+            path,
+            {"word": "recall", "meaning": "remember"},
+            format="json",
+            HTTP_X_CSRFTOKEN=csrf,
+            **wrong_tab,
+        )
+        self.assertEqual(response.status_code, 401)
+        self.assertFalse(self.user.vocabulary_items.exists())
+        self.assertFalse(self.other_user.vocabulary_items.exists())
+        self.assertEqual(self.client.session[APP_SESSION_KEY], before)
+
+    def test_bound_background_reads_do_not_slide_idle_or_reissue_the_cookie(self):
+        self.login()
+        before = self.set_activity(started_ago=120, idle_ago=60)
+        for path in (
+            "statistic/dashboard/",
+            "statistic/vocabulary/",
+            "vocabulary/",
+            "goals/",
+            "study-sessions/",
+            "vocabulary/review/history/",
+            "quizzes/attempts/",
+            "ai-feedback/history/",
+        ):
+            with self.subTest(path=path):
+                response = self.client.get(f"/api/v1/{path}", HTTP_X_APP_USER_ID=str(self.user.pk))
+                self.assertEqual(response.status_code, 200)
+                self.assertIn("no-store", response.headers["Cache-Control"])
+                self.assertIn("private", response.headers["Cache-Control"])
+                self.assertNotIn(settings.SESSION_COOKIE_NAME, response.cookies)
+                self.assertEqual(self.client.session[APP_SESSION_KEY], before)
+
     def test_bootstrap_does_not_touch_idle_but_protected_api_does_not_slide_absolute(self):
         self.assertEqual(self.login().status_code, 200)
         metadata = self.set_activity(started_ago=120, idle_ago=60)

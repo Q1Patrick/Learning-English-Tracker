@@ -11,6 +11,7 @@ import { fetchDashboard } from '../dashboard/api'
 import { isCalendarDate } from '../learning-data/api'
 import LearningLoadError, { LearningRefreshStatus } from '../learning-data/LearningLoadError'
 import { pageAddress, parsePage } from '../learning-data/pagination'
+import { useLearningRevision } from '../learning-data/learningChanges'
 import { useLearningResource } from '../learning-data/useLearningResource'
 import { fetchGoals } from './api'
 import GoalEditor from './GoalEditor'
@@ -28,7 +29,8 @@ function GoalList({ page, from, to, userId, focusTitle, onGoalSaved }: {
   const [action, setAction] = useState<GoalAction | null>(null)
   const [notice, setNotice] = useState('')
   const load = useCallback((signal: AbortSignal) => fetchGoals(page, from, to, signal), [page, from, to])
-  const { state, retry } = useLearningResource(load)
+  const revision = useLearningRevision('goals')
+  const { state, retry, reloadLatest } = useLearningResource(load, revision)
 
   function focusOnNavigation(event: MouseEvent<HTMLAnchorElement>) {
     if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) focusTitle()
@@ -58,7 +60,7 @@ function GoalList({ page, from, to, userId, focusTitle, onGoalSaved }: {
 
   function refresh() {
     setAction(null)
-    retry()
+    reloadLatest()
   }
 
   function afterWrite() {
@@ -112,7 +114,8 @@ function GoalList({ page, from, to, userId, focusTitle, onGoalSaved }: {
 }
 
 function GoalProgress({ revision }: { revision: number }) {
-  const { state, retry } = useLearningResource(fetchDashboard, revision)
+  const changes = useLearningRevision('goalProgress')
+  const { state, retry } = useLearningResource(fetchDashboard, revision + changes)
   const [lastReady, setLastReady] = useState<{ date: string; percent: number; celebrate: boolean } | null>(null)
   if (state.status === 'ready') {
     const { date, progressPercent } = state.data

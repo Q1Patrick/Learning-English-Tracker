@@ -40,7 +40,8 @@ Client xử lý theo HTTP status và `error.code`; `error.details` chứa lỗi 
 | GET/PATCH/PUT/DELETE | `/api/v1/goals/{id}/` | Chi tiết mục tiêu |
 | GET/POST | `/api/v1/vocabulary/` | Từ vựng cá nhân |
 | GET/PATCH/PUT/DELETE | `/api/v1/vocabulary/{id}/` | Chi tiết từ vựng |
-| GET | `/api/v1/statistic/dashboard/` | Tiến độ hôm nay và tổng tuần |
+| GET | `/api/v1/statistic/dashboard/` | Tiến độ hôm nay, tổng tuần, điểm và biểu đồ Quiz |
+| GET | `/api/v1/statistic/vocabulary/` | Số từ theo mức ghi nhớ và số lượt ôn theo đánh giá |
 
 Profile: `display_name`, `english_level` (A1–C2), `daily_target_minutes` (5–480), `learning_goal`, `timezone` (IANA). Email và trạng thái xác minh chỉ đọc. Phiên học: `activity_type`, `duration_minutes` (1–720), `score` (0–100, tùy chọn), `notes`, `studied_at`. Mục tiêu: `target_date`, `target_minutes`, `notes`.
 
@@ -55,6 +56,28 @@ Ví dụ: `/api/v1/study-sessions/?date_from=2026-11-01&date_to=2026-11-09&activ
 Danh sách buổi học trả thêm `timezone` là múi giờ Django dùng để lọc theo ngày. Khi tạo hoặc sửa, client có thể gửi `studied_at_local` theo định dạng `YYYY-MM-DDTHH:mm` để Django hiểu theo múi giờ đó và lưu UTC. Gửi một trong hai trường `studied_at_local` hoặc `studied_at`. Trường `studied_at` vẫn nhận timestamp ISO có offset và vẫn là trường thời điểm trong response. Nếu giờ địa phương không tồn tại hoặc bị lặp do chuyển giờ theo mùa, API trả `400` tại `studied_at_local`.
 
 `GET /api/v1/statistic/dashboard/` trả `{ "success": true, "data": { ... } }`. `date` và `timezone` xác định ngày hồ sơ. `target_minutes`, `target_source`, `studied_minutes`, `remaining_minutes`, `progress_percent` và `sessions_count` mô tả tiến độ hôm nay. `week_minutes` tính từ thứ Hai đến hết ngày hiện tại. `activity_breakdown` gom theo `activity_type` và trả `minutes` cùng `sessions`. [Bảng đối chiếu chỉ số FE-04](qa/fe-04.6/REPORT.md)
+
+## Thống kê từ vựng
+
+`GET /api/v1/statistic/vocabulary/` lấy số liệu của tài khoản hiện tại. Không cần gửi mã tài khoản. Ví dụ phản hồi đã ẩn danh từ dữ liệu QA FE-05.8
+
+```json
+{
+  "success": true,
+  "data": {
+    "user_id": "42",
+    "total_words": 12,
+    "mastery": {"new": 3, "learning": 3, "familiar": 3, "mastered": 3},
+    "total_reviews": 6,
+    "ratings": {"again": 1, "hard": 1, "good": 3, "easy": 1}
+  }
+}
+```
+
+- `total_words` đếm các từ còn trong sổ. `mastery` lấy mức ghi nhớ hiện tại. Nếu dữ liệu cũ có mức ngoài bốn giá trị chuẩn, API trả thêm số lượng trong `mastery.unclassified`.
+- `total_reviews` đếm các lượt ôn còn trong lịch sử. Ôn cùng từ nhiều lần tăng số lượt và giữ nguyên số từ. Gửi lại cùng lượt đã lưu không làm tăng số đếm. Xóa từ sẽ xóa lịch sử của từ đó theo quy tắc FE-05.4.
+- Hai truy vấn tổng hợp riêng tính các nhóm này. Tài khoản trống nhận số 0 ở từng nhóm chuẩn. Thiếu xác thực trả `401`. Dashboard và thống kê từ vựng trả `Cache-Control: private, no-store`.
+- Dùng [Review Summary và History](#vocabulary-review) để xem lịch ôn theo ngày hồ sơ và các lượt ôn cụ thể. Web đọc năm lượt mỗi trang. [Đối chiếu FE-05.8](qa/fe-05.8/REPORT.md)
 
 ## Web session — FE-03.5
 
@@ -87,9 +110,9 @@ Cookie `let_sessionid`: HttpOnly, host-only, SameSite=Lax, path /. Production Se
 | Remember me bỏ chọn | Theo phiên trình duyệt, không Max-Age | Absolute8 giờ, idle30 phút |
 | Remember me được chọn | Persistent tới absolute deadline | Absolute7 ngày, idle24 giờ |
 
-Bootstrap/focus không kéo dài idle; protected API hợp lệ cập nhật hoạt động sau CSRF. Absolute không trượt. Server kiểm tra inactive/password-hash/expiry. Browser có thể khôi phục session cookie khi mở lại, nên không dùng việc đóng browser thay cho giới hạn server.
+Web gửi thêm `X-App-User-Id` khi đọc hồ sơ, đọc hoặc ghi dữ liệu học tập bằng phiên cùng origin. Header tùy chọn này chứa ID dạng thập phân khi giao diện tải dữ liệu. Django xác định tài khoản từ phiên, kiểm CSRF khi ghi rồi đối chiếu ID. Nếu cookie đã đổi tài khoản, Django trả `401` cho yêu cầu có header lệch và CSRF hợp lệ. Header không cấp quyền chọn chủ sở hữu. Thiếu hoặc sai CSRF khi ghi vẫn trả `403`. Các client cũ không có header và xác thực Bearer giữ hành vi trước đây.
 
-Form Daily Goals và Study Sessions báo hoạt động khi người dùng thật sự nhập, với giới hạn tần suất. Request chỉ gửi ID tài khoản của phiên, danh tính vẫn do cookie và Django xác nhận. Endpoint không kéo dài deadline tuyệt đối. Nếu không còn phiên hợp lệ hoặc ID gửi lên khác ID của phiên, response có `authenticated: false`.
+Bootstrap, focus và GET có header trên không kéo dài thời gian chờ của phiên. Các phản hồi hồ sơ, dữ liệu học cá nhân và lịch sử có `Cache-Control: private, no-store`. Trong trang đã đăng nhập, web giới hạn tần suất gửi `POST /api/v1/auth/session/activity/` khi người dùng nhấp, gõ phím hoặc nhập liệu trong tab đang hiển thị. Body chỉ chứa `user_id`. Nếu phiên hết hạn hoặc ID trong body khác ID phiên, endpoint này trả `authenticated: false`. Server vẫn kiểm tra trạng thái tài khoản, mật khẩu và giới hạn tuyệt đối. Đóng trình duyệt không bảo đảm hủy cookie khi trình duyệt có tính năng khôi phục phiên.
 
 Logout hủy session web hiện tại; cookie cũ bị từ chối. Không thu hồi các phiên độc lập ở thiết bị khác hoặc JWT legacy đã cấp. API dữ liệu tiếp tục kiểm tra ownership; route guard React ở FE-03.6 chỉ điều khiển UI.
 
@@ -130,6 +153,8 @@ Lỗi: `ai_not_configured` (503), `ai_timeout` (504), `ai_rate_limited` (503), `
 
 Mặc định 10 POST/giờ/người dùng, chỉnh qua `AI_FEEDBACK_THROTTLE_RATE`. Throttle DRF là giới hạn gần đúng; cache mặc định trong một process. Dùng cache chia sẻ và kiểm chứng hạ tầng khi chạy nhiều process/instance; không dùng throttle như sổ tính phí tuyệt đối.
 
+Phản hồi của ba endpoint AI dùng `Cache-Control: private, no-store`. Khi nhận `429`, React hiển thị thời gian từ `Retry-After`. Web giữ session và CSRF lúc gửi POST, sau đó chờ phản hồi độc lập để đăng xuất có thể hoàn tất trong khi AI còn xử lý. [Kiểm thử tích hợp web](qa/fe-05.3/REPORT.md)
+
 ## Quiz
 
 | Method | Endpoint | Nội dung |
@@ -150,3 +175,29 @@ Body:
 Chỉ chấm `multiple_choice`, mỗi câu ít nhất hai lựa chọn và đúng một đáp án đúng. Phải trả lời mỗi câu đúng một lần, tối đa 1000 câu/request. Backend kiểm tra quan hệ đề/câu/lựa chọn và tự tính điểm. Điểm là phần trăm nguyên làm tròn gần nhất, .5 làm tròn lên.
 
 `Idempotency-Key` tùy chọn là UUID: lần đầu 201, gửi lại cùng bộ đáp án 200, dùng khóa với bài khác 409. Đề không tồn tại/ngừng hoạt động trả 404; đề rỗng, cấu hình sai hoặc loại câu chưa hỗ trợ trả 409. Lịch sử lưu snapshot nên vẫn xem được khi nội dung gốc sửa/xóa. Lượt làm bài cũ có thể không có đáp án từng câu vì phiên bản trước chưa lưu.
+
+## Vocabulary Review
+
+Các route Review dùng quyền sở hữu từ vựng theo tài khoản đăng nhập. Phản hồi có `Cache-Control: private, no-store`. Với cookie phiên, gửi `X-CSRFToken` khi ghi.
+
+| Method và endpoint | Nội dung |
+|---|---|
+| `GET /api/v1/vocabulary/review/due/` | Danh sách phân trang các từ có `next_review_on` đến hạn hoặc quá hạn, sắp theo ngày hẹn rồi UUID. Mỗi mục trả `id`, `word`, `meaning`, `translation`, `part_of_speech`, `example_sentence`, `notes`, `next_review_on` và `schedule_version`. |
+| `GET /api/v1/vocabulary/review/summary/` | `{success,data}` với `user_id`, `date`, `timezone`, `server_now`, `reminder_at`, `next_local_midnight_at`, `notice_state`, `due_today`, `overdue`, `due_total`, `yesterday_due_today` và `reviewed_today`. GET nền này không gia hạn phiên. |
+| `POST /api/v1/vocabulary/review/reminder/` | Nhận `{"user_id":"42","date":"2026-12-13","evening":true,"action":"claim"}`. Trả `{"success":true,"data":{"show":true,"read":false}}` nếu tab vừa nhận quyền hiển thị. Dùng `action: "read"` để ghi nhận đã đọc. Không gia hạn phiên. |
+| `POST /api/v1/vocabulary/{id}/review/` | Nhận `{"rating":"good","schedule_version":0}` và header `Idempotency-Key` UUID. Trả `{success,data}` gồm `id` lượt ôn, `vocabulary_id`, `rating`, `reviewed_at`, `next_review_on` và version của lịch sau khi ghi. |
+| `GET /api/v1/vocabulary/review/history/` | Danh sách phân trang lượt ôn, mới nhất trước. Mỗi mục gồm các trường của kết quả POST và `word` hiện tại. |
+
+`next_review_on` là ngày lịch theo hồ sơ. Từ mới có ngày ôn đầu vào hôm sau. Khi chấm lại, `again`, `hard`, `good` và `easy` cộng lần lượt 1, 3, 7 và 14 ngày vào ngày thực sự ôn. `due_total = due_today + overdue`. `yesterday_due_today` là một phần của `due_today`, gồm các từ được thêm hôm qua và đến hạn hôm nay. `reviewed_today` đếm số từ khác nhau đã ôn theo ngày hồ sơ.
+
+Đổi múi giờ giữ nguyên ngày hẹn đã lưu. Các yêu cầu tiếp theo xác định hôm nay và mốc nửa đêm theo múi giờ mới. Backend lấy thời gian từ máy chủ. Tải lại danh sách hoặc tổng hợp không đổi ngày hẹn. [Quy tắc lịch ôn và ví dụ tại ranh giới ngày](qa/fe-05.5/REPORT.md)
+
+POST đánh giá từ trả `201` khi ghi và `200` khi gửi lại đúng khóa, rating và version cho cùng từ. Khóa sai/thiếu trả `400 invalid_idempotency_key`. Từ đã xóa hoặc dữ liệu ngoài tài khoản trả `404`. Lỗi `409` dùng mã `review_version_conflict`, `review_not_due`, `review_schedule_missing` hoặc `idempotency_conflict`. Khi version đã đổi, lấy lại danh sách đến hạn trước khi ôn tiếp. [Thiết kế và kiểm thử](qa/fe-05.4/REPORT.md)
+
+### Nhắc ôn tập trong web
+
+`reminder_at` là mốc 21:00 theo múi giờ hồ sơ, trả dưới dạng thời điểm UTC. Dùng `evening = server_now >= reminder_at` khi so sánh hai thời điểm. Gửi nguyên `date` và `user_id` dạng chuỗi từ bản tổng hợp. Tài khoản thực tế do phiên hoặc JWT xác định. Nếu đổi người dùng, ngày hoặc qua mốc 21:00, POST có thể trả `409 review_notice_changed`. Hãy tải lại summary trước khi thao tác tiếp.
+
+`notice_state` có ba giá trị. `unread` là chưa đọc, `shown` là đã có tab nhận lời nhắc, `read` là đã mở hoặc đóng lời nhắc. Chỉ hiển thị lời nhắc tự động khi `show` là `true`. Đọc trước 21:00 vẫn cho phép nhắc buổi tối nếu còn từ. Khi hết từ, cả `show` và `read` của POST đều là `false`. Thao tác này không ghi lượt ôn.
+
+Django giữ dấu tạm trong cache tối đa 48 giờ, tách theo tài khoản, ngày và trước hoặc sau giờ nhắc. Cache mặc định nằm trong từng tiến trình. Khởi động lại, thu hồi cache hoặc dùng nhiều tiến trình riêng có thể khiến lời nhắc xuất hiện lại. [Phạm vi, bằng chứng và cách kiểm tra](qa/fe-05.7/REPORT.md)

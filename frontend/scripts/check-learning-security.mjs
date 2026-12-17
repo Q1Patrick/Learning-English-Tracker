@@ -81,6 +81,7 @@ export async function checkLearningSecurity({ page, origin, instance }) {
   }), resources, dashboard)
   assert.ok(a.lists.every(({ status, id }) => status === 200 && typeof id === 'string'), 'Account A can read its own records')
   assert.equal(a.stats.status, 200)
+  assert.ok([...a.lists, a.stats].every(({ cache }) => cache.includes('private') && cache.includes('no-store')))
   assert.equal(a.stats.json?.data?.studied_minutes, 25)
   assert.equal(a.stats.json?.data?.target_minutes, 40)
 

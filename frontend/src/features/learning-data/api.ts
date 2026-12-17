@@ -1,12 +1,19 @@
 import { apiClient } from '../../shared/api/client'
+import { ApiError } from '../../shared/api/errors'
 import { withRequestTimeout } from '../../shared/api/request-timeout'
+import { getAuthSnapshot } from '../auth/session'
 
 export const learningTimeoutCode = 'learning_read_timeout'
 
 export function readLearningData(endpoint: string, signal: AbortSignal): Promise<unknown> {
+  const session = getAuthSnapshot()
+  if (session.status !== 'authenticated') {
+    return Promise.reject(new ApiError({ kind: 'http', status: 401, code: 'learning_session_changed' }))
+  }
   return withRequestTimeout(
     (requestSignal) => apiClient.request(endpoint, {
       session: true,
+      expectedUserId: session.user.id,
       cache: 'no-store',
       signal: requestSignal,
     }),

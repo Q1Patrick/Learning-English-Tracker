@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { isApiError } from '../../shared/api/errors'
-import { reportSessionActivity } from '../auth/session'
 import { useAuth } from '../auth/useAuth'
 import { isCalendarDate, isRecord } from '../learning-data/api'
 import { activityTypes, isActivityType } from './activity-types'
@@ -145,9 +144,7 @@ export default function StudySessionEditor({ action, userId, timezone, onClose, 
       cancel()
     }}>
       <h2 id="study-editor-title">{isDelete ? 'Xóa buổi học' : entry ? 'Sửa buổi học' : 'Ghi buổi học'}</h2>
-      <form noValidate aria-busy={busy} onSubmit={submit} onInput={(event) => {
-        if (event.nativeEvent.isTrusted) reportSessionActivity(userId)
-      }}>
+      <form noValidate aria-busy={busy} onSubmit={submit}>
         {isDelete && entry ? <p>Xóa buổi học <strong>{activityTypes[entry.activity_type]}</strong> ({entry.duration_minutes} phút, {initialTime.replace('T', ' ')})?</p> : (
           <fieldset disabled={busy || needsRefresh}>
             <div className="study-field"><label htmlFor="study-activity_type">Kỹ năng</label>

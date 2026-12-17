@@ -9,6 +9,7 @@ import { useAuth } from '../auth/useAuth'
 import { isCalendarDate } from '../learning-data/api'
 import LearningLoadError, { LearningRefreshStatus } from '../learning-data/LearningLoadError'
 import { pageAddress, parsePage } from '../learning-data/pagination'
+import { useLearningRevision } from '../learning-data/learningChanges'
 import { useLearningResource } from '../learning-data/useLearningResource'
 import { activityTypes, isActivityType } from './activity-types'
 import { fetchStudySessions, filterQueryKeys, writeSessionFilters } from './api'
@@ -78,7 +79,8 @@ function StudySessionList({ page, filters, userId, focusTitle }: {
   const [action, setAction] = useState<StudySessionAction | null>(null)
   const [notice, setNotice] = useState('')
   const load = useCallback((signal: AbortSignal) => fetchStudySessions(page, filters, signal), [page, filters])
-  const { state, retry } = useLearningResource(load)
+  const revision = useLearningRevision('sessions')
+  const { state, retry, reloadLatest } = useLearningResource(load, revision)
 
   function focusOnNavigation(event: MouseEvent<HTMLAnchorElement>) {
     if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) focusTitle()
@@ -105,7 +107,7 @@ function StudySessionList({ page, filters, userId, focusTitle }: {
   }
   function refresh() {
     setAction(null)
-    retry()
+    reloadLatest()
   }
   function afterWrite() {
     if (action?.kind === 'create' && page > 1) {

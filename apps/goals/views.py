@@ -1,3 +1,5 @@
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
 from rest_framework.filters import SearchFilter
 from rest_framework.generics import (
     ListCreateAPIView,
@@ -11,6 +13,7 @@ from .models import DailyGoal
 from .serializers import DailyGoalSerializer
 
 
+@method_decorator(never_cache, name="dispatch")
 class DailyGoalListCreateView(ListCreateAPIView):
     serializer_class = DailyGoalSerializer
     permission_classes = [IsAuthenticated]
@@ -26,6 +29,7 @@ class DailyGoalListCreateView(ListCreateAPIView):
         serializer.save(user=self.request.user)
 
 
+@method_decorator(never_cache, name="dispatch")
 class DailyGoalDetailView(RetrieveUpdateDestroyAPIView):
     serializer_class = DailyGoalSerializer
     permission_classes = [IsAuthenticated]

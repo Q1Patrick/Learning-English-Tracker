@@ -10,7 +10,9 @@ export interface ApiRequestOptions {
   cache?: RequestCache
   // Chỉ bật cho luồng web cùng origin: browser quản lý cookie HttpOnly, JS không đọc session ID.
   session?: boolean
+  expectedUserId?: string
   csrfToken?: string
+  idempotencyKey?: string
 }
 
 export interface ApiClientOptions {
@@ -158,6 +160,16 @@ export function createApiClient({ baseUrl }: ApiClientOptions = {}): ApiClient {
       }
 
       const headers = new Headers({ Accept: 'application/json' })
+      if (options.expectedUserId !== undefined) {
+        if (!session || !/^[1-9]\d{0,19}$/.test(options.expectedUserId)) throw configurationError('invalid_session_user')
+        headers.set('X-App-User-Id', options.expectedUserId)
+      }
+      if (options.idempotencyKey !== undefined) {
+        if (method !== 'POST' || typeof options.idempotencyKey !== 'string' || !uuidPattern.test(options.idempotencyKey)) {
+          throw configurationError('invalid_idempotency_key')
+        }
+        headers.set('Idempotency-Key', options.idempotencyKey)
+      }
       if (options.csrfToken !== undefined) {
         if (typeof options.csrfToken !== 'string'
           || !/^(?:[A-Za-z0-9]{32}|[A-Za-z0-9]{64})$/.test(options.csrfToken)) {
@@ -226,6 +238,8 @@ export function createApiClient({ baseUrl }: ApiClientOptions = {}): ApiClient {
           ? payload.error : null
         // Machine code do backend định nghĩa; không thay đổi vì trùng dữ liệu người dùng nhập.
         const errorCode = error?.code
+        const retryHeader = response.headers.get('Retry-After')
+        const retryAfter = retryHeader !== null && /^\d+$/.test(retryHeader) ? Number(retryHeader) : null
         throw new ApiError({
           kind: 'http',
           status: response.status,
@@ -233,6 +247,7 @@ export function createApiClient({ baseUrl }: ApiClientOptions = {}): ApiClient {
             ? errorCode : 'http_error',
           details: error ? redactErrorDetails(error.details, credentials) : null,
           requestId,
+          retryAfterSeconds: Number.isSafeInteger(retryAfter) ? retryAfter : null,
         })
       }
 

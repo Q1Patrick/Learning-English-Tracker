@@ -4,12 +4,14 @@ import {
   ClipboardList,
   Clock3,
   House,
+  Layers,
   LayoutDashboard,
   Sparkles,
   Target,
   UserRound,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { protectedPaths } from '../../features/auth/protected-routes'
 
 export interface AppNavigationItem {
   id: string
@@ -39,9 +41,10 @@ export const navigationItems: readonly AppNavigationItem[] = [
     label: 'Từ vựng',
     icon: BookOpen,
     to: '/vocabulary',
-    end: false,
+    end: true,
     keywords: 'vocabulary',
   },
+  { id: 'review', label: 'Flashcard', icon: Layers, to: protectedPaths.review, keywords: 'ôn tập thẻ ghi nhớ active recall review' },
   {
     id: 'goals',
     label: 'Mục tiêu hằng ngày',
@@ -58,9 +61,9 @@ export const navigationItems: readonly AppNavigationItem[] = [
     end: false,
     keywords: 'study sessions buổi học',
   },
-  { id: 'statistics', label: 'Thống kê', icon: ChartNoAxesCombined, disabled: true },
-  { id: 'quiz', label: 'Quiz', icon: ClipboardList, disabled: true },
-  { id: 'ai-feedback', label: 'AI Feedback', icon: Sparkles, disabled: true },
+  { id: 'quiz', label: 'Quiz', icon: ClipboardList, to: '/quiz', end: false, keywords: 'bài luyện tập lịch sử làm bài' },
+  { id: 'ai-feedback', label: 'AI Feedback', icon: Sparkles, to: '/ai-feedback', end: false, keywords: 'writing luyện viết phản hồi' },
+  { id: 'statistics', label: 'Thống kê', icon: ChartNoAxesCombined, to: protectedPaths.statistics, keywords: 'statistics tiến độ điểm số biểu đồ' },
 ]
 
 // Profile và Settings dùng cùng một route; tránh hai mục cùng active.

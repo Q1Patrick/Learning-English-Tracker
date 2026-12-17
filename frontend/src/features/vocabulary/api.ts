@@ -1,5 +1,6 @@
 import { ApiError } from '../../shared/api/errors'
 import { isNonNegativeInteger, isRecord, readLearningData } from '../learning-data/api'
+import { notifyLearningChange } from '../learning-data/learningChanges'
 import { writeWithSession } from '../auth/session'
 import { setVocabularyFilters } from './filters'
 import type { VocabularyFilters } from './filters'
@@ -41,10 +42,12 @@ export async function saveVocabulary(userId: string, id: string | undefined, bod
   if (!isVocabularyEntry(response) || (id && response.id !== id)) {
     throw new ApiError({ kind: 'invalid-response', code: 'invalid_vocabulary_save' })
   }
+  notifyLearningChange('word')
 }
 
 export async function removeVocabulary(userId: string, id: string, signal: AbortSignal) {
   const response = await writeWithSession({ userId, endpoint: `vocabulary/${id}/`, method: 'DELETE', signal })
+    .finally(() => notifyLearningChange('delete-word'))
   if (response !== undefined) throw new ApiError({ kind: 'invalid-response', code: 'invalid_vocabulary_delete' })
 }
 

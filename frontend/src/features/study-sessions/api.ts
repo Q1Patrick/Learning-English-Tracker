@@ -1,5 +1,6 @@
 import { ApiError } from '../../shared/api/errors'
 import { writeWithSession } from '../auth/session'
+import { notifyLearningChange } from '../learning-data/learningChanges'
 import { fetchDashboard } from '../dashboard/api'
 import { isNonNegativeInteger, isRecord, readLearningData } from '../learning-data/api'
 import { isActivityType, type ActivityType } from './activity-types'
@@ -94,9 +95,11 @@ export async function saveStudySession(userId: string, id: string | undefined, d
   if (!isStudySession(response) || (id && response.id !== id)) {
     throw new ApiError({ kind: 'invalid-response', code: 'invalid_study_session_save' })
   }
+  notifyLearningChange('study')
 }
 
 export async function removeStudySession(userId: string, id: string, signal: AbortSignal) {
   const response = await writeWithSession({ userId, endpoint: `study-sessions/${id}/`, method: 'DELETE', signal })
   if (response !== undefined) throw new ApiError({ kind: 'invalid-response', code: 'invalid_study_session_delete' })
+  notifyLearningChange('study')
 }

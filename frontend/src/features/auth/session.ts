@@ -296,10 +296,13 @@ interface SessionWrite {
   endpoint: string
   method: 'POST' | 'PATCH' | 'DELETE'
   body?: unknown
+  idempotencyKey?: string
   signal: AbortSignal
+  // Chỉ dùng cho endpoint đã xác thực nhưng không cập nhật cookie khi trả kết quả.
+  independentResponse?: { milliseconds: number; code: string }
 }
 
-export function writeWithSession({ userId, endpoint, method, body, signal }: SessionWrite): Promise<unknown> {
+export function writeWithSession({ userId, endpoint, method, body, idempotencyKey, signal, independentResponse }: SessionWrite): Promise<unknown> {
   function requireCurrentUser() {
     if (signal.aborted || pendingMutations) throw abortError()
     if (snapshot.status !== 'authenticated' || snapshot.user.id !== userId) {
@@ -318,17 +321,24 @@ export function writeWithSession({ userId, endpoint, method, body, signal }: Ses
       throw new ApiError({ kind: 'http', status: 401, code: 'write_session_changed' })
     }
 
-    // Chỉ hủy theo vòng đời màn hình trước khi gửi. Sau khi gửi, timeout có thể
-    // nghĩa là Django đã lưu, nên không tự gửi lại request.
-    return withRequestTimeout(
+    const response = withRequestTimeout(
       (requestSignal) => apiClient.request(endpoint, {
-        method, body, session: true, csrfToken: before.data.csrf_token, signal: requestSignal,
+        method, body, idempotencyKey, session: true, expectedUserId: userId,
+        csrfToken: before.data.csrf_token, signal: requestSignal,
+        cache: independentResponse ? 'no-store' : undefined,
       }),
-      { milliseconds: 8_000, code: 'learning_write_timeout' },
+      independentResponse ? { ...independentResponse, signal } : { milliseconds: 8_000, code: 'learning_write_timeout' },
     )
+    // Giữ lock qua lúc xác minh và gửi. Phản hồi độc lập có thể đợi AI mà không chặn Logout.
+    if (independentResponse) {
+      void response.catch(() => undefined) // Caller bên dưới vẫn nhận lỗi gốc.
+      return { response }
+    }
+    // Với thao tác ghi hiện có, timeout sau khi gửi có thể nghĩa là Django đã lưu.
+    return { response: await response }
   }))
   mutationTail = operation.then(() => undefined, () => undefined)
-  return operation
+  return operation.then(({ response }) => response)
 }
 
 export function observeSession(): () => void {

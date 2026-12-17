@@ -6,7 +6,7 @@ from django.conf import settings
 from django.contrib.auth import get_user, login, logout
 from django.utils import timezone as django_timezone
 from rest_framework.authentication import CSRFCheck, SessionAuthentication
-from rest_framework.exceptions import PermissionDenied
+from rest_framework.exceptions import AuthenticationFailed, PermissionDenied
 
 APP_SESSION_KEY = "_let_app_session"
 
@@ -92,14 +92,23 @@ def resolve_app_session(request, *, touch=True):
 
 
 class AppSessionAuthentication(SessionAuthentication):
+    touch_after_authentication = True
+
     def authenticate(self, request):
         raw_request = request._request
         user, metadata = resolve_app_session(raw_request, touch=False)
         if user is None:
             return None
         self.enforce_csrf(raw_request)
-        # Chỉ request đã qua CSRF mới cập nhật idle activity.
-        touch_app_session(raw_request, metadata)
+        # A tab may still display A while the browser has already switched to B's cookie.
+        # This optional precondition can only reject a request, never select a user.
+        expected_user = request.headers.get("X-App-User-Id")
+        if expected_user is not None and expected_user != str(user.pk):
+            raise AuthenticationFailed("Session account changed.", code="session_account_changed")
+        # Bound GETs include automatic refreshes. Real browser input reports activity separately.
+        passive_read = expected_user is not None and request.method == "GET"
+        if self.touch_after_authentication and not passive_read:
+            touch_app_session(raw_request, metadata)
         return user, None
 
     def enforce_csrf(self, request):
@@ -107,3 +116,9 @@ class AppSessionAuthentication(SessionAuthentication):
         check.process_request(request)
         if check.process_view(request, None, (), {}):
             raise PermissionDenied("CSRF verification failed.", code="csrf_failed")
+
+
+class PassiveAppSessionAuthentication(AppSessionAuthentication):
+    """Authenticate requests whose response can outlast a browser session change."""
+
+    touch_after_authentication = False

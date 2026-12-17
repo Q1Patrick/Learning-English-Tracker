@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
-import { BookOpen, Plus } from 'lucide-react'
+import { BookOpen, Layers, Plus } from 'lucide-react'
 
 import LoadingState from '../../shared/ui/LoadingState'
 import PageBanner from '../../shared/ui/PageBanner'
+import { protectedPaths } from '../auth/protected-routes'
 import { useAuth } from '../auth/useAuth'
 import LearningLoadError, { LearningRefreshStatus } from '../learning-data/LearningLoadError'
 import { pageAddress, parsePage } from '../learning-data/pagination'
+import { useLearningRevision } from '../learning-data/learningChanges'
 import { useLearningResource } from '../learning-data/useLearningResource'
 import { fetchVocabularyPage } from './api'
 import type { VocabularyEntry } from './api'
@@ -57,7 +59,8 @@ function VocabularyList({ page, filters, userId, focusTitle }: {
   const [action, setAction] = useState<VocabularyAction | null>(null)
   const [notice, setNotice] = useState('')
   const load = useCallback((signal: AbortSignal) => fetchVocabularyPage(page, filters, signal), [page, filters])
-  const { state, retry } = useLearningResource(load)
+  const revision = useLearningRevision('words')
+  const { state, retry, reloadLatest } = useLearningResource(load, revision)
 
   function focusOnNavigation(event: MouseEvent<HTMLAnchorElement>) {
     if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) focusTitle()
@@ -91,7 +94,7 @@ function VocabularyList({ page, filters, userId, focusTitle }: {
       return
     }
     setNotice(action?.kind === 'delete' ? 'Đã xóa từ.' : 'Đã lưu từ.')
-    retry()
+    reloadLatest()
   }
 
   return (
@@ -129,7 +132,7 @@ function VocabularyList({ page, filters, userId, focusTitle }: {
         </>
       )}
       {action && <VocabularyEditor action={action} userId={userId} onClose={() => setAction(null)}
-        onSuccess={afterWrite} onRefresh={() => { setAction(null); retry() }} />}
+        onSuccess={afterWrite} onRefresh={() => { setAction(null); reloadLatest() }} />}
     </>
   )
 }
@@ -213,7 +216,11 @@ export default function VocabularyPage() {
   return (
     <section className="learning-page" aria-labelledby="vocabulary-title">
       <PageBanner id="vocabulary-title" title="Từ vựng" icon={BookOpen} headingRef={heading}
-        description="Lưu từ, nghĩa và ví dụ. Cập nhật mức ghi nhớ khi bạn ôn tập." />
+        description="Lưu từ, nghĩa và ví dụ. Từ mới sẽ đến hạn ôn vào ngày mai.">
+        <Link className="tracker-button tracker-button--surface" to={protectedPaths.review}>
+          <Layers size={18} aria-hidden="true" /> Ôn tập với Flashcard
+        </Link>
+      </PageBanner>
       {auth.status === 'authenticated' && (
         <VocabularyWorkspace key={auth.user.id} userId={auth.user.id} focusTitle={() => heading.current?.focus()} />
       )}
