@@ -24,12 +24,21 @@
 }
 
 .dashboard-metrics > div {
-  padding: var(--space-3);
-  border-radius: var(--radius-control);
-  background: var(--color-bg);
+  padding: var(--space-4);
+  border: 1px solid var(--tracker-border);
+  border-radius: var(--tracker-radius);
+  background: linear-gradient(150deg, white, var(--tracker-icon-bg, #e7f1ff));
 }
 
+.dashboard-metrics > div:nth-child(2) { animation-delay: var(--motion-stagger); }
+.dashboard-metrics > div:nth-child(3) { animation-delay: calc(2 * var(--motion-stagger)); }
+.dashboard-metrics > div:nth-child(4) { animation-delay: calc(3 * var(--motion-stagger)); }
+
 .dashboard-metrics dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
   color: var(--color-muted);
   font-size: var(--font-size-small);
 }
@@ -43,20 +52,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.dashboard-progress {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-3);
-  font-size: var(--font-size-small);
-}
-
-.dashboard-progress progress {
-  grid-column: 1 / -1;
-  width: 100%;
-  height: 0.875rem;
-  accent-color: var(--color-link);
-}
+.dashboard-metric-value__number::before { content: attr(data-value); }
 
 .dashboard-summaries {
   display: grid;

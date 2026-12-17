@@ -1,3 +1,5 @@
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
 from rest_framework import status
 from rest_framework.generics import RetrieveUpdateAPIView
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -38,6 +40,7 @@ class LoginView(TokenObtainPairView):
     serializer_class = LoginSerializer
 
 
+@method_decorator(never_cache, name="dispatch")
 class CurrentUserView(RetrieveUpdateAPIView):
     permission_classes = [IsAuthenticated]
     serializer_class = CurrentUserSerializer

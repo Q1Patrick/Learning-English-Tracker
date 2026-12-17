@@ -10,6 +10,7 @@
 .study-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-block: var(--space-3); }
 .study-actions p { margin: 0; }
 .study-actions button:disabled { opacity: 0.65; cursor: default; }
+.study-actions .learning-action--primary { gap: .4rem; }
 .study-field { display: grid; min-width: 0; gap: var(--space-1); }
 .study-field :is(input, select, textarea) {
   width: 100%;
@@ -26,6 +27,10 @@
 .study-summary { color: var(--color-muted); margin-block: var(--space-2); }
 .study-list { display: grid; gap: var(--space-3); padding: 0; list-style: none; }
 .study-entry h2 { margin: 0; color: var(--color-heading); font-size: 1.125rem; }
+.study-entry__type { display: inline-block; border-radius: .6rem; padding: .2rem .55rem; color: #164894; background: #e6efff; font-size: .9rem; }
+.study-entry__type[data-activity='listening'], .study-entry__type[data-activity='grammar'] { color: #5e37a6; background: #efe7ff; }
+.study-entry__type[data-activity='speaking'] { color: #08694c; background: #dbf7ea; }
+.study-entry__type[data-activity='writing'] { color: #8a450b; background: #fff0d8; }
 .study-entry > p { margin-block: var(--space-2); }
 .study-entry__details { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-block: var(--space-3); }
 .study-entry__details dt { color: var(--color-muted); }
@@ -42,3 +47,24 @@
 .study-editor [role="alert"] { color: #8c1717; }
 .study-editor__actions { justify-content: flex-end; margin-block-end: 0; }
 .study-editor button:disabled { opacity: 0.65; cursor: wait; }
+
+@media (min-width: 74rem) {
+  .study-list { gap: 0; border: 1px solid var(--tracker-border); border-radius: var(--tracker-radius); background: white; }
+  .study-entry {
+    display: grid;
+    grid-template-columns: minmax(5.25rem, .7fr) minmax(7rem, 1fr) minmax(8rem, 1fr) minmax(8rem, 2fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transition: background-color var(--motion-fast);
+  }
+  .study-entry + .study-entry { border-top: 1px solid var(--tracker-border); }
+  .study-entry:hover { background: #f5f9ff; }
+  .study-entry__details, .study-entry .study-actions, .study-entry > p { margin: 0; }
+  .study-entry__details { gap: .4rem 1rem; }
+  .study-entry .study-actions { grid-column: 5; }
+}

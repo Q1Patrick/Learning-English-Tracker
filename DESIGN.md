@@ -4,6 +4,8 @@
 > **Mục tiêu:** Bản đặc tả có thể bàn giao cho người thiết kế và TV2/Frontend AI Agent; không khẳng định các mockup đã được dựng hay giao diện đã kết nối API.  
 > **Ngày:** 11/11/2026.
 
+Đặc tả đang triển khai cho giao diện React nằm trong [UI-01 · Design System và chuyển động](docs/design/UI-01.md).
+
 ## 1. Nguyên tắc trải nghiệm
 
 - **Daily-first:** Vào Dashboard là thấy ngay mục tiêu và tiến độ hôm nay.

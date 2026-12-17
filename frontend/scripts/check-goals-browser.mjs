@@ -49,7 +49,7 @@ export async function checkGoalsBrowser({ page, hold, origin, instance }) {
   const sidebar = (path) => `#app-sidebar a[href="${path}"]`
   const entry = (date) => `.goal-entry:has(time[datetime="${date}"])`
   const goalText = (date, minutes) => `document.querySelector(${JSON.stringify(`${entry(date)} .goal-entry__minutes`)})?.textContent === '${minutes} phút'`
-  const total = (count) => `document.querySelector('.goals-summary')?.textContent.startsWith('${count} mục tiêu')`
+  const total = (count) => `document.querySelector('.goals-summary[role=status]')?.textContent.startsWith('${count} mục tiêu')`
   const formReady = 'Boolean(document.querySelector("dialog[open]"))'
 
   async function login(email) {

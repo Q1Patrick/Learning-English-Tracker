@@ -1,5 +1,6 @@
 import { ApiError } from '../../shared/api/errors'
 import { writeWithSession } from '../auth/session'
+import { notifyLearningChange } from '../learning-data/learningChanges'
 import { fetchDashboard } from '../dashboard/api'
 import { isNonNegativeInteger, isRecord, readLearningData } from '../learning-data/api'
 import { isActivityType, type ActivityType } from './activity-types'
@@ -8,6 +9,7 @@ export interface SessionFilters {
   activity: string
   from: string
   to: string
+  search: string
 }
 
 export interface StudySessionDraft {
@@ -54,7 +56,7 @@ function isTimeZone(value: unknown): value is string {
   }
 }
 
-export const filterQueryKeys = { activity: 'activity_type', from: 'date_from', to: 'date_to' } as const
+export const filterQueryKeys = { activity: 'activity_type', from: 'date_from', to: 'date_to', search: 'search' } as const
 
 export function writeSessionFilters(params: URLSearchParams, filters: SessionFilters): void {
   for (const [key, query] of Object.entries(filterQueryKeys)) {
@@ -93,9 +95,11 @@ export async function saveStudySession(userId: string, id: string | undefined, d
   if (!isStudySession(response) || (id && response.id !== id)) {
     throw new ApiError({ kind: 'invalid-response', code: 'invalid_study_session_save' })
   }
+  notifyLearningChange('study')
 }
 
 export async function removeStudySession(userId: string, id: string, signal: AbortSignal) {
   const response = await writeWithSession({ userId, endpoint: `study-sessions/${id}/`, method: 'DELETE', signal })
   if (response !== undefined) throw new ApiError({ kind: 'invalid-response', code: 'invalid_study_session_delete' })
+  notifyLearningChange('study')
 }

@@ -1,14 +1,43 @@
 from datetime import datetime, time, timedelta
 
 from django.core.exceptions import ObjectDoesNotExist
-from django.db.models import Count, Sum
+from django.db.models import Count, Q, Sum
 from django.utils import timezone
 
 from apps.goals.models import DailyGoal
 from apps.learning.models import StudySession
+from apps.vocabulary.models import Vocabulary, VocabularyReviewHistory
+from apps.vocabulary.review_scheduling import VocabularyReviewRating
 from common.timezones import get_user_timezone
 
 from .quiz_services import build_quiz_statistics
+
+
+def build_vocabulary_statistics(user):
+    """Count words separately from reviews so repeated ratings cannot inflate mastery."""
+    words = Vocabulary.objects.filter(user=user)
+    reviews = VocabularyReviewHistory.objects.filter(vocabulary__user=user)
+    mastery = words.aggregate(
+        total=Count("pk"),
+        **{
+            level: Count("pk", filter=Q(mastery_level=level))
+            for level in Vocabulary.MasteryLevel.values
+        },
+    )
+    # The model uses choices but older imports may contain a level outside the list.
+    total_words = mastery.pop("total")
+    if unclassified := total_words - sum(mastery.values()):
+        mastery["unclassified"] = unclassified
+    ratings = reviews.aggregate(
+        **{rating: Count("pk", filter=Q(rating=rating)) for rating in VocabularyReviewRating.values}
+    )
+    return {
+        "user_id": str(user.pk),
+        "total_words": total_words,
+        "mastery": mastery,
+        "total_reviews": sum(ratings.values()),
+        "ratings": ratings,
+    }
 
 
 def get_day_range(target_date, user_timezone):

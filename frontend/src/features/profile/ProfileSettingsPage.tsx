@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { UserRound } from 'lucide-react'
 
 import { isApiError } from '../../shared/api/errors'
+import LoadingState from '../../shared/ui/LoadingState'
+import PageBanner from '../../shared/ui/PageBanner'
 import { useAuth } from '../auth/useAuth'
 import { fetchCurrentUser } from './api'
 import type { CurrentUserProfile } from './types'
@@ -79,7 +82,7 @@ function ProfileContent({ userId, retrySession }: { userId: string; retrySession
 
   return (
     <div className="profile-settings__panel" ref={panelRef} tabIndex={-1}>
-      {state.status === 'loading' && <p role="status">Đang tải hồ sơ…</p>}
+      {state.status === 'loading' && <LoadingState>Đang tải hồ sơ…</LoadingState>}
       {state.status === 'error' && (
         <>
           <p role="alert">{state.message}</p>
@@ -97,7 +100,8 @@ export default function ProfileSettingsPage() {
 
   return (
     <section className="profile-settings" aria-labelledby="profile-settings-title">
-      <h1 id="profile-settings-title">Hồ sơ và cài đặt</h1>
+      <PageBanner id="profile-settings-title" title="Hồ sơ và cài đặt" icon={UserRound}
+        description="Xem thông tin tài khoản và các tùy chọn học tập của bạn." />
       {/* Key xóa state ngay khi ID đổi, trước khi effect mới bắt đầu tải hồ sơ. */}
       {auth.status === 'authenticated' && (
         <ProfileContent key={auth.user.id} userId={auth.user.id} retrySession={auth.retrySession} />

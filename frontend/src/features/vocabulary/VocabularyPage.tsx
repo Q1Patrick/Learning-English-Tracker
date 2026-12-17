@@ -1,10 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
+import { BookOpen, Layers, Plus } from 'lucide-react'
 
+import LoadingState from '../../shared/ui/LoadingState'
+import PageBanner from '../../shared/ui/PageBanner'
+import { protectedPaths } from '../auth/protected-routes'
 import { useAuth } from '../auth/useAuth'
 import LearningLoadError, { LearningRefreshStatus } from '../learning-data/LearningLoadError'
 import { pageAddress, parsePage } from '../learning-data/pagination'
+import { useLearningRevision } from '../learning-data/learningChanges'
 import { useLearningResource } from '../learning-data/useLearningResource'
 import { fetchVocabularyPage } from './api'
 import type { VocabularyEntry } from './api'
@@ -25,7 +30,9 @@ function VocabularyCard({ entry, openEditor, readOnly }: { entry: VocabularyEntr
           <h2 lang="en">{entry.word}</h2>
           <p>{partOfSpeech.get(entry.part_of_speech) ?? entry.part_of_speech}</p>
         </div>
-        <span className="vocabulary-entry__mastery">{mastery.get(entry.mastery_level) ?? entry.mastery_level}</span>
+        <span className="vocabulary-entry__mastery" data-mastery={entry.mastery_level}>
+          {mastery.get(entry.mastery_level) ?? entry.mastery_level}
+        </span>
       </div>
       <dl>
         <div><dt>Nghĩa</dt><dd>{entry.meaning}</dd></div>
@@ -52,13 +59,14 @@ function VocabularyList({ page, filters, userId, focusTitle }: {
   const [action, setAction] = useState<VocabularyAction | null>(null)
   const [notice, setNotice] = useState('')
   const load = useCallback((signal: AbortSignal) => fetchVocabularyPage(page, filters, signal), [page, filters])
-  const { state, retry } = useLearningResource(load)
+  const revision = useLearningRevision('words')
+  const { state, retry, reloadLatest } = useLearningResource(load, revision)
 
   function focusOnNavigation(event: MouseEvent<HTMLAnchorElement>) {
     if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) focusTitle()
   }
 
-  if (state.status === 'loading') return <p className="learning-panel" role="status">Đang tải từ vựng…</p>
+  if (state.status === 'loading') return <LoadingState>Đang tải từ vựng…</LoadingState>
   if (state.status === 'error') {
     if (page > 1 && state.error?.status === 404 && state.error.code === 'not_found') {
       return (
@@ -86,15 +94,18 @@ function VocabularyList({ page, filters, userId, focusTitle }: {
       return
     }
     setNotice(action?.kind === 'delete' ? 'Đã xóa từ.' : 'Đã lưu từ.')
-    retry()
+    reloadLatest()
   }
 
   return (
     <>
       <LearningRefreshStatus state={state} retry={() => { focusTitle(); retry() }} />
       <div className="vocabulary-toolbar">
-        <button type="button" className="learning-action" disabled={readOnly} onClick={() => { setNotice(''); setAction({ kind: 'create' }) }}>Thêm từ</button>
-        <span role="status">{notice}</span>
+        <button type="button" className="learning-action learning-action--primary" disabled={readOnly}
+          onClick={() => { setNotice(''); setAction({ kind: 'create' }) }}>
+          <Plus size={18} aria-hidden="true" /> Thêm từ
+        </button>
+        <span className="learning-notice" role="status">{notice}</span>
       </div>
       <p className="vocabulary-summary" role="status">
         {number.format(count)} {filtered ? 'kết quả' : 'từ vựng'}{count > 0 && ` · Trang ${number.format(page)}`}
@@ -121,7 +132,7 @@ function VocabularyList({ page, filters, userId, focusTitle }: {
         </>
       )}
       {action && <VocabularyEditor action={action} userId={userId} onClose={() => setAction(null)}
-        onSuccess={afterWrite} onRefresh={() => { setAction(null); retry() }} />}
+        onSuccess={afterWrite} onRefresh={() => { setAction(null); reloadLatest() }} />}
     </>
   )
 }
@@ -191,7 +202,7 @@ function VocabularyWorkspace({ userId, focusTitle }: { userId: string; focusTitl
           }}>Xóa bộ lọc</button>
         )}
       </form>
-      {pending ? <p className="learning-panel" role="status">Đang tìm từ vựng…</p> : (
+      {pending ? <LoadingState>Đang tìm từ vựng…</LoadingState> : (
         <VocabularyList key={resultKey} page={page} filters={filters} userId={userId} focusTitle={focusTitle} />
       )}
     </>
@@ -204,7 +215,12 @@ export default function VocabularyPage() {
 
   return (
     <section className="learning-page" aria-labelledby="vocabulary-title">
-      <h1 id="vocabulary-title" ref={heading} tabIndex={-1}>Từ vựng</h1>
+      <PageBanner id="vocabulary-title" title="Từ vựng" icon={BookOpen} headingRef={heading}
+        description="Lưu từ, nghĩa và ví dụ. Từ mới sẽ đến hạn ôn vào ngày mai.">
+        <Link className="tracker-button tracker-button--surface" to={protectedPaths.review}>
+          <Layers size={18} aria-hidden="true" /> Ôn tập với Flashcard
+        </Link>
+      </PageBanner>
       {auth.status === 'authenticated' && (
         <VocabularyWorkspace key={auth.user.id} userId={auth.user.id} focusTitle={() => heading.current?.focus()} />
       )}

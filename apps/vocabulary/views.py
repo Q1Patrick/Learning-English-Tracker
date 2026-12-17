@@ -1,3 +1,5 @@
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
 from rest_framework.filters import SearchFilter
 from rest_framework.generics import (
     ListCreateAPIView,
@@ -11,6 +13,7 @@ from .models import Vocabulary
 from .serializers import VocabularySerializer
 
 
+@method_decorator(never_cache, name="dispatch")
 class VocabularyListCreateView(ListCreateAPIView):
     serializer_class = VocabularySerializer
     permission_classes = [IsAuthenticated]
@@ -30,6 +33,7 @@ class VocabularyListCreateView(ListCreateAPIView):
         serializer.save(user=self.request.user)
 
 
+@method_decorator(never_cache, name="dispatch")
 class VocabularyDetailView(RetrieveUpdateDestroyAPIView):
     serializer_class = VocabularySerializer
     permission_classes = [IsAuthenticated]

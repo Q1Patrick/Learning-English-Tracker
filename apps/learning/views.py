@@ -1,3 +1,5 @@
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
 from rest_framework.decorators import api_view
 from rest_framework.filters import SearchFilter
 from rest_framework.generics import (
@@ -25,6 +27,7 @@ def health_check(request):
     )
 
 
+@method_decorator(never_cache, name="dispatch")
 class StudySessionListCreateView(ListCreateAPIView):
     serializer_class = StudySessionSerializer
     permission_classes = [IsAuthenticated]
@@ -47,6 +50,7 @@ class StudySessionListCreateView(ListCreateAPIView):
         return response
 
 
+@method_decorator(never_cache, name="dispatch")
 class StudySessionDetailView(RetrieveUpdateDestroyAPIView):
     serializer_class = StudySessionSerializer
     permission_classes = [IsAuthenticated]

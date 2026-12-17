@@ -1,0 +1,31 @@
+@keyframes tracker-enter {
+  from { opacity: 0; transform: translateY(7px); }
+}
+
+@keyframes tracker-dialog {
+  from { opacity: 0; transform: translateY(6px) scale(.975); }
+}
+
+@keyframes tracker-fade {
+  from { opacity: 0; }
+}
+
+.tracker-enter {
+  animation: tracker-enter var(--motion-page) var(--tracker-ease) both;
+}
+
+/* Interactive content is visible immediately when it receives focus. */
+.tracker-enter:focus-within {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-card: 0ms;
+    --motion-page: 0ms;
+    --motion-dialog: 0ms;
+    --motion-progress: 0ms;
+    --motion-stagger: 0ms;
+  }
+}

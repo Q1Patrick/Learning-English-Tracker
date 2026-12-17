@@ -16,7 +16,7 @@ function canRetainSnapshot(error: ApiError | null): error is ApiError {
 }
 
 // Mỗi instance ứng với một tài khoản và một truy vấn. Đổi key bỏ cả bản đọc lẫn yêu cầu cũ.
-export function useLearningResource<T>(load: (signal: AbortSignal) => Promise<T>) {
+export function useLearningResource<T>(load: (signal: AbortSignal) => Promise<T>, refreshKey = 0) {
   const { retrySession } = useAuth()
   const [state, setState] = useState<LearningState<T>>({ status: 'loading' })
   const activeRead = useRef<AbortController | null>(null)
@@ -46,7 +46,14 @@ export function useLearningResource<T>(load: (signal: AbortSignal) => Promise<T>
       activeRead.current?.abort()
       activeRead.current = null
     }
+  }, [retry, refreshKey])
+
+  // On write or return to the tab an earlier read can predate a confirmed change.
+  const reloadLatest = useCallback(() => {
+    activeRead.current?.abort()
+    activeRead.current = null
+    retry()
   }, [retry])
 
-  return { state, retry }
+  return { state, retry, reloadLatest }
 }

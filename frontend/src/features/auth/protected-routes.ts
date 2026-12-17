@@ -2,10 +2,19 @@ import { matchPath, type To } from 'react-router'
 
 export const protectedPaths = {
   dashboard: '/dashboard',
+  statistics: '/statistics',
   vocabulary: '/vocabulary',
+  review: '/vocabulary/review',
   studySessions: '/study-sessions',
   goals: '/goals',
   profile: '/profile',
+  quiz: '/quiz',
+  quizHistory: '/quiz/history',
+  quizDetail: '/quiz/:quizId',
+  quizResult: '/quiz/history/:attemptId',
+  aiFeedback: '/ai-feedback',
+  aiFeedbackHistory: '/ai-feedback/history',
+  aiFeedbackDetail: '/ai-feedback/history/:feedbackId',
 } as const
 
 export function getLoginDestination(state: unknown): To {

@@ -5,6 +5,7 @@ import home from '../../assets/layout/home.svg'
 import notification from '../../assets/layout/notification.svg'
 import profile from '../../assets/layout/profile.svg'
 import quiz from '../../assets/layout/quiz.svg'
+import review from '../../assets/layout/review.svg'
 import search from '../../assets/layout/search.svg'
 import statistics from '../../assets/layout/statistics.svg'
 import studySessions from '../../assets/layout/study-sessions.svg'
@@ -19,6 +20,7 @@ const sources: Record<string, string> = {
   notification,
   profile,
   quiz,
+  review,
   search,
   statistics,
   'study-sessions': studySessions,

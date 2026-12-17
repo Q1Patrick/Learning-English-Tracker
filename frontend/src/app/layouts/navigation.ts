@@ -4,12 +4,14 @@ import {
   ClipboardList,
   Clock3,
   House,
+  Layers,
   LayoutDashboard,
   Sparkles,
   Target,
   UserRound,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { protectedPaths } from '../../features/auth/protected-routes'
 
 export interface AppNavigationItem {
   id: string
@@ -25,53 +27,54 @@ export interface AppNavigationItem {
 // Các mục chưa có trang giữ dạng không tương tác, không dùng link giả "#".
 export const navigationItems: readonly AppNavigationItem[] = [
   // Home khớp chính xác; các trang app nhận cả dấu / cuối và route con về sau.
-  { id: 'home', label: 'Home', icon: House, to: '/', end: true, keywords: 'trang chủ' },
+  { id: 'home', label: 'Trang chủ', icon: House, to: '/', end: true, keywords: 'home' },
   {
     id: 'dashboard',
-    label: 'Dashboard',
+    label: 'Bảng điều khiển',
     icon: LayoutDashboard,
     to: '/dashboard',
     end: false,
-    keywords: 'bảng điều khiển tổng quan',
+    keywords: 'dashboard tổng quan',
   },
   {
     id: 'vocabulary',
-    label: 'Vocabulary',
+    label: 'Từ vựng',
     icon: BookOpen,
     to: '/vocabulary',
-    end: false,
-    keywords: 'từ vựng',
+    end: true,
+    keywords: 'vocabulary',
   },
+  { id: 'review', label: 'Flashcard', icon: Layers, to: protectedPaths.review, keywords: 'ôn tập thẻ ghi nhớ active recall review' },
   {
     id: 'goals',
-    label: 'Daily Goals',
+    label: 'Mục tiêu hằng ngày',
     icon: Target,
     to: '/goals',
     end: false,
-    keywords: 'mục tiêu hằng ngày',
+    keywords: 'daily goals',
   },
   {
     id: 'study-sessions',
-    label: 'Study Sessions',
+    label: 'Phiên học',
     icon: Clock3,
     to: '/study-sessions',
     end: false,
-    keywords: 'buổi học phiên học',
+    keywords: 'study sessions buổi học',
   },
-  { id: 'statistics', label: 'Statistics', icon: ChartNoAxesCombined, disabled: true },
-  { id: 'quiz', label: 'Quiz', icon: ClipboardList, disabled: true },
-  { id: 'ai-feedback', label: 'AI Feedback', icon: Sparkles, disabled: true },
+  { id: 'quiz', label: 'Quiz', icon: ClipboardList, to: '/quiz', end: false, keywords: 'bài luyện tập lịch sử làm bài' },
+  { id: 'ai-feedback', label: 'AI Feedback', icon: Sparkles, to: '/ai-feedback', end: false, keywords: 'writing luyện viết phản hồi' },
+  { id: 'statistics', label: 'Thống kê', icon: ChartNoAxesCombined, to: protectedPaths.statistics, keywords: 'statistics tiến độ điểm số biểu đồ' },
 ]
 
 // Profile và Settings dùng cùng một route; tránh hai mục cùng active.
 export const accountNavigationItems: readonly AppNavigationItem[] = [
   {
     id: 'profile',
-    label: 'Profile & Settings',
+    label: 'Hồ sơ & Cài đặt',
     icon: UserRound,
     to: '/profile',
     end: false,
-    keywords: 'hồ sơ cài đặt tài khoản',
+    keywords: 'profile settings hồ sơ cài đặt tài khoản',
   },
 ]
 

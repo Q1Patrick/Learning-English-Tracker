@@ -6,6 +6,7 @@ interface ApiErrorOptions {
   code?: string | null
   details?: unknown
   requestId?: string | null
+  retryAfterSeconds?: number | null
 }
 
 const messages: Record<ApiErrorKind, string> = {
@@ -22,8 +23,9 @@ export class ApiError extends Error {
   readonly code: string | null
   readonly details: unknown
   readonly requestId: string | null
+  readonly retryAfterSeconds: number | null
 
-  constructor({ kind, status = null, code = null, details = null, requestId = null }: ApiErrorOptions) {
+  constructor({ kind, status = null, code = null, details = null, requestId = null, retryAfterSeconds = null }: ApiErrorOptions) {
     super(messages[kind])
     this.name = 'ApiError'
     this.kind = kind
@@ -31,6 +33,7 @@ export class ApiError extends Error {
     this.code = code
     this.details = details
     this.requestId = requestId
+    this.retryAfterSeconds = retryAfterSeconds
   }
 }
 

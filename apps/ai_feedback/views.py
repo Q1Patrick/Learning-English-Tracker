@@ -1,8 +1,13 @@
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
 from rest_framework import serializers, status
 from rest_framework.generics import ListAPIView, RetrieveAPIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework_simplejwt.authentication import JWTAuthentication
+
+from apps.accounts.session_auth import PassiveAppSessionAuthentication
 
 from .models import AIFeedback
 from .serializers import (
@@ -14,7 +19,10 @@ from .services import submit_feedback
 from .throttles import AIFeedbackThrottle
 
 
+@method_decorator(never_cache, name="dispatch")
 class AIFeedbackCreateView(APIView):
+    # Finishing a slow provider call must not refresh a cookie from an older session.
+    authentication_classes = [JWTAuthentication, PassiveAppSessionAuthentication]
     permission_classes = [IsAuthenticated]
     throttle_classes = [AIFeedbackThrottle]
 
@@ -35,6 +43,7 @@ class AIFeedbackCreateView(APIView):
         )
 
 
+@method_decorator(never_cache, name="dispatch")
 class AIFeedbackHistoryView(ListAPIView):
     serializer_class = AIFeedbackHistorySerializer
     permission_classes = [IsAuthenticated]
@@ -43,6 +52,7 @@ class AIFeedbackHistoryView(ListAPIView):
         return AIFeedback.objects.filter(user=self.request.user).order_by("-created_at", "-id")
 
 
+@method_decorator(never_cache, name="dispatch")
 class AIFeedbackDetailView(RetrieveAPIView):
     serializer_class = AIFeedbackSerializer
     permission_classes = [IsAuthenticated]

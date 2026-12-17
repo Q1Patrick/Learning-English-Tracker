@@ -1,4 +1,5 @@
 @import './tokens.css';
+@import './animations.css';
 
 /* Nền tảng toàn ứng dụng; hình học riêng của layout nằm trong layouts.css. */
 :root {

@@ -112,6 +112,38 @@
   font-weight: var(--font-weight-medium);
 }
 
+.vocabulary-entry__mastery[data-mastery='learning'] { color: #5e37a6; background: #efe7ff; }
+.vocabulary-entry__mastery[data-mastery='familiar'] { color: #8a450b; background: #fff0d8; }
+.vocabulary-entry__mastery[data-mastery='mastered'] { color: #08694c; background: #dbf7ea; }
+.vocabulary-toolbar button { gap: .4rem; }
+
+@media (min-width: 74rem) {
+  .vocabulary-list {
+    gap: 0;
+    border: 1px solid var(--tracker-border);
+    border-radius: var(--tracker-radius);
+    background: white;
+    box-shadow: var(--tracker-shadow);
+  }
+
+  .vocabulary-entry {
+    display: grid;
+    grid-template-columns: minmax(9rem, .85fr) minmax(0, 2fr) auto;
+    gap: 1rem;
+    align-items: start;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    transition: background-color var(--motion-fast);
+  }
+
+  .vocabulary-entry + .vocabulary-entry { border-top: 1px solid var(--tracker-border); }
+  .vocabulary-entry:hover { background: #f5f9ff; }
+  .vocabulary-entry__header { display: grid; justify-items: start; gap: .5rem; }
+  .vocabulary-entry dl, .vocabulary-entry__actions { margin: 0; }
+}
+
 .vocabulary-entry dl {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));

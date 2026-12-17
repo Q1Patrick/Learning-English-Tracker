@@ -6,6 +6,7 @@ import { Link, useNavigate } from 'react-router'
 import { implementedNavigationItems } from './navigation'
 import LayoutIcon from './LayoutIcon'
 import { isSameTabNavigation } from './navigationEvents'
+import ReviewNotifications from '../../features/vocabulary-review/ReviewNotifications'
 
 interface HeaderProps {
   isMenuOpen: boolean
@@ -142,17 +143,7 @@ export default function Header({
       </form>
 
       <div className="app-header__actions">
-        {/* Chưa có API thông báo; không gắn badge số lượng hoặc thao tác giả. */}
-        <button
-          type="button"
-          className="app-header__icon-button"
-          disabled
-          aria-label="Thông báo — Sắp có"
-          title="Thông báo — Sắp có"
-        >
-          <LayoutIcon name="notification" />
-          <span className="app-header__coming-soon">Sắp có</span>
-        </button>
+        <ReviewNotifications onNavigate={finishNavigation} />
         <Link
           className="app-header__profile"
           to="/profile"

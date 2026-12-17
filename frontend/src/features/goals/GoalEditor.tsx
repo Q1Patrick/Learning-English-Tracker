@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 
 import { isApiError } from '../../shared/api/errors'
-import { reportSessionActivity } from '../auth/session'
 import { useAuth } from '../auth/useAuth'
 import { isCalendarDate, isRecord } from '../learning-data/api'
 import { isGoalMinutes, removeGoal, saveGoal } from './api'
@@ -126,9 +125,7 @@ export default function GoalEditor({ action, userId, onClose, onRefresh, onSucce
       cancel()
     }}>
       <h2 id="goal-editor-title">{isDelete ? 'Xóa mục tiêu' : goal ? 'Sửa mục tiêu' : 'Thêm mục tiêu'}</h2>
-      <form onSubmit={submit} onInput={(event) => {
-        if (event.nativeEvent.isTrusted) reportSessionActivity(userId)
-      }} aria-busy={busy} noValidate>
+      <form onSubmit={submit} aria-busy={busy} noValidate>
         {isDelete ? <p>Bạn muốn xóa mục tiêu ngày <strong>{goal?.target_date}</strong>?</p> : (
           <fieldset disabled={busy || needsRefresh}>
             {fields.map((name) => {
